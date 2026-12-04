@@ -1,4 +1,5 @@
 #include "ExportWorker.h"
+#include "ExportCache.h"
 #include <cerrno>
 #include <limits>
 #if JUCE_WINDOWS
@@ -31,8 +32,9 @@ bool processMayBeAlive(int pid) {
     return errno != ESRCH;
 #endif
 }
-void cleanStale(const juce::File& root) {
-    const auto cutoff = juce::Time::getCurrentTime() - juce::RelativeTime::days(7);
+}
+void export_cache::cleanStale(const juce::File& root,juce::Time now,bool (*processMayBeAlive)(int)) {
+    const auto cutoff = now - juce::RelativeTime::days(7);
     int directories = 0;
     for (const auto& entry : juce::RangedDirectoryIterator(root,false,"instance-*",juce::File::findDirectories)) {
         if (++directories > 128) break; // Bound maintenance work at each launch.
@@ -41,7 +43,9 @@ void cleanStale(const juce::File& root) {
         const auto marker = directory.getChildFile("owner.txt");
         if (marker.isSymbolicLink() || marker.getSize() > 128) continue;
         const auto text = marker.loadFileAsString();
-        if (!text.startsWith("VoiceMidiExportCacheV1\n")) continue;
+        // JUCE's default text writer used CRLF in existing cache markers on all
+        // platforms. Accept those markers as well as the explicit LF format.
+        if (!text.startsWith("VoiceMidiExportCacheV1\n") && !text.startsWith("VoiceMidiExportCacheV1\r\n")) continue;
         const auto pid64 = text.fromFirstOccurrenceOf("\n",false,false).trim().getLargeIntValue();
         if (pid64 <= 1 || pid64 > std::numeric_limits<int>::max() || processMayBeAlive(static_cast<int>(pid64))) continue;
         int files = 0;
@@ -56,6 +60,7 @@ void cleanStale(const juce::File& root) {
         if (onlyMarker) { marker.deleteFile(); directory.deleteFile(); }
     }
 }
+namespace {
 bool validFile(const juce::File& file) {
     if (file.getSize() <= 0 || file.getSize() > static_cast<juce::int64>(maxStateBytes)) return false;
     juce::FileInputStream input(file);
@@ -82,9 +87,9 @@ std::shared_ptr<ExportArtifact> ExportWorker::write(const Job& job) {
     const auto midi = makeMidiFile(job.composition->rendered.clip,job.profile);
     if (!midi.valid) return {};
     static std::once_flag cleanOnce;
-    std::call_once(cleanOnce,[&] { cleanStale(directory_.getParentDirectory()); });
+    std::call_once(cleanOnce,[&] { export_cache::cleanStale(directory_.getParentDirectory(),juce::Time::getCurrentTime(),processMayBeAlive); });
     if (directory_.createDirectory().failed()) return {};
-    if (!directory_.getChildFile("owner.txt").replaceWithText("VoiceMidiExportCacheV1\n"+juce::String(processId()))) return {};
+    if (!directory_.getChildFile("owner.txt").replaceWithText("VoiceMidiExportCacheV1\n"+juce::String(processId()),false,false,"\n")) return {};
     auto artifact = std::make_shared<ExportArtifact>();
     artifact->revision = job.composition->session.revision; artifact->profileRevision = job.profileRevision; artifact->bytes = midi.bytes.size(); artifact->repairs = midi.repairs;
     artifact->file = directory_.getChildFile("Voice-to-MIDI-r"+juce::String(artifact->revision)+"-p"+juce::String(artifact->profileRevision)+"-g"+juce::String(job.generation)+".mid");

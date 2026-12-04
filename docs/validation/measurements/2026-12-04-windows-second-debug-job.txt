@@ -1,0 +1,526 @@
+﻿2026-12-04T17:22:29.5905522Z Current runner version: '2.338.2'
+2026-12-04T17:22:29.5926953Z ##[group]Runner Image Provisioner
+2026-12-04T17:22:29.5927678Z Hosted Compute Agent
+2026-12-04T17:22:29.5928133Z Version: 20261111.635
+2026-12-04T17:22:29.5928612Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T17:22:29.5929176Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T17:22:29.5929712Z Worker ID: {4bf201ed-f914-418a-8c9f-5114e29f9b56}
+2026-12-04T17:22:29.5930247Z Region: westus3
+2026-12-04T17:22:29.5930641Z Cloud: Azure
+2026-12-04T17:22:29.5931043Z ##[endgroup]
+2026-12-04T17:22:29.5932019Z ##[group]Operating System
+2026-12-04T17:22:29.5932540Z Microsoft Windows Server 2022
+2026-12-04T17:22:29.5933000Z 10.0.20348
+2026-12-04T17:22:29.5933396Z Datacenter
+2026-12-04T17:22:29.5933793Z ##[endgroup]
+2026-12-04T17:22:29.5934190Z ##[group]Runner Image
+2026-12-04T17:22:29.5934627Z Image: windows-2022
+2026-12-04T17:22:29.5935047Z Version: 20261129.381.1
+2026-12-04T17:22:29.5936246Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-04T17:22:29.5937462Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-04T17:22:29.5938195Z ##[endgroup]
+2026-12-04T17:22:29.5939098Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T17:22:29.5940639Z Contents: read
+2026-12-04T17:22:29.5941060Z Metadata: read
+2026-12-04T17:22:29.5941451Z ##[endgroup]
+2026-12-04T17:22:29.5943125Z Secret source: Actions
+2026-12-04T17:22:29.5943757Z Cache mode: write
+2026-12-04T17:22:29.5944302Z Prepare workflow directory
+2026-12-04T17:22:29.6308137Z Prepare all required actions
+2026-12-04T17:22:29.6395288Z Getting action download info
+2026-12-04T17:22:29.9859634Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-04T17:22:30.0735320Z Download action repository 'actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-04T17:22:30.3220462Z Complete job name: Windows x64 Debug
+2026-12-04T17:22:30.4817542Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-04T17:22:30.4819203Z with:
+2026-12-04T17:22:30.4819642Z   persist-credentials: false
+2026-12-04T17:22:30.4820103Z   repository: ThePaulin/flow-state
+2026-12-04T17:22:30.4823598Z   token: ***
+2026-12-04T17:22:30.4823976Z   ssh-strict: true
+2026-12-04T17:22:30.4824389Z   ssh-user: git
+2026-12-04T17:22:30.4824758Z   clean: true
+2026-12-04T17:22:30.4825151Z   sparse-checkout-cone-mode: true
+2026-12-04T17:22:30.4825588Z   fetch-depth: 1
+2026-12-04T17:22:30.4825969Z   fetch-tags: false
+2026-12-04T17:22:30.4826348Z   show-progress: true
+2026-12-04T17:22:30.4826726Z   lfs: false
+2026-12-04T17:22:30.4827093Z   submodules: false
+2026-12-04T17:22:30.4827477Z   set-safe-directory: true
+2026-12-04T17:22:30.4827945Z   allow-unsafe-pr-checkout: false
+2026-12-04T17:22:30.4828574Z ##[endgroup]
+2026-12-04T17:22:30.6224915Z Syncing repository: ThePaulin/flow-state
+2026-12-04T17:22:30.6226665Z ##[group]Getting Git version info
+2026-12-04T17:22:30.6227240Z Working directory is 'D:\a\flow-state\flow-state'
+2026-12-04T17:22:30.7043947Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-04T17:22:31.0322483Z git version 2.56.1.windows.1
+2026-12-04T17:22:31.0364741Z ##[endgroup]
+2026-12-04T17:22:31.0379458Z Temporarily overriding HOME='D:\a\_temp\a79c3fe5-98bf-460a-86ba-9d17c6be3c8b' before making global git config changes
+2026-12-04T17:22:31.0380664Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T17:22:31.0388792Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\flow-state\flow-state
+2026-12-04T17:22:31.1189912Z Deleting the contents of 'D:\a\flow-state\flow-state'
+2026-12-04T17:22:31.1194043Z ##[group]Determining repository object format
+2026-12-04T17:22:31.1196207Z ##[endgroup]
+2026-12-04T17:22:31.1197173Z ##[group]Initializing the repository
+2026-12-04T17:22:31.1205633Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\flow-state\flow-state
+2026-12-04T17:22:31.2000654Z Initialized empty Git repository in D:/a/flow-state/flow-state/.git/
+2026-12-04T17:22:31.2040958Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/ThePaulin/flow-state
+2026-12-04T17:22:31.2661054Z ##[endgroup]
+2026-12-04T17:22:31.2661861Z ##[group]Disabling automatic garbage collection
+2026-12-04T17:22:31.2668741Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-04T17:22:31.2940461Z ##[endgroup]
+2026-12-04T17:22:31.2941564Z ##[group]Setting up auth
+2026-12-04T17:22:31.2942351Z Removing SSH command configuration
+2026-12-04T17:22:31.2951331Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T17:22:31.3226731Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-04T17:22:32.6627309Z Removing HTTP extra header
+2026-12-04T17:22:32.6637293Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T17:22:32.6913611Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-04T17:22:33.1155669Z Removing includeIf entries pointing to credentials config files
+2026-12-04T17:22:33.1164805Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T17:22:33.1441320Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-04T17:22:33.5728032Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-898e8fcc-6864-434e-911a-dbaa86a3becc.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-04T17:22:33.6053009Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/flow-state/flow-state/.git.path D:\a\_temp\git-credentials-898e8fcc-6864-434e-911a-dbaa86a3becc.config
+2026-12-04T17:22:33.6329891Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/flow-state/flow-state/.git/worktrees/*.path D:\a\_temp\git-credentials-898e8fcc-6864-434e-911a-dbaa86a3becc.config
+2026-12-04T17:22:33.6649970Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-898e8fcc-6864-434e-911a-dbaa86a3becc.config
+2026-12-04T17:22:33.6922192Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-898e8fcc-6864-434e-911a-dbaa86a3becc.config
+2026-12-04T17:22:33.7188090Z ##[endgroup]
+2026-12-04T17:22:33.7188832Z ##[group]Fetching the repository
+2026-12-04T17:22:33.7198742Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +031fe0cfe560ee370ad52ff5e78710ac9a84300b:refs/remotes/origin/main
+2026-12-04T17:22:35.1858395Z From https://github.com/ThePaulin/flow-state
+2026-12-04T17:22:35.1858992Z  * [new ref]         031fe0cfe560ee370ad52ff5e78710ac9a84300b -> origin/main
+2026-12-04T17:22:35.1897055Z [command]"C:\Program Files\Git\bin\git.exe" branch --list --remote origin/main
+2026-12-04T17:22:35.2254146Z   origin/main
+2026-12-04T17:22:35.2291289Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse refs/remotes/origin/main
+2026-12-04T17:22:35.2583378Z 031fe0cfe560ee370ad52ff5e78710ac9a84300b
+2026-12-04T17:22:35.2608816Z ##[endgroup]
+2026-12-04T17:22:35.2609437Z ##[group]Determining the checkout info
+2026-12-04T17:22:35.2611342Z ##[endgroup]
+2026-12-04T17:22:35.2617848Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-04T17:22:35.3015123Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-04T17:22:35.3285480Z ##[group]Checking out the ref
+2026-12-04T17:22:35.3292380Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+2026-12-04T17:22:35.3948652Z Switched to a new branch 'main'
+2026-12-04T17:22:35.4007715Z branch 'main' set up to track 'origin/main'.
+2026-12-04T17:22:35.4044080Z ##[endgroup]
+2026-12-04T17:22:35.4459455Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-04T17:22:35.4709933Z 031fe0cfe560ee370ad52ff5e78710ac9a84300b
+2026-12-04T17:22:35.4742090Z ##[group]Removing auth
+2026-12-04T17:22:35.4742645Z Removing SSH command configuration
+2026-12-04T17:22:35.4749787Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T17:22:35.5017020Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-04T17:22:35.9939306Z Removing HTTP extra header
+2026-12-04T17:22:35.9947334Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T17:22:36.0232929Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-04T17:22:36.4521840Z Removing includeIf entries pointing to credentials config files
+2026-12-04T17:22:36.4536592Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T17:22:36.4787951Z includeif.gitdir:D:/a/flow-state/flow-state/.git.path
+2026-12-04T17:22:36.4790266Z includeif.gitdir:D:/a/flow-state/flow-state/.git/worktrees/*.path
+2026-12-04T17:22:36.4791007Z includeif.gitdir:/github/workspace/.git.path
+2026-12-04T17:22:36.4791562Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-04T17:22:36.4822214Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/flow-state/flow-state/.git.path
+2026-12-04T17:22:36.5056718Z D:\a\_temp\git-credentials-898e8fcc-6864-434e-911a-dbaa86a3becc.config
+2026-12-04T17:22:36.5090812Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/flow-state/flow-state/.git.path D\:\\a\\_temp\\git\-credentials\-898e8fcc\-6864\-434e\-911a\-dbaa86a3becc\.config
+2026-12-04T17:22:36.5357302Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/flow-state/flow-state/.git/worktrees/*.path
+2026-12-04T17:22:36.5596900Z D:\a\_temp\git-credentials-898e8fcc-6864-434e-911a-dbaa86a3becc.config
+2026-12-04T17:22:36.5631601Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/flow-state/flow-state/.git/worktrees/*.path D\:\\a\\_temp\\git\-credentials\-898e8fcc\-6864\-434e\-911a\-dbaa86a3becc\.config
+2026-12-04T17:22:36.5899899Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-04T17:22:36.6140350Z /github/runner_temp/git-credentials-898e8fcc-6864-434e-911a-dbaa86a3becc.config
+2026-12-04T17:22:36.6172662Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-898e8fcc\-6864\-434e\-911a\-dbaa86a3becc\.config
+2026-12-04T17:22:36.6442952Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-04T17:22:36.6678652Z /github/runner_temp/git-credentials-898e8fcc-6864-434e-911a-dbaa86a3becc.config
+2026-12-04T17:22:36.6711478Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-898e8fcc\-6864\-434e\-911a\-dbaa86a3becc\.config
+2026-12-04T17:22:36.6990624Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-04T17:22:37.1244138Z Removing credentials config 'D:\a\_temp\git-credentials-898e8fcc-6864-434e-911a-dbaa86a3becc.config'
+2026-12-04T17:22:37.1256780Z ##[endgroup]
+2026-12-04T17:22:37.1588233Z ##[group]Run New-Item -ItemType Directory -Force build-windows/evidence | Out-Null
+2026-12-04T17:22:37.1589097Z [36;1mNew-Item -ItemType Directory -Force build-windows/evidence | Out-Null[0m
+2026-12-04T17:22:37.1589546Z [36;1m@{[0m
+2026-12-04T17:22:37.1589898Z [36;1m  source_commit = $env:GITHUB_SHA[0m
+2026-12-04T17:22:37.1590238Z [36;1m  configuration = 'Debug'[0m
+2026-12-04T17:22:37.1590607Z [36;1m  runner_os = $env:RUNNER_OS[0m
+2026-12-04T17:22:37.1591037Z [36;1m  image_os = $env:ImageOS[0m
+2026-12-04T17:22:37.1591353Z [36;1m  image_version = $env:ImageVersion[0m
+2026-12-04T17:22:37.1591791Z [36;1m  os_version = [System.Environment]::OSVersion.VersionString[0m
+2026-12-04T17:22:37.1592253Z [36;1m  cmake = (cmake --version | Select-Object -First 1)[0m
+2026-12-04T17:22:37.1592643Z [36;1m  python = (python --version)[0m
+2026-12-04T17:22:37.1593089Z [36;1m} | ConvertTo-Json | Set-Content build-windows/evidence/environment.json[0m
+2026-12-04T17:22:37.1593674Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-04T17:22:37.1734525Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-04T17:22:37.1734954Z ##[endgroup]
+2026-12-04T17:22:38.5345446Z ##[group]Run $pythonPath = (Get-Command python).Source
+2026-12-04T17:22:38.5346059Z [36;1m$pythonPath = (Get-Command python).Source[0m
+2026-12-04T17:22:38.5346858Z [36;1mcmake -S . -B build-windows -G 'Visual Studio 17 2022' -A x64 -DBUILD_TESTING=ON -DVOICE_MIDI_BUILD_TOOLS=ON "-DPython3_EXECUTABLE=$pythonPath" | Tee-Object build-windows/evidence/configure.txt[0m
+2026-12-04T17:22:38.5347705Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-04T17:22:38.5385382Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-04T17:22:38.5385834Z ##[endgroup]
+2026-12-04T17:22:39.1169846Z -- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.20348.
+2026-12-04T17:22:52.7535944Z -- The C compiler identification is MSVC 19.44.35230.0
+2026-12-04T17:22:53.9936475Z -- The CXX compiler identification is MSVC 19.44.35230.0
+2026-12-04T17:22:54.1258188Z -- Detecting C compiler ABI info
+2026-12-04T17:22:55.0747264Z -- Detecting C compiler ABI info - done
+2026-12-04T17:22:55.0888401Z -- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+2026-12-04T17:22:55.0898542Z -- Detecting C compile features
+2026-12-04T17:22:55.0954007Z -- Detecting C compile features - done
+2026-12-04T17:22:55.1143405Z -- Detecting CXX compiler ABI info
+2026-12-04T17:22:55.7227613Z -- Detecting CXX compiler ABI info - done
+2026-12-04T17:22:55.7399471Z -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+2026-12-04T17:22:55.7402261Z -- Detecting CXX compile features
+2026-12-04T17:22:55.7412165Z -- Detecting CXX compile features - done
+2026-12-04T17:22:56.0275184Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+2026-12-04T17:22:57.6816016Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+2026-12-04T17:22:57.6817211Z -- Looking for pthread_create in pthreads
+2026-12-04T17:22:58.2097598Z -- Looking for pthread_create in pthreads - not found
+2026-12-04T17:22:58.2098211Z -- Looking for pthread_create in pthread
+2026-12-04T17:22:58.7193860Z -- Looking for pthread_create in pthread - not found
+2026-12-04T17:22:58.7347150Z -- Found Threads: TRUE
+2026-12-04T17:23:05.4458819Z -- Configuring juceaide
+2026-12-04T17:23:08.9964506Z -- Building juceaide
+2026-12-04T17:24:25.1654279Z -- Exporting juceaide
+2026-12-04T17:24:25.1660336Z -- Testing juceaide
+2026-12-04T17:24:25.2155275Z -- Finished setting up juceaide
+2026-12-04T17:24:25.2346020Z -- Configuring done (106.4s)
+2026-12-04T17:24:25.4158043Z -- Generating done (0.2s)
+2026-12-04T17:24:25.4166964Z -- Build files have been written to: D:/a/flow-state/flow-state/build-windows
+2026-12-04T17:24:25.4871025Z ##[group]Run cmake --build build-windows --config Debug --parallel 2 | Tee-Object build-windows/evidence/build.txt
+2026-12-04T17:24:25.4871846Z [36;1mcmake --build build-windows --config Debug --parallel 2 | Tee-Object build-windows/evidence/build.txt[0m
+2026-12-04T17:24:25.4872404Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-04T17:24:25.4903991Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-04T17:24:25.4904405Z ##[endgroup]
+2026-12-04T17:24:25.8421194Z MSBuild version 17.14.60+43b635718 for .NET Framework
+2026-12-04T17:24:25.8630452Z 
+2026-12-04T17:24:26.1065959Z   Checking File Globs
+2026-12-04T17:24:26.3747542Z   1>Checking Build System
+2026-12-04T17:24:26.5371706Z   Generating VoiceMidi_artefacts/JuceLibraryCode/VoiceMidi_resources.rc
+2026-12-04T17:24:26.5584240Z   Building Custom Rule D:/a/flow-state/flow-state/CMakeLists.txt
+2026-12-04T17:24:26.6514041Z   Building VST3 manifest helper for VoiceMidi
+2026-12-04T17:24:26.6790490Z   -- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.20348.
+2026-12-04T17:24:27.6084921Z   -- The CXX compiler identification is MSVC 19.44.35230.0
+2026-12-04T17:24:27.6929541Z   -- Detecting CXX compiler ABI info
+2026-12-04T17:24:28.2978495Z   -- Detecting CXX compiler ABI info - done
+2026-12-04T17:24:28.3119790Z   -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+2026-12-04T17:24:28.3120889Z   -- Detecting CXX compile features
+2026-12-04T17:24:28.3133732Z   -- Detecting CXX compile features - done
+2026-12-04T17:24:28.3157434Z   -- Configuring done (1.6s)
+2026-12-04T17:24:28.3302670Z   -- Generating done (0.0s)
+2026-12-04T17:24:28.3308366Z   -- Build files have been written to: D:/a/flow-state/flow-state/build-windows/vst3_helpers/VoiceMidi
+2026-12-04T17:24:28.4353287Z   MSBuild version 17.14.60+43b635718 for .NET Framework
+2026-12-04T17:24:28.4604451Z   
+2026-12-04T17:24:28.7241806Z     1>Checking Build System
+2026-12-04T17:24:28.8563023Z     Building Custom Rule D:/a/flow-state/flow-state/build-windows/_deps/juce-src/extras/Build/CMake/juce_vst3_helper/CMakeLists.txt
+2026-12-04T17:24:28.9661993Z     juce_VST3ManifestHelper.cpp
+2026-12-04T17:24:30.8075404Z     vst3_helper.vcxproj -> D:\a\flow-state\flow-state\build-windows\vst3_helpers\VoiceMidi\vst3_helper.exe
+2026-12-04T17:24:30.8544006Z     Building Custom Rule D:/a/flow-state/flow-state/build-windows/_deps/juce-src/extras/Build/CMake/juce_vst3_helper/CMakeLists.txt
+2026-12-04T17:24:30.9053141Z   Building Custom Rule D:/a/flow-state/flow-state/CMakeLists.txt
+2026-12-04T17:24:31.1349666Z   VoiceMidi_rc_lib.vcxproj -> D:\a\flow-state\flow-state\build-windows\VoiceMidi_rc_lib.dir\Debug\VoiceMidi_rc_lib.lib
+2026-12-04T17:24:31.2248837Z   Building Custom Rule D:/a/flow-state/flow-state/CMakeLists.txt
+2026-12-04T17:24:31.3348963Z   MusicalTime.cpp
+2026-12-04T17:24:31.6037097Z   Clip.cpp
+2026-12-04T17:24:31.9725519Z   Session.cpp
+2026-12-04T17:24:32.3172722Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiCore.vcxproj]
+2026-12-04T17:24:32.3194862Z   (compiling source file '../Source/Core/Session.cpp')
+2026-12-04T17:24:32.3195518Z       D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1):
+2026-12-04T17:24:32.3198302Z       the template instantiation context (the oldest one first) is
+2026-12-04T17:24:32.3199754Z           D:\a\flow-state\flow-state\Source\Capture\CaptureController.h(104,28):
+2026-12-04T17:24:32.3201339Z           see reference to class template instantiation 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>' being compiled
+2026-12-04T17:24:32.3202273Z   
+2026-12-04T17:24:32.3205607Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(31,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiCore.vcxproj]
+2026-12-04T17:24:32.3207444Z   (compiling source file '../Source/Core/Session.cpp')
+2026-12-04T17:24:32.3207883Z   
+2026-12-04T17:24:32.7327653Z   SessionCodec.cpp
+2026-12-04T17:24:33.0211576Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiCore.vcxproj]
+2026-12-04T17:24:33.0213300Z   (compiling source file '../Source/State/SessionCodec.cpp')
+2026-12-04T17:24:33.0214104Z       D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1):
+2026-12-04T17:24:33.0214855Z       the template instantiation context (the oldest one first) is
+2026-12-04T17:24:33.0215605Z           D:\a\flow-state\flow-state\Source\Capture\CaptureController.h(104,28):
+2026-12-04T17:24:33.0216676Z           see reference to class template instantiation 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>' being compiled
+2026-12-04T17:24:33.0217381Z   
+2026-12-04T17:24:33.0218561Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(31,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiCore.vcxproj]
+2026-12-04T17:24:33.0219891Z   (compiling source file '../Source/State/SessionCodec.cpp')
+2026-12-04T17:24:33.0220386Z   
+2026-12-04T17:24:33.2950992Z   CompositionWorker.cpp
+2026-12-04T17:24:33.5873709Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiCore.vcxproj]
+2026-12-04T17:24:33.5876769Z   (compiling source file '../Source/State/CompositionWorker.cpp')
+2026-12-04T17:24:33.5877473Z       D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1):
+2026-12-04T17:24:33.5878063Z       the template instantiation context (the oldest one first) is
+2026-12-04T17:24:33.5878655Z           D:\a\flow-state\flow-state\Source\Capture\CaptureController.h(104,28):
+2026-12-04T17:24:33.5879487Z           see reference to class template instantiation 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>' being compiled
+2026-12-04T17:24:33.5880045Z   
+2026-12-04T17:24:33.5880949Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(31,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiCore.vcxproj]
+2026-12-04T17:24:33.5881930Z   (compiling source file '../Source/State/CompositionWorker.cpp')
+2026-12-04T17:24:33.5882299Z   
+2026-12-04T17:24:33.8839487Z   PreviewEngine.cpp
+2026-12-04T17:24:34.1860519Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiCore.vcxproj]
+2026-12-04T17:24:34.1862230Z   (compiling source file '../Source/Midi/PreviewEngine.cpp')
+2026-12-04T17:24:34.1862835Z       D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1):
+2026-12-04T17:24:34.1863405Z       the template instantiation context (the oldest one first) is
+2026-12-04T17:24:34.1864338Z           D:\a\flow-state\flow-state\Source\Capture\CaptureController.h(104,28):
+2026-12-04T17:24:34.1865206Z           see reference to class template instantiation 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>' being compiled
+2026-12-04T17:24:34.1865874Z   
+2026-12-04T17:24:34.1867769Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(31,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiCore.vcxproj]
+2026-12-04T17:24:34.1868745Z   (compiling source file '../Source/Midi/PreviewEngine.cpp')
+2026-12-04T17:24:34.1869166Z   
+2026-12-04T17:24:34.3400313Z   MidiExporter.cpp
+2026-12-04T17:24:34.6407224Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiCore.vcxproj]
+2026-12-04T17:24:34.6408886Z   (compiling source file '../Source/Midi/MidiExporter.cpp')
+2026-12-04T17:24:34.6409509Z       D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1):
+2026-12-04T17:24:34.6410165Z       the template instantiation context (the oldest one first) is
+2026-12-04T17:24:34.6410840Z           D:\a\flow-state\flow-state\Source\Capture\CaptureController.h(104,28):
+2026-12-04T17:24:34.6411916Z           see reference to class template instantiation 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>' being compiled
+2026-12-04T17:24:34.6412742Z   
+2026-12-04T17:24:34.6414011Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(31,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiCore.vcxproj]
+2026-12-04T17:24:34.6415467Z   (compiling source file '../Source/Midi/MidiExporter.cpp')
+2026-12-04T17:24:34.6415968Z   
+2026-12-04T17:24:34.9650719Z   CaptureController.cpp
+2026-12-04T17:24:35.2623036Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiCore.vcxproj]
+2026-12-04T17:24:35.2624621Z   (compiling source file '../Source/Capture/CaptureController.cpp')
+2026-12-04T17:24:35.2626314Z       D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1):
+2026-12-04T17:24:35.2627095Z       the template instantiation context (the oldest one first) is
+2026-12-04T17:24:35.2627816Z           D:\a\flow-state\flow-state\Source\Capture\CaptureController.h(104,28):
+2026-12-04T17:24:35.2628985Z           see reference to class template instantiation 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>' being compiled
+2026-12-04T17:24:35.2629884Z   
+2026-12-04T17:24:35.2631361Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(31,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiCore.vcxproj]
+2026-12-04T17:24:35.2633057Z   (compiling source file '../Source/Capture/CaptureController.cpp')
+2026-12-04T17:24:35.2633632Z   
+2026-12-04T17:24:35.3955476Z   Analyzer.cpp
+2026-12-04T17:24:35.6914266Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiCore.vcxproj]
+2026-12-04T17:24:35.6915850Z   (compiling source file '../Source/DSP/Analyzer.cpp')
+2026-12-04T17:24:35.6917087Z       D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1):
+2026-12-04T17:24:35.6917812Z       the template instantiation context (the oldest one first) is
+2026-12-04T17:24:35.6918777Z           D:\a\flow-state\flow-state\Source\Capture\CaptureController.h(104,28):
+2026-12-04T17:24:35.6919645Z           see reference to class template instantiation 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>' being compiled
+2026-12-04T17:24:35.6920406Z   
+2026-12-04T17:24:35.6921721Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(31,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiCore.vcxproj]
+2026-12-04T17:24:35.6922745Z   (compiling source file '../Source/DSP/Analyzer.cpp')
+2026-12-04T17:24:35.6923074Z   
+2026-12-04T17:24:35.9936366Z   AnalysisWorker.cpp
+2026-12-04T17:24:36.2907231Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiCore.vcxproj]
+2026-12-04T17:24:36.2908981Z   (compiling source file '../Source/DSP/AnalysisWorker.cpp')
+2026-12-04T17:24:36.2909541Z       D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1):
+2026-12-04T17:24:36.2910084Z       the template instantiation context (the oldest one first) is
+2026-12-04T17:24:36.2910618Z           D:\a\flow-state\flow-state\Source\Capture\CaptureController.h(104,28):
+2026-12-04T17:24:36.2911321Z           see reference to class template instantiation 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>' being compiled
+2026-12-04T17:24:36.2911887Z   
+2026-12-04T17:24:36.2912735Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(31,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiCore.vcxproj]
+2026-12-04T17:24:36.2913683Z   (compiling source file '../Source/DSP/AnalysisWorker.cpp')
+2026-12-04T17:24:36.2914039Z   
+2026-12-04T17:24:36.6059784Z   Scale.cpp
+2026-12-04T17:24:36.9294469Z   Voicing.cpp
+2026-12-04T17:24:37.2573478Z   Generating Code...
+2026-12-04T17:24:37.7018626Z   VoiceMidiCore.vcxproj -> D:\a\flow-state\flow-state\build-windows\Debug\VoiceMidiCore.lib
+2026-12-04T17:24:37.7550228Z   Building Custom Rule D:/a/flow-state/flow-state/CMakeLists.txt
+2026-12-04T17:24:37.8956787Z   PluginProcessor.cpp
+2026-12-04T17:24:40.1570656Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidi.vcxproj]
+2026-12-04T17:24:40.1602370Z   (compiling source file '../Source/Plugin/PluginProcessor.cpp')
+2026-12-04T17:24:40.1603287Z       D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1):
+2026-12-04T17:24:40.1604398Z       the template instantiation context (the oldest one first) is
+2026-12-04T17:24:40.1605092Z           D:\a\flow-state\flow-state\Source\Capture\CaptureController.h(104,28):
+2026-12-04T17:24:40.1606828Z           see reference to class template instantiation 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>' being compiled
+2026-12-04T17:24:40.1607575Z   
+2026-12-04T17:24:40.1608914Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(31,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidi.vcxproj]
+2026-12-04T17:24:40.1610320Z   (compiling source file '../Source/Plugin/PluginProcessor.cpp')
+2026-12-04T17:24:40.1610802Z   
+2026-12-04T17:24:41.3406507Z   ExportWorker.cpp
+2026-12-04T17:24:41.6382925Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidi.vcxproj]
+2026-12-04T17:24:41.6384810Z   (compiling source file '../Source/Plugin/ExportWorker.cpp')
+2026-12-04T17:24:41.6385479Z       D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1):
+2026-12-04T17:24:41.6386046Z       the template instantiation context (the oldest one first) is
+2026-12-04T17:24:41.6386672Z           D:\a\flow-state\flow-state\Source\Capture\CaptureController.h(104,28):
+2026-12-04T17:24:41.6387831Z           see reference to class template instantiation 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>' being compiled
+2026-12-04T17:24:41.6388659Z   
+2026-12-04T17:24:41.6389893Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(31,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidi.vcxproj]
+2026-12-04T17:24:41.6391342Z   (compiling source file '../Source/Plugin/ExportWorker.cpp')
+2026-12-04T17:24:41.6391842Z   
+2026-12-04T17:24:43.6035908Z   PluginEditor.cpp
+2026-12-04T17:24:45.8345518Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidi.vcxproj]
+2026-12-04T17:24:45.8347718Z   (compiling source file '../Source/UI/PluginEditor.cpp')
+2026-12-04T17:24:45.8348460Z       D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1):
+2026-12-04T17:24:45.8349176Z       the template instantiation context (the oldest one first) is
+2026-12-04T17:24:45.8349866Z           D:\a\flow-state\flow-state\Source\Capture\CaptureController.h(104,28):
+2026-12-04T17:24:45.8350969Z           see reference to class template instantiation 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>' being compiled
+2026-12-04T17:24:45.8351842Z   
+2026-12-04T17:24:45.8353458Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(31,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidi.vcxproj]
+2026-12-04T17:24:45.8355028Z   (compiling source file '../Source/UI/PluginEditor.cpp')
+2026-12-04T17:24:45.8355536Z   
+2026-12-04T17:24:47.2764018Z   PianoRoll.cpp
+2026-12-04T17:24:47.5750970Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidi.vcxproj]
+2026-12-04T17:24:47.5752739Z   (compiling source file '../Source/UI/PianoRoll.cpp')
+2026-12-04T17:24:47.5753511Z       D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1):
+2026-12-04T17:24:47.5754334Z       the template instantiation context (the oldest one first) is
+2026-12-04T17:24:47.5755030Z           D:\a\flow-state\flow-state\Source\Capture\CaptureController.h(104,28):
+2026-12-04T17:24:47.5756124Z           see reference to class template instantiation 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>' being compiled
+2026-12-04T17:24:47.5756982Z   
+2026-12-04T17:24:47.5757984Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(31,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidi.vcxproj]
+2026-12-04T17:24:47.5759019Z   (compiling source file '../Source/UI/PianoRoll.cpp')
+2026-12-04T17:24:47.5759373Z   
+2026-12-04T17:24:49.9785560Z   juce_audio_processors.cpp
+2026-12-04T17:24:53.9494343Z   juce_gui_extra.cpp
+2026-12-04T17:24:57.8873936Z   juce_gui_basics.cpp
+2026-12-04T17:25:04.0835555Z   juce_gui_basics_2.cpp
+2026-12-04T17:25:07.1551657Z   juce_gui_basics_3.cpp
+2026-12-04T17:25:11.8076729Z   juce_gui_basics_4.cpp
+2026-12-04T17:25:15.2448887Z   juce_gui_basics_5.cpp
+2026-12-04T17:25:18.6555256Z   juce_graphics.cpp
+2026-12-04T17:25:25.4699675Z   juce_graphics_Harfbuzz.cpp
+2026-12-04T17:25:32.5111803Z   juce_events.cpp
+2026-12-04T17:25:34.8433698Z   juce_core.cpp
+2026-12-04T17:25:38.0423989Z   juce_core_CompilationTime.cpp
+2026-12-04T17:25:38.0484737Z   juce_data_structures.cpp
+2026-12-04T17:25:39.8593570Z   juce_audio_processors_headless.cpp
+2026-12-04T17:25:43.3546618Z   juce_audio_processors_headless_ara.cpp
+2026-12-04T17:25:43.3612051Z   juce_audio_processors_headless_lv2_libs.cpp
+2026-12-04T17:25:43.3680472Z   Generating Code...
+2026-12-04T17:25:51.4222548Z   Compiling...
+2026-12-04T17:25:51.4223093Z   juce_audio_basics.cpp
+2026-12-04T17:25:54.1029993Z   juce_audio_utils.cpp
+2026-12-04T17:25:58.4198589Z   juce_audio_formats.cpp
+2026-12-04T17:26:01.6572807Z   juce_audio_devices.cpp
+2026-12-04T17:26:06.0852625Z   Generating Code...
+2026-12-04T17:26:07.9615233Z   juce_graphics_Sheenbidi.c
+2026-12-04T17:26:09.5776009Z   VoiceMidi.vcxproj -> D:\a\flow-state\flow-state\build-windows\VoiceMidi_artefacts\Debug\Voice-to-MIDI_SharedCode.lib
+2026-12-04T17:26:09.6334090Z   Building Custom Rule D:/a/flow-state/flow-state/CMakeLists.txt
+2026-12-04T17:26:09.7107118Z   juce_audio_plugin_client_AAX.cpp
+2026-12-04T17:26:09.7222043Z   juce_audio_plugin_client_AAX_utils.cpp
+2026-12-04T17:26:09.7276426Z   juce_audio_plugin_client_ARA.cpp
+2026-12-04T17:26:09.7330052Z   juce_audio_plugin_client_LV2.cpp
+2026-12-04T17:26:09.7389209Z   juce_audio_plugin_client_Standalone.cpp
+2026-12-04T17:26:09.7447388Z   juce_audio_plugin_client_Unity.cpp
+2026-12-04T17:26:09.7503882Z   juce_audio_plugin_client_VST2.cpp
+2026-12-04T17:26:09.7565953Z   juce_audio_plugin_client_VST3.cpp
+2026-12-04T17:26:15.9839573Z   Generating Code...
+2026-12-04T17:26:17.4158797Z      Creating library D:/a/flow-state/flow-state/build-windows/VoiceMidi_artefacts/Debug/VST3/Voice-to-MIDI.lib and object D:/a/flow-state/flow-state/build-windows/VoiceMidi_artefacts/Debug/VST3/Voice-to-MIDI.exp
+2026-12-04T17:26:18.0970425Z   VoiceMidi_VST3.vcxproj -> D:\a\flow-state\flow-state\build-windows\VoiceMidi_artefacts\Debug\VST3\Voice-to-MIDI.vst3\Contents\x86_64-win\Voice-to-MIDI.vst3
+2026-12-04T17:26:18.1508277Z   removing moduleinfo.json
+2026-12-04T17:26:18.2023744Z   creating D:/a/flow-state/flow-state/build-windows/VoiceMidi_artefacts/Debug/VST3/Voice-to-MIDI.vst3/Contents/Resources/moduleinfo.json
+2026-12-04T17:26:18.7062925Z   Building Custom Rule D:/a/flow-state/flow-state/CMakeLists.txt
+2026-12-04T17:26:18.7112666Z   Building Custom Rule D:/a/flow-state/flow-state/CMakeLists.txt
+2026-12-04T17:26:18.7857885Z   Analyze.cpp
+2026-12-04T17:26:18.7877678Z   Benchmark.cpp
+2026-12-04T17:26:18.8185657Z   Building Custom Rule D:/a/flow-state/flow-state/CMakeLists.txt
+2026-12-04T17:26:18.9017645Z   CaptureTests.cpp
+2026-12-04T17:26:20.3112422Z   VoiceMidiCaptureTests.vcxproj -> D:\a\flow-state\flow-state\build-windows\Debug\VoiceMidiCaptureTests.exe
+2026-12-04T17:26:20.3966711Z   Building Custom Rule D:/a/flow-state/flow-state/CMakeLists.txt
+2026-12-04T17:26:20.4666598Z   DspTests.cpp
+2026-12-04T17:26:21.0471210Z   VoiceMidiAnalyze.vcxproj -> D:\a\flow-state\flow-state\build-windows\Debug\VoiceMidiAnalyze.exe
+2026-12-04T17:26:21.1352997Z   Building Custom Rule D:/a/flow-state/flow-state/CMakeLists.txt
+2026-12-04T17:26:21.2212860Z   EditorTests.cpp
+2026-12-04T17:26:22.0445004Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiBenchmark.vcxproj]
+2026-12-04T17:26:22.0450003Z   (compiling source file '../Tools/Benchmark.cpp')
+2026-12-04T17:26:22.0453127Z       D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1):
+2026-12-04T17:26:22.0454691Z       the template instantiation context (the oldest one first) is
+2026-12-04T17:26:22.0456257Z           D:\a\flow-state\flow-state\Source\Capture\CaptureController.h(104,28):
+2026-12-04T17:26:22.0458154Z           see reference to class template instantiation 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>' being compiled
+2026-12-04T17:26:22.0460330Z   
+2026-12-04T17:26:22.0462485Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(31,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiBenchmark.vcxproj]
+2026-12-04T17:26:22.0464879Z   (compiling source file '../Tools/Benchmark.cpp')
+2026-12-04T17:26:22.0465897Z   
+2026-12-04T17:26:22.8273846Z   VoiceMidiDspTests.vcxproj -> D:\a\flow-state\flow-state\build-windows\Debug\VoiceMidiDspTests.exe
+2026-12-04T17:26:22.9150969Z   Building Custom Rule D:/a/flow-state/flow-state/CMakeLists.txt
+2026-12-04T17:26:22.9874944Z   Fixture.cpp
+2026-12-04T17:26:23.0333909Z D:\a\flow-state\flow-state\Tools\Benchmark.cpp(47,24): error C2589: '(': illegal token on right side of '::' [D:\a\flow-state\flow-state\build-windows\VoiceMidiBenchmark.vcxproj]
+2026-12-04T17:26:23.0410951Z D:\a\flow-state\flow-state\Tools\Benchmark.cpp(47,24): error C2059: syntax error: ')' [D:\a\flow-state\flow-state\build-windows\VoiceMidiBenchmark.vcxproj]
+2026-12-04T17:26:23.0912769Z D:\a\flow-state\flow-state\Tools\Benchmark.cpp(141,51): error C2589: '(': illegal token on right side of '::' [D:\a\flow-state\flow-state\build-windows\VoiceMidiBenchmark.vcxproj]
+2026-12-04T17:26:23.0914686Z D:\a\flow-state\flow-state\Tools\Benchmark.cpp(141,51): error C2059: syntax error: ')' [D:\a\flow-state\flow-state\build-windows\VoiceMidiBenchmark.vcxproj]
+2026-12-04T17:26:23.1004705Z D:\a\flow-state\flow-state\Tools\Benchmark.cpp(174,52): error C2589: '(': illegal token on right side of '::' [D:\a\flow-state\flow-state\build-windows\VoiceMidiBenchmark.vcxproj]
+2026-12-04T17:26:23.1012192Z D:\a\flow-state\flow-state\Tools\Benchmark.cpp(174,52): error C2059: syntax error: ')' [D:\a\flow-state\flow-state\build-windows\VoiceMidiBenchmark.vcxproj]
+2026-12-04T17:26:23.1019411Z D:\a\flow-state\flow-state\Tools\Benchmark.cpp(179,72): error C2589: '(': illegal token on right side of '::' [D:\a\flow-state\flow-state\build-windows\VoiceMidiBenchmark.vcxproj]
+2026-12-04T17:26:23.1024624Z D:\a\flow-state\flow-state\Tools\Benchmark.cpp(179,72): error C2059: syntax error: ')' [D:\a\flow-state\flow-state\build-windows\VoiceMidiBenchmark.vcxproj]
+2026-12-04T17:26:23.1027168Z D:\a\flow-state\flow-state\Tools\Benchmark.cpp(181,17): error C2589: '(': illegal token on right side of '::' [D:\a\flow-state\flow-state\build-windows\VoiceMidiBenchmark.vcxproj]
+2026-12-04T17:26:23.1029448Z D:\a\flow-state\flow-state\Tools\Benchmark.cpp(181,17): error C2059: syntax error: ')' [D:\a\flow-state\flow-state\build-windows\VoiceMidiBenchmark.vcxproj]
+2026-12-04T17:26:23.2560838Z   Building Custom Rule D:/a/flow-state/flow-state/CMakeLists.txt
+2026-12-04T17:26:23.3347089Z   MidiTests.cpp
+2026-12-04T17:26:24.2075888Z   VoiceMidiFixture.vcxproj -> D:\a\flow-state\flow-state\build-windows\Debug\VoiceMidiFixture.exe
+2026-12-04T17:26:24.2849607Z   Building Custom Rule D:/a/flow-state/flow-state/CMakeLists.txt
+2026-12-04T17:26:24.3670406Z   ProcessorTests.cpp
+2026-12-04T17:26:24.3934970Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiEditorTests.vcxproj]
+2026-12-04T17:26:24.3936966Z   (compiling source file '../Tests/Integration/EditorTests.cpp')
+2026-12-04T17:26:24.3937796Z       D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1):
+2026-12-04T17:26:24.3938504Z       the template instantiation context (the oldest one first) is
+2026-12-04T17:26:24.3939347Z           D:\a\flow-state\flow-state\Source\Capture\CaptureController.h(104,28):
+2026-12-04T17:26:24.3940429Z           see reference to class template instantiation 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>' being compiled
+2026-12-04T17:26:24.3943004Z   
+2026-12-04T17:26:24.3944774Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(31,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiEditorTests.vcxproj]
+2026-12-04T17:26:24.3947296Z   (compiling source file '../Tests/Integration/EditorTests.cpp')
+2026-12-04T17:26:24.3951743Z   
+2026-12-04T17:26:27.4198562Z   Building Custom Rule D:/a/flow-state/flow-state/CMakeLists.txt
+2026-12-04T17:26:27.4792381Z MSVCRTD.lib(exe_main.obj) : error LNK2019: unresolved external symbol main referenced in function "int __cdecl invoke_main(void)" (?invoke_main@@YAHXZ) [D:\a\flow-state\flow-state\build-windows\VoiceMidiEditorTests.vcxproj]
+2026-12-04T17:26:27.5157462Z   CoreTests.cpp
+2026-12-04T17:26:27.5591722Z     Hint on symbols that are defined and could potentially match:
+2026-12-04T17:26:27.5881645Z       "public: static int __cdecl juce::JUCEApplicationBase::main(void)" (?main@JUCEApplicationBase@juce@@SAHXZ)
+2026-12-04T17:26:27.6014177Z D:\a\flow-state\flow-state\build-windows\Debug\VoiceMidiEditorTests.exe : fatal error LNK1120: 1 unresolved externals [D:\a\flow-state\flow-state\build-windows\VoiceMidiEditorTests.vcxproj]
+2026-12-04T17:26:28.0514287Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiProcessorTests.vcxproj]
+2026-12-04T17:26:28.0515984Z   (compiling source file '../Tests/Integration/ProcessorTests.cpp')
+2026-12-04T17:26:28.0519499Z       D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(30,1):
+2026-12-04T17:26:28.0520071Z       the template instantiation context (the oldest one first) is
+2026-12-04T17:26:28.0520621Z           D:\a\flow-state\flow-state\Source\Capture\CaptureController.h(104,28):
+2026-12-04T17:26:28.0521344Z           see reference to class template instantiation 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>' being compiled
+2026-12-04T17:26:28.0521895Z   
+2026-12-04T17:26:28.0522703Z D:\a\flow-state\flow-state\Source\Capture\SpscQueue.h(31,1): warning C4324: 'voice_midi::SpscQueue<voice_midi::CaptureController::Command,17>': structure was padded due to alignment specifier [D:\a\flow-state\flow-state\build-windows\VoiceMidiProcessorTests.vcxproj]
+2026-12-04T17:26:28.0523695Z   (compiling source file '../Tests/Integration/ProcessorTests.cpp')
+2026-12-04T17:26:28.0524035Z   
+2026-12-04T17:26:28.2908599Z   VoiceMidiMidiTests.vcxproj -> D:\a\flow-state\flow-state\build-windows\Debug\VoiceMidiMidiTests.exe
+2026-12-04T17:26:28.6211064Z   VoiceMidiTests.vcxproj -> D:\a\flow-state\flow-state\build-windows\Debug\VoiceMidiTests.exe
+2026-12-04T17:26:28.6598486Z   Building Custom Rule D:/a/flow-state/flow-state/CMakeLists.txt
+2026-12-04T17:26:28.7022637Z   Building Custom Rule D:/a/flow-state/flow-state/CMakeLists.txt
+2026-12-04T17:26:28.7361903Z   WorkflowTests.cpp
+2026-12-04T17:26:28.7889379Z   StandaloneApp.cpp
+2026-12-04T17:26:30.6976376Z   VoiceMidiWorkflowTests.vcxproj -> D:\a\flow-state\flow-state\build-windows\Debug\VoiceMidiWorkflowTests.exe
+2026-12-04T17:26:31.2090269Z   VoiceMidiProcessorTests.vcxproj -> D:\a\flow-state\flow-state\build-windows\Debug\VoiceMidiProcessorTests.exe
+2026-12-04T17:26:32.8953173Z   juce_audio_plugin_client_AAX.cpp
+2026-12-04T17:26:32.9015594Z   juce_audio_plugin_client_AAX_utils.cpp
+2026-12-04T17:26:32.9069826Z   juce_audio_plugin_client_ARA.cpp
+2026-12-04T17:26:32.9122815Z   juce_audio_plugin_client_LV2.cpp
+2026-12-04T17:26:32.9179726Z   juce_audio_plugin_client_Standalone.cpp
+2026-12-04T17:26:36.5117860Z   juce_audio_plugin_client_Unity.cpp
+2026-12-04T17:26:36.5176323Z   juce_audio_plugin_client_VST2.cpp
+2026-12-04T17:26:36.5233148Z   juce_audio_plugin_client_VST3.cpp
+2026-12-04T17:26:36.5297620Z   Generating Code...
+2026-12-04T17:26:37.9157767Z   VoiceMidi_Standalone.vcxproj -> D:\a\flow-state\flow-state\build-windows\VoiceMidi_artefacts\Debug\Standalone\Voice-to-MIDI.exe
+2026-12-04T17:26:37.9798353Z ##[error]Process completed with exit code 1.
+2026-12-04T17:26:37.9972515Z ##[group]Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+2026-12-04T17:26:37.9972989Z with:
+2026-12-04T17:26:37.9973279Z   name: windows-x64-Debug-evidence
+2026-12-04T17:26:37.9973556Z   retention-days: 14
+2026-12-04T17:26:37.9973803Z   if-no-files-found: error
+2026-12-04T17:26:37.9974634Z   path: build-windows/evidence/
+build-windows/CMakeCache.txt
+build-windows/CMakeFiles/CMakeConfigureLog.yaml
+build-windows/Testing/Temporary/LastTest.log
+build-windows/Testing/Temporary/LastTestsFailed.log
+
+2026-12-04T17:26:37.9975401Z   compression-level: 6
+2026-12-04T17:26:37.9975638Z   overwrite: false
+2026-12-04T17:26:37.9975922Z   include-hidden-files: false
+2026-12-04T17:26:37.9976159Z ##[endgroup]
+2026-12-04T17:26:38.1655617Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-04T17:26:38.1659569Z The least common ancestor is D:\a\flow-state\flow-state\build-windows. This will be the root directory of the artifact
+2026-12-04T17:26:38.1660494Z With the provided path, there will be 5 files uploaded
+2026-12-04T17:26:38.1664765Z Artifact name is valid!
+2026-12-04T17:26:38.1666043Z Root directory input is valid!
+2026-12-04T17:26:38.5375469Z Beginning upload of artifact content to blob storage
+2026-12-04T17:26:38.7757147Z Uploaded bytes 12299
+2026-12-04T17:26:38.8318427Z Finished uploading artifact content to blob storage!
+2026-12-04T17:26:38.8319398Z SHA256 digest of uploaded artifact zip is d40b7e406e93e93a23c3cbc8ac602fa9d40af84d3f7789f1f1ee8e3c008a4908
+2026-12-04T17:26:38.8321082Z Finalizing artifact upload
+2026-12-04T17:26:39.3948197Z Artifact windows-x64-Debug-evidence.zip successfully finalized. Artifact ID 15869411362
+2026-12-04T17:26:39.3949155Z Artifact windows-x64-Debug-evidence has been successfully uploaded! Final size is 12299 bytes. Artifact ID is 15869411362
+2026-12-04T17:26:39.3955403Z Artifact download URL: https://github.com/ThePaulin/flow-state/actions/runs/47386284205/artifacts/15869411362
+2026-12-04T17:26:39.4290758Z Post job cleanup.
+2026-12-04T17:26:39.5867297Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-04T17:26:39.6129051Z git version 2.56.1.windows.1
+2026-12-04T17:26:39.6185533Z Temporarily overriding HOME='D:\a\_temp\8535107a-8448-445c-ae28-4e0c94758f8d' before making global git config changes
+2026-12-04T17:26:39.6186517Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T17:26:39.6194884Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\flow-state\flow-state
+2026-12-04T17:26:39.6468406Z Removing SSH command configuration
+2026-12-04T17:26:39.6479265Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T17:26:39.6765652Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-04T17:26:40.1054419Z Removing HTTP extra header
+2026-12-04T17:26:40.1063763Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T17:26:40.1327207Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-04T17:26:40.5589449Z Removing includeIf entries pointing to credentials config files
+2026-12-04T17:26:40.5599521Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T17:26:40.5865826Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-04T17:26:41.0331140Z Cleaning up orphan processes
+2026-12-04T17:26:41.0810778Z Terminate orphan process: pid (6908) (vctip)
+2026-12-04T17:26:41.0857296Z Terminate orphan process: pid (2588) (MSBuild)
+2026-12-04T17:26:41.1007917Z Terminate orphan process: pid (6432) (conhost)
+

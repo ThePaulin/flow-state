@@ -1,0 +1,2 @@
+Exit: 0
+Processor layouts, irregular blocks, monitor-off silence and lifecycle passed

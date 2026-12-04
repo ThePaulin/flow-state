@@ -108,6 +108,8 @@ Evidence: [M7 validation](docs/validation/M7.md). M7 remains incomplete. Local b
 
 Add new tasks here with a concrete failure, proposed fix and evidence needed. Do not quietly broaden the first milestone or check off unavailable validation.
 
+- [x] Reproduce/fix stale export-cache owner-marker CRLF mismatch; isolated filesystem regression preserves active/recent/unowned files and enforces 128-directory/file bounds. Actual writer emits LF. See `docs/validation/EXPORT_CACHE.md`; Windows follow-up remains in CI.
+
 - [x] Diagnose the Clang 17 ASan startup stall with an empty reproducer and sampled recursion; obtain 8/8 current ASan/UBSan core suites using installed CLT 21/SDK 26.5. The older runtime remains unusable here; see `docs/validation/SANITIZERS.md`.
 - [x] In M1, separate JUCE Standalone's default feedback input mute from plugin Monitor Off so capture receives real input while output remains silent; verify meter/capture independently of monitor state.
 - [x] Complete current Debug rebuild/link using documented compact flags after initial disk exhaustion; ten current suites pass. Full-symbol clean build remains optional/unmeasured.

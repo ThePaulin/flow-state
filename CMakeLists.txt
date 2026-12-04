@@ -140,6 +140,10 @@ if(VOICE_MIDI_BUILD_PLUGIN)
         set_tests_properties(Plugin.Processor PROPERTIES TIMEOUT 30)
         # Explicitly run in a native graphical session; not part of headless CTest.
         add_executable(VoiceMidiEditorTests Tests/Integration/EditorTests.cpp)
+        if(WIN32)
+            # START_JUCE_APPLICATION supplies WinMain on Windows.
+            set_target_properties(VoiceMidiEditorTests PROPERTIES WIN32_EXECUTABLE TRUE)
+        endif()
         if(APPLE)
             enable_language(OBJCXX)
             target_sources(VoiceMidiEditorTests PRIVATE Tests/Integration/NativeAccessibility.mm)

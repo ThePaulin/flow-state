@@ -1,4 +1,5 @@
 #include "Plugin/PluginProcessor.h"
+#include "Plugin/ExportCache.h"
 #include "../Unit/AllocationProbe.h"
 #include "TestPlayHead.h"
 #include <cmath>
@@ -8,6 +9,59 @@
 
 namespace {
 void check(bool value, const char* message) { if (!value) throw std::runtime_error(message); }
+void checkExportCache() {
+    struct Fixture {
+        juce::File root = juce::File::getSpecialLocation(juce::File::tempDirectory).getChildFile("voice-midi-cache-test-"+juce::Uuid{}.toString());
+        Fixture() { check(root.createDirectory().wasOk(),"isolated export cache fixture"); }
+        ~Fixture() { root.deleteRecursively(); }
+    } fixture;
+    const auto now = juce::Time::getCurrentTime(), old = now-juce::RelativeTime::days(8);
+    const auto make = [&](const juce::File& root,const juce::String& name,const juce::String& marker,bool aged = true) {
+        const auto directory = root.getChildFile("instance-"+name);
+        check(directory.createDirectory().wasOk(),"cache fixture directory");
+        const auto bytes = marker.toRawUTF8();
+        check(directory.getChildFile("owner.txt").replaceWithData(bytes,marker.getNumBytesAsUTF8()),"cache fixture marker bytes");
+        const auto midi = directory.getChildFile("Voice-to-MIDI-r1-p1-g1.mid");
+        check(midi.replaceWithText("synthetic test file"),"cache fixture owned file");
+        check(midi.setLastModificationTime(aged ? old : now),"cache fixture file age");
+        check(directory.setLastModificationTime(aged ? old : now),"cache fixture directory age");
+        return directory;
+    };
+    const auto lf = make(fixture.root,"lf","VoiceMidiExportCacheV1\n42");
+    const auto crlf = make(fixture.root,"crlf","VoiceMidiExportCacheV1\r\n42");
+    const auto active = make(fixture.root,"active","VoiceMidiExportCacheV1\n123");
+    const auto recent = make(fixture.root,"recent","VoiceMidiExportCacheV1\n42",false);
+    const auto freshFile = make(fixture.root,"fresh-file","VoiceMidiExportCacheV1\n42");
+    check(freshFile.getChildFile("Voice-to-MIDI-r1-p1-g1.mid").setLastModificationTime(now)
+        && freshFile.setLastModificationTime(old),"fresh file in old cache directory");
+    const auto unowned = make(fixture.root,"unowned","another tool\n42");
+    const auto unknown = make(fixture.root,"unknown","VoiceMidiExportCacheV1\n42");
+    check(unknown.getChildFile("keep.txt").replaceWithText("unrelated"),"unrelated fixture file");
+    check(unknown.setLastModificationTime(old),"unknown-file directory age");
+    const auto live = +[](int pid) { return pid == 123; };
+    voice_midi::export_cache::cleanStale(fixture.root,now,live);
+    check(!lf.exists(),"stale LF owner cache removed");
+    check(!crlf.exists(),"stale legacy CRLF owner cache removed");
+    check(active.getChildFile("Voice-to-MIDI-r1-p1-g1.mid").existsAsFile(),"active owner's cache preserved");
+    check(recent.getChildFile("Voice-to-MIDI-r1-p1-g1.mid").existsAsFile(),"recent drag file preserved");
+    check(freshFile.getChildFile("Voice-to-MIDI-r1-p1-g1.mid").existsAsFile(),"fresh MIDI in old directory preserved");
+    check(unowned.getChildFile("Voice-to-MIDI-r1-p1-g1.mid").existsAsFile(),"unowned cache preserved");
+    check(unknown.getChildFile("keep.txt").loadFileAsString() == "unrelated" && unknown.getChildFile("owner.txt").existsAsFile(),"unknown file and its directory preserved");
+
+    const auto directories = fixture.root.getChildFile("directory-bound");
+    for (int i = 0; i < 130; ++i) make(directories,juce::String(i),"VoiceMidiExportCacheV1\n42");
+    voice_midi::export_cache::cleanStale(directories,now,live);
+    check(directories.getNumberOfChildFiles(juce::File::findDirectories) == 2,"at most 128 cache directories cleaned per pass");
+    const auto fileRoot = fixture.root.getChildFile("file-bound");
+    const auto many = make(fileRoot,"many","VoiceMidiExportCacheV1\n42");
+    for (int i = 2; i <= 130; ++i) {
+        const auto file = many.getChildFile("Voice-to-MIDI-r"+juce::String(i)+"-p1-g1.mid");
+        check(file.replaceWithText("synthetic") && file.setLastModificationTime(old),"bounded-file fixture");
+    }
+    check(many.setLastModificationTime(old),"bounded-file directory age");
+    voice_midi::export_cache::cleanStale(fileRoot,now,live);
+    check(many.getNumberOfChildFiles(juce::File::findFiles,"Voice-to-MIDI-r*-p*-g*.mid") == 2,"at most 128 stale MIDI files cleaned per directory");
+}
 void process(voice_midi::PluginProcessor& processor, juce::AudioBuffer<float>& audio, juce::MidiBuffer& midi, bool bypass = false) {
     std::size_t alloc{}, free{};
     {
@@ -20,6 +74,7 @@ void process(voice_midi::PluginProcessor& processor, juce::AudioBuffer<float>& a
 }
 int main() {
     try {
+        checkExportCache();
         voice_midi::PluginProcessor processor;
         const auto layout = [](int inputs, int outputs) {
             juce::AudioProcessor::BusesLayout result;
@@ -194,6 +249,7 @@ int main() {
         pump(restored,[&] { return restored.midiArtifact() != nullptr; });
         auto artifact = restored.midiArtifact();
         check(artifact && artifact->file.existsAsFile(),"completed current-revision MIDI file published");
+        check(artifact->file.getParentDirectory().getChildFile("owner.txt").loadFileAsString().startsWith("VoiceMidiExportCacheV1\n"),"new export owner marker uses explicit LF bytes");
         restored.setExportOptions(true,false,true,true);
         check(!restored.midiArtifact(),"old export profile cannot be dragged");
         pump(restored,[&] { return restored.midiArtifact() != nullptr; }); artifact = restored.midiArtifact();
