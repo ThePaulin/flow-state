@@ -43,3 +43,9 @@ AU builds compile the Apple AudioUnitSDK sources already bundled in the pinned J
 ## Installed Apple development tools
 
 Product/reference builds use Xcode 26.3, Apple Clang 17.0.0 (`clang-1700.6.4.2`) and macOS SDK 26.2. Additional core sanitizer checks use the separately installed Command Line Tools Apple Clang 21.0.0 (`clang-2100.1.1.101`) with SDK 26.5. Apple `auval` 1.10.0 supplies strict AU conformance testing, and `/usr/bin/codesign` supplies optional local ad-hoc bundle sealing. These tools/SDKs were already installed; none was downloaded, modified or included in the plugin runtime by this work. Exact scope, commands and the older sanitizer-runtime diagnosis are recorded in `docs/validation/SANITIZERS.md` and `docs/validation/AU_VALIDATION.md`.
+
+## GitHub Actions (development validation only)
+
+- [actions/checkout](https://github.com/actions/checkout) at immutable commit `3d3c42e5aac5ba805825da76410c181273ba90b1` (resolved from `v7`); [MIT license at that revision](https://github.com/actions/checkout/blob/3d3c42e5aac5ba805825da76410c181273ba90b1/LICENSE).
+- [actions/upload-artifact](https://github.com/actions/upload-artifact) at immutable commit `b7c566a772e6b6bfb58ed0dc250532a479d7789f` (resolved from `v6`); [MIT license at that revision](https://github.com/actions/upload-artifact/blob/b7c566a772e6b6bfb58ed0dc250532a479d7789f/LICENSE).
+- These actions run on GitHub's hosted Windows runner; neither is linked into the product. The runner image is managed by GitHub, not immutable: each run records its actual image/tool versions. JUCE retains its existing immutable revision/archive digest. The workflow uploads logs and binary hashes, not product binaries, recordings or a release package.

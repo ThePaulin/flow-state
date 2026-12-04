@@ -1,0 +1,90 @@
+name: Windows x64 build
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**.md']
+  pull_request:
+    paths-ignore: ['docs/**', '**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows x64 ${{ matrix.configuration }}
+    runs-on: windows-2022
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [Debug, Release]
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out the tested revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Record runner and tool provenance
+        run: |
+          New-Item -ItemType Directory -Force build-windows/evidence | Out-Null
+          @{
+            source_commit = $env:GITHUB_SHA
+            configuration = '${{ matrix.configuration }}'
+            runner_os = $env:RUNNER_OS
+            image_os = $env:ImageOS
+            image_version = $env:ImageVersion
+            os_version = [System.Environment]::OSVersion.VersionString
+            cmake = (cmake --version | Select-Object -First 1)
+            python = (python --version)
+          } | ConvertTo-Json | Set-Content build-windows/evidence/environment.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Configure VST3, Standalone, tools and tests
+        run: |
+          $pythonPath = (Get-Command python).Source
+          cmake -S . -B build-windows -G 'Visual Studio 17 2022' -A x64 -DBUILD_TESTING=ON -DVOICE_MIDI_BUILD_TOOLS=ON "-DPython3_EXECUTABLE=$pythonPath" | Tee-Object build-windows/evidence/configure.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build
+        run: |
+          cmake --build build-windows --config ${{ matrix.configuration }} --parallel 2 | Tee-Object build-windows/evidence/build.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run core and processor integration tests
+        run: |
+          ctest --test-dir build-windows -C ${{ matrix.configuration }} --output-on-failure --output-junit "$PWD/build-windows/evidence/test-results.xml" | Tee-Object build-windows/evidence/tests.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Record development binary hashes
+        run: |
+          Get-ChildItem 'build-windows/VoiceMidi_artefacts/${{ matrix.configuration }}' -Recurse -File |
+            Where-Object { $_.Extension -in '.exe', '.vst3' } |
+            ForEach-Object {
+              @{
+                path = [System.IO.Path]::GetRelativePath($PWD.Path, $_.FullName)
+                sha256 = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+              }
+            } | ConvertTo-Json | Set-Content build-windows/evidence/binary-hashes.json
+
+      - name: Preserve validation logs
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: windows-x64-${{ matrix.configuration }}-evidence
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            build-windows/evidence/
+            build-windows/CMakeCache.txt
+            build-windows/CMakeFiles/CMakeConfigureLog.yaml
+            build-windows/Testing/Temporary/LastTest.log
+            build-windows/Testing/Temporary/LastTestsFailed.log

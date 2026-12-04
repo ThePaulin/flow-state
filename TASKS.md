@@ -92,7 +92,8 @@ Evidence: [M6 validation](docs/validation/M6.md). Core/editor/export implementat
 - [x] Run available macOS Debug/Release VST3/Standalone builds and core/integration checks.
 - [x] Run pinned pluginval 1.0.2 level-5 VST3 validation including GUI tests; exit 0.
 - [x] Run Apple's strict AU validator 1.10.0 against the discovered Release component; exit 0. Remove the unchanged task-owned temporary validation copy afterward.
-- [ ] Run Windows builds/hosts. Separate Steinberg SDK validator remains optional additional coverage beyond the passing pluginval/AU checks.
+- [ ] Run Windows x64 Debug/Release builds and automated tests; the hosted workflow is added, with first-run evidence pending. See `docs/validation/WINDOWS_CI.md`.
+- [ ] Run Windows DAW loading/routing/import/recall workflows. Separate Steinberg SDK validator remains optional additional coverage beyond the passing pluginval/AU checks.
 - [x] Publish an honest observed matrix without advertising untested hosts/platforms.
 - [ ] Complete the required real DAW/version matrix before a supported release.
 - [x] Stress repeated queued capture/Stop/restore, concurrent save, failed replacements, instance isolation and worker destruction.
