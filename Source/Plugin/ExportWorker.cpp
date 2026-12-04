@@ -2,6 +2,10 @@
 #include <cerrno>
 #include <limits>
 #if JUCE_WINDOWS
+// Keep SDK min/max macros from expanding standard-library numeric limits.
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 #include <windows.h>
 #include <process.h>
 #else

@@ -4,7 +4,7 @@ The project now has a [Windows x64 workflow](../../.github/workflows/windows.yml
 
 ## Scope and evidence
 
-Adding a workflow is not a successful Windows build. The first run is pending. Record its actual commit, run/job URLs, toolchain, test outcomes and any failures here before checking the corresponding task.
+Adding a workflow is not a successful Windows build. The [first run](https://github.com/ThePaulin/flow-state/actions/runs/47385161944), commit `d6176bb218ea6b88dde76fa899c81db0e078f325`, configured successfully but its Debug build failed: the Windows SDK's function-like `max` macro expanded `std::numeric_limits<int>::max()` in export-cache owner validation. [Original Debug job log](measurements/2026-12-04-windows-initial-debug-job.txt). `ExportWorker.cpp` now defines `NOMINMAX` before its own Windows SDK include, preserving the numeric bound and all cache/lifetime behavior. The corrected build/test result remains pending.
 
 The workflow preserves environment, configure/build/test logs, JUnit results and development binary SHA-256 values in separate Debug/Release evidence artifacts for 14 days. Product binaries are not uploaded. A green result establishes only the build and automated-test scope that ran; Windows DAW loading, routing, drag/import, listening, accessibility, hardware timing and project recall still require manual validation. No signing, installer, commercial license or supported-host claim follows from CI.
 
