@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-04",
+  "version": "0.1.0",
+  "state_schema": 3,
+  "source_commit": "5ded466e6548ba5aa9f00021b1e8f5e120b11e94",
+  "scope": "macOS Release development build after Windows portability and export-cache marker fixes; local CTest 10/10; earlier pluginval/auval receipts apply to their separately hashed December 3 artifacts, not these new binaries",
+  "artifacts": [
+    {
+      "path": "build-release/VoiceMidi_artefacts/Release/Standalone/Voice-to-MIDI.app",
+      "binary_sha256": "d1b0fda32720f4626d9979a100dac68550ca74c4f084bd885892d9e9bb4d9ae6",
+      "signature_verification_exit": 0
+    },
+    {
+      "path": "build-release/VoiceMidi_artefacts/Release/VST3/Voice-to-MIDI.vst3",
+      "binary_sha256": "883e41b0586003499d29cbaaf95cbfb115133dd3a7b6bd596ee6b835c8fdb65c",
+      "signature_verification_exit": 0
+    },
+    {
+      "path": "build-release/VoiceMidi_artefacts/Release/AU/Voice-to-MIDI.component",
+      "binary_sha256": "f2e9d3e6aa1cda23e3042511119319466c8285db115ee05575dab9befb5436ff",
+      "signature_verification_exit": 0
+    }
+  ]
+}
