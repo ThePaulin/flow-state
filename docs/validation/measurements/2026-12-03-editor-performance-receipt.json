@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-03",
+  "started_local": "2026-12-03T19:52:18-0500",
+  "machine": "MacBookAir10,1 Apple M1 16 GiB",
+  "os": "26.6.1",
+  "build": "Release, Xcode 26.3 Apple Clang 17, SDK 26.2",
+  "juce_commit": "dabd5ad13cd869cba41046947fffc8e5ce5cd662",
+  "power": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n ttyskeepawake        1\n womp                 0\n displaysleep         2\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n ttyskeepawake        1\n womp                 1\n displaysleep         10\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10\n",
+  "scope": "generated audio, no microphone/audio device; native editor for one instance; eight-instance observation headless",
+  "hashes": {
+    "Source/Core/Session.h": "321e41c8cd3ec262ea1b1f2c49d14f50007f8f80f1d62260f1cff9f7c618788c",
+    "Source/Core/Session.cpp": "3a7b7f801d478f06aa6696d37bdf21dc05aa8608a39dac2a9c192ae14e54ae83",
+    "Source/Plugin/PluginProcessor.h": "6245228a41d582defda8da0931a5bac53ef7e1f94518433c9a74ebfbcbeee2d8",
+    "Source/Plugin/PluginProcessor.cpp": "1303b71bf5106ed8737fcf5a8818ba9993ee3e2e804f2f421e6700ae7c77089e",
+    "Source/UI/PianoRoll.h": "c40f126e5c958ffdb23babb094189378959b70df18677e95c9e1002d275944e8",
+    "Source/UI/PianoRoll.cpp": "726147455b94300ae837a5dff4626e67090944910db44a3258954ab3b8b85e84",
+    "Source/UI/PluginEditor.cpp": "f4b5776d9acf7e088c1a585003a014f576e7da7dd2c4d79b17429ee93e8620c6",
+    "Tools/EditorBenchmark.cpp": "58f0a8f1bc81cc8d00daadd274fd668775ae8e9a296f5d9ea33ed6f76987eb23",
+    "Tools/Benchmark.cpp": "5ccd1375b13b733795c436f0ef9cdf9a76c08831e2469483bf7933844d28cc41",
+    "build-release/VoiceMidiEditorBenchmark": "4bb2a4c00287ef2c35687028955f2c1e8a04dd77e8bd576c1ffde9bd4cef22f4",
+    "build-release/VoiceMidiBenchmark": "bfd731dfa76ce3ff28488f0432dcd88b2091259c973fe3cf36026fdf22b54e43"
+  }
+}

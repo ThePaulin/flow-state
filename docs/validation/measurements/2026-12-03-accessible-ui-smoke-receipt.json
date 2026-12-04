@@ -1,0 +1,11 @@
+{
+  "observed_utc": "2026-12-04T01:47:47.009731+00:00",
+  "scope": "short regression of final accessibility metadata; native-peer/timers only, foreground visibility unverified",
+  "timed_baseline": "2026-12-03-adaptive-editor-performance-receipt.json",
+  "hashes": {
+    "Source/UI/PluginEditor.cpp": "78c49f1ee3541f1b2f37c5dc294a3b182688c86c15d752669c85fea6f4ace511",
+    "Source/UI/PianoRoll.cpp": "7dfe22f3abfb2fe6f7447c38a8242a06b1e7e8f64aa65924981437a445c65f0c",
+    "Source/Core/Session.cpp": "3a7b7f801d478f06aa6696d37bdf21dc05aa8608a39dac2a9c192ae14e54ae83",
+    "build-release/VoiceMidiEditorBenchmark": "419a8c7bbe43be5d72af1dd6571776d60b6cefa6f8e6bd642ced1404fd835806"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-03",
+  "version": "0.1.0",
+  "state_schema": 3,
+  "scope": "dynamic accessible action names and keyboard-readable uncertainty; adaptive rendering and shared undo history",
+  "binary_sha256": "30a19db63e4a45bd566ff029929570d0320351cdefbc7b14b95f3def754e730f",
+  "unique_registry_copy": true,
+  "validator_exit": 0
+}

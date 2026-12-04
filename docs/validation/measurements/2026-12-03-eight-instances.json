@@ -1,0 +1,1 @@
+{"mode":"callback","instances":8,"sample_rate":48000,"block_frames":128,"elapsed_seconds":30.0311,"callbacks":90000,"allocations":0,"deallocations":0,"wall_p50_seconds":5.333e-06,"wall_p999_seconds":6.4083e-05,"cpu_timer_available":true,"cpu_p999_seconds":4.3416e-05,"deadline_seconds":0.00266667,"peak_process_bytes":772098880,"instances_with_completed_capture":8}

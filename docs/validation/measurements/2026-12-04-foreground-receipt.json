@@ -1,0 +1,20 @@
+{
+  "observed_utc": "2026-12-04T13:49:10.179116+00:00",
+  "os": "26.6.1",
+  "machine": "MacBookAir10,1",
+  "build": "Release, Xcode Apple Clang 17, SDK 26.2",
+  "window": "normal native document window; 1000x680 requested size",
+  "visibility": "every measurement UI tick requires a graphical session, no reported lock, active app, key/visible window and WindowServer unoccluded bit; any failed sample invalidates the run",
+  "keep_awake": "task-owned caffeinate -d -i -w child-pid; released automatically at child exit; no persistent power settings changed",
+  "power": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n ttyskeepawake        1\n womp                 0\n displaysleep         2\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n ttyskeepawake        1\n womp                 1\n displaysleep         10\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10\n",
+  "hashes": {
+    "Tools/EditorBenchmark.cpp": "6b3edafa5474e9c18e99859b4021ce2e8e6847a3f33046dc213c11a242d05745",
+    "Tools/NativeEditorVisibility.h": "4d42a9a317b420e80c9c48417994e4edda820d30128c011668d3021d19044581",
+    "Tools/NativeEditorVisibility.mm": "0e6953d0ddb553bb72efd99fa70f037bb9d4233892c7f1e30f2380063a85bdf2",
+    "Source/UI/PluginEditor.cpp": "78c49f1ee3541f1b2f37c5dc294a3b182688c86c15d752669c85fea6f4ace511",
+    "Source/UI/PianoRoll.cpp": "7dfe22f3abfb2fe6f7447c38a8242a06b1e7e8f64aa65924981437a445c65f0c",
+    "Source/Core/Session.cpp": "3a7b7f801d478f06aa6696d37bdf21dc05aa8608a39dac2a9c192ae14e54ae83",
+    "Source/Plugin/PluginProcessor.cpp": "1303b71bf5106ed8737fcf5a8818ba9993ee3e2e804f2f421e6700ae7c77089e",
+    "build-release/VoiceMidiEditorBenchmark": "eda33f9d5bab3f9784093109d9a6a35b4e270e666cc7a080de0e5d0d30ee4d1f"
+  }
+}

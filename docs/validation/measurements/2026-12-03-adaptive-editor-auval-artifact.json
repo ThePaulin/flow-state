@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-03",
+  "version": "0.1.0",
+  "state_schema": 3,
+  "scope": "adaptive native/software piano roll and shared undo history",
+  "binary_sha256": "542b54d03a3204901d79f378676282f2e7a5d9dd5e6ba6f356bebadadc903052",
+  "unique_registry_copy": true,
+  "validator_exit": 0
+}

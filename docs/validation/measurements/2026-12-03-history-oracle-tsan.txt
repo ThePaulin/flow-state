@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-tsan-clt21
+Test project /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-tsan-clt21
+    Start 6: Core.workflow
+1/1 Test #6: Core.workflow ....................   Passed    2.55 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   2.56 sec

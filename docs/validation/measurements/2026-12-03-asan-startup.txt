@@ -1,0 +1,13 @@
+Internal ctest changing into directory: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-sanitizers
+Test project /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-sanitizers
+    Start 1: Core.timing
+1/1 Test #1: Core.timing ......................***Timeout  30.02 sec
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =  30.02 sec
+
+The following tests FAILED:
+	  1 - Core.timing (Timeout)
+Errors while running CTest

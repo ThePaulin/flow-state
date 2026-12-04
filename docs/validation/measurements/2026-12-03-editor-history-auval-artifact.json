@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-03",
+  "version": "0.1.0",
+  "state_schema": 3,
+  "scope": "host timing display, tiled piano roll, shared note chunks and selected IDs in undo history",
+  "binary_sha256": "6c12084f37e664ceb1bd29f3787670cff9ff42cde3fcfecab26f04243f30fb12",
+  "unique_registry_copy": true,
+  "validator_exit": 0
+}

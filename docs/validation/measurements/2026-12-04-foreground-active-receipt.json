@@ -1,0 +1,15 @@
+{
+  "started_utc": "2026-12-04T13:53:07.287904+00:00",
+  "scope": "foreground document-window callback run; active/key/visible/WindowServer-unoccluded required at every sampled UI tick",
+  "power_assertion": "caffeinate -d -i -w child PID, process scoped",
+  "hashes": {
+    "Tools/EditorBenchmark.cpp": "7d06ae31c9b7061877a351cf19f7a568a2dc54c19d2039b820bb29d6e71c19ad",
+    "Tools/NativeEditorVisibility.h": "4d42a9a317b420e80c9c48417994e4edda820d30128c011668d3021d19044581",
+    "Tools/NativeEditorVisibility.mm": "0e6953d0ddb553bb72efd99fa70f037bb9d4233892c7f1e30f2380063a85bdf2",
+    "Source/UI/PluginEditor.cpp": "78c49f1ee3541f1b2f37c5dc294a3b182688c86c15d752669c85fea6f4ace511",
+    "Source/UI/PianoRoll.cpp": "7dfe22f3abfb2fe6f7447c38a8242a06b1e7e8f64aa65924981437a445c65f0c",
+    "Source/Core/Session.cpp": "3a7b7f801d478f06aa6696d37bdf21dc05aa8608a39dac2a9c192ae14e54ae83",
+    "Source/Plugin/PluginProcessor.cpp": "1303b71bf5106ed8737fcf5a8818ba9993ee3e2e804f2f421e6700ae7c77089e",
+    "build-release/VoiceMidiEditorBenchmark": "01f9470a6dce857cb8317ae30ba2e4ab646f186e9a9df833f1ecddbc51417a5d"
+  }
+}

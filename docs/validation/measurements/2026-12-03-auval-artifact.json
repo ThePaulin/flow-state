@@ -1,0 +1,8 @@
+{
+  "version": "0.1.0",
+  "state_schema": 3,
+  "command": "/usr/bin/auval -strict -v aufx Vtmi Flst",
+  "exit_code": 0,
+  "binary_sha256": "d880ae385f493e82f1794af4f71e7b4a634958a40f7a0b9927fed0bd8b77c398",
+  "unique_registry_copy": true
+}

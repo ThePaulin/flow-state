@@ -1,0 +1,540 @@
+{
+  "schema_version": 1,
+  "dataset_kind": "synthetic",
+  "manifest_sha256": "b639c0e50a90593c877e8739cdb4ada953a283035d3b6d1b401bfa8682dddb1d",
+  "protocol": {
+    "onset_tolerance_seconds": 0.05,
+    "offset_floor_seconds": 0.05,
+    "offset_duration_fraction": 0.2,
+    "matching": "maximum-cardinality-bfs-v1"
+  },
+  "overall": {
+    "phrases": 1,
+    "reference_notes": 6,
+    "predicted_notes": 6,
+    "pitch_onset": {
+      "true_positives": 6,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "pitch_onset_offset": {
+      "true_positives": 6,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "median_onset_absolute_error_seconds": 0.002949000000000146,
+    "ambiguous_reference_notes": 0,
+    "matched_ambiguous_notes": 0,
+    "octave_substitutions": 0,
+    "octave_related_false_positives": 0,
+    "split_candidates": 0,
+    "merge_candidates": 0,
+    "octave_substitution_rate_per_reference": 0.0
+  },
+  "clean": {
+    "phrases": 1,
+    "reference_notes": 6,
+    "predicted_notes": 6,
+    "pitch_onset": {
+      "true_positives": 6,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "pitch_onset_offset": {
+      "true_positives": 6,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "median_onset_absolute_error_seconds": 0.002949000000000146,
+    "ambiguous_reference_notes": 0,
+    "matched_ambiguous_notes": 0,
+    "octave_substitutions": 0,
+    "octave_related_false_positives": 0,
+    "split_candidates": 0,
+    "merge_candidates": 0,
+    "octave_substitution_rate_per_reference": 0.0
+  },
+  "challenging": {
+    "phrases": 0,
+    "reference_notes": 0,
+    "predicted_notes": 0,
+    "pitch_onset": {
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "pitch_onset_offset": {
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "median_onset_absolute_error_seconds": null,
+    "ambiguous_reference_notes": 0,
+    "matched_ambiguous_notes": 0,
+    "octave_substitutions": 0,
+    "octave_related_false_positives": 0,
+    "split_candidates": 0,
+    "merge_candidates": 0,
+    "octave_substitution_rate_per_reference": null
+  },
+  "by_split": {
+    "development": {
+      "phrases": 1,
+      "reference_notes": 6,
+      "predicted_notes": 6,
+      "pitch_onset": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "pitch_onset_offset": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "median_onset_absolute_error_seconds": 0.002949000000000146,
+      "ambiguous_reference_notes": 0,
+      "matched_ambiguous_notes": 0,
+      "octave_substitutions": 0,
+      "octave_related_false_positives": 0,
+      "split_candidates": 0,
+      "merge_candidates": 0,
+      "octave_substitution_rate_per_reference": 0.0
+    },
+    "held_out": {
+      "phrases": 0,
+      "reference_notes": 0,
+      "predicted_notes": 0,
+      "pitch_onset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "pitch_onset_offset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "median_onset_absolute_error_seconds": null,
+      "ambiguous_reference_notes": 0,
+      "matched_ambiguous_notes": 0,
+      "octave_substitutions": 0,
+      "octave_related_false_positives": 0,
+      "split_candidates": 0,
+      "merge_candidates": 0,
+      "octave_substitution_rate_per_reference": null
+    }
+  },
+  "held_out_clean": {
+    "phrases": 0,
+    "reference_notes": 0,
+    "predicted_notes": 0,
+    "pitch_onset": {
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "pitch_onset_offset": {
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "median_onset_absolute_error_seconds": null,
+    "ambiguous_reference_notes": 0,
+    "matched_ambiguous_notes": 0,
+    "octave_substitutions": 0,
+    "octave_related_false_positives": 0,
+    "split_candidates": 0,
+    "merge_candidates": 0,
+    "octave_substitution_rate_per_reference": null
+  },
+  "by_singer": {
+    "synthetic_source": {
+      "phrases": 1,
+      "reference_notes": 6,
+      "predicted_notes": 6,
+      "pitch_onset": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "pitch_onset_offset": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "median_onset_absolute_error_seconds": 0.002949000000000146,
+      "ambiguous_reference_notes": 0,
+      "matched_ambiguous_notes": 0,
+      "octave_substitutions": 0,
+      "octave_related_false_positives": 0,
+      "split_candidates": 0,
+      "merge_candidates": 0,
+      "octave_substitution_rate_per_reference": 0.0
+    }
+  },
+  "by_tag": {
+    "dynamics": {
+      "phrases": 0,
+      "reference_notes": 0,
+      "predicted_notes": 0,
+      "pitch_onset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "pitch_onset_offset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "median_onset_absolute_error_seconds": null,
+      "ambiguous_reference_notes": 0,
+      "matched_ambiguous_notes": 0,
+      "octave_substitutions": 0,
+      "octave_related_false_positives": 0,
+      "split_candidates": 0,
+      "merge_candidates": 0,
+      "octave_substitution_rate_per_reference": null
+    },
+    "high_register": {
+      "phrases": 0,
+      "reference_notes": 0,
+      "predicted_notes": 0,
+      "pitch_onset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "pitch_onset_offset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "median_onset_absolute_error_seconds": null,
+      "ambiguous_reference_notes": 0,
+      "matched_ambiguous_notes": 0,
+      "octave_substitutions": 0,
+      "octave_related_false_positives": 0,
+      "split_candidates": 0,
+      "merge_candidates": 0,
+      "octave_substitution_rate_per_reference": null
+    },
+    "hum": {
+      "phrases": 0,
+      "reference_notes": 0,
+      "predicted_notes": 0,
+      "pitch_onset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "pitch_onset_offset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "median_onset_absolute_error_seconds": null,
+      "ambiguous_reference_notes": 0,
+      "matched_ambiguous_notes": 0,
+      "octave_substitutions": 0,
+      "octave_related_false_positives": 0,
+      "split_candidates": 0,
+      "merge_candidates": 0,
+      "octave_substitution_rate_per_reference": null
+    },
+    "leaps": {
+      "phrases": 0,
+      "reference_notes": 0,
+      "predicted_notes": 0,
+      "pitch_onset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "pitch_onset_offset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "median_onset_absolute_error_seconds": null,
+      "ambiguous_reference_notes": 0,
+      "matched_ambiguous_notes": 0,
+      "octave_substitutions": 0,
+      "octave_related_false_positives": 0,
+      "split_candidates": 0,
+      "merge_candidates": 0,
+      "octave_substitution_rate_per_reference": null
+    },
+    "low_register": {
+      "phrases": 0,
+      "reference_notes": 0,
+      "predicted_notes": 0,
+      "pitch_onset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "pitch_onset_offset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "median_onset_absolute_error_seconds": null,
+      "ambiguous_reference_notes": 0,
+      "matched_ambiguous_notes": 0,
+      "octave_substitutions": 0,
+      "octave_related_false_positives": 0,
+      "split_candidates": 0,
+      "merge_candidates": 0,
+      "octave_substitution_rate_per_reference": null
+    },
+    "mid_register": {
+      "phrases": 0,
+      "reference_notes": 0,
+      "predicted_notes": 0,
+      "pitch_onset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "pitch_onset_offset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "median_onset_absolute_error_seconds": null,
+      "ambiguous_reference_notes": 0,
+      "matched_ambiguous_notes": 0,
+      "octave_substitutions": 0,
+      "octave_related_false_positives": 0,
+      "split_candidates": 0,
+      "merge_candidates": 0,
+      "octave_substitution_rate_per_reference": null
+    },
+    "repeated_notes": {
+      "phrases": 0,
+      "reference_notes": 0,
+      "predicted_notes": 0,
+      "pitch_onset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "pitch_onset_offset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "median_onset_absolute_error_seconds": null,
+      "ambiguous_reference_notes": 0,
+      "matched_ambiguous_notes": 0,
+      "octave_substitutions": 0,
+      "octave_related_false_positives": 0,
+      "split_candidates": 0,
+      "merge_candidates": 0,
+      "octave_substitution_rate_per_reference": null
+    },
+    "syllables": {
+      "phrases": 0,
+      "reference_notes": 0,
+      "predicted_notes": 0,
+      "pitch_onset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "pitch_onset_offset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "median_onset_absolute_error_seconds": null,
+      "ambiguous_reference_notes": 0,
+      "matched_ambiguous_notes": 0,
+      "octave_substitutions": 0,
+      "octave_related_false_positives": 0,
+      "split_candidates": 0,
+      "merge_candidates": 0,
+      "octave_substitution_rate_per_reference": null
+    },
+    "vowel": {
+      "phrases": 0,
+      "reference_notes": 0,
+      "predicted_notes": 0,
+      "pitch_onset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "pitch_onset_offset": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "median_onset_absolute_error_seconds": null,
+      "ambiguous_reference_notes": 0,
+      "matched_ambiguous_notes": 0,
+      "octave_substitutions": 0,
+      "octave_related_false_positives": 0,
+      "split_candidates": 0,
+      "merge_candidates": 0,
+      "octave_substitution_rate_per_reference": null
+    }
+  },
+  "review": {
+    "protocol_checks_passed": false,
+    "protocol_issues": [
+      "synth_001: two independent reviewers and adjudication not documented",
+      "Synthetic data cannot satisfy vocal acceptance",
+      "Need at least 30 phrases and five singers",
+      "Need at least 20% held-out singers and phrases",
+      "Untouched held-out evaluation is not attested",
+      "Missing fixture categories: dynamics, high_register, hum, leaps, low_register, mid_register, repeated_notes, syllables, vowel",
+      "No held-out clean vocal notes to evaluate"
+    ],
+    "clean_targets_met": true,
+    "held_out_clean_targets_met": false,
+    "eligible_for_vocal_acceptance_review": false,
+    "metadata_is_user_attested": true,
+    "nonempty_protocol_phrases": 1,
+    "protocol_singer_ids": 1,
+    "phrases_outside_4_to_16_note_target": 0
+  },
+  "phrases": [
+    {
+      "id": "synth_001",
+      "singer_id": "synthetic_source",
+      "split": "development",
+      "condition": "clean",
+      "tags": [],
+      "reference_sha256": "30b08f4af604734a9c3eb19d4c4893c436429e97ecabd36fbf0305ce0758ce56",
+      "prediction_sha256": "c40a8f0bb01d956ea64b560fcab1113c25224dd7adad925ce2cb49f0296f0036",
+      "metrics": {
+        "phrases": 1,
+        "reference_notes": 6,
+        "predicted_notes": 6,
+        "pitch_onset": {
+          "true_positives": 6,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "pitch_onset_offset": {
+          "true_positives": 6,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "median_onset_absolute_error_seconds": 0.002949000000000146,
+        "ambiguous_reference_notes": 0,
+        "matched_ambiguous_notes": 0,
+        "octave_substitutions": 0,
+        "octave_related_false_positives": 0,
+        "split_candidates": 0,
+        "merge_candidates": 0,
+        "octave_substitution_rate_per_reference": 0.0
+      }
+    }
+  ]
+}

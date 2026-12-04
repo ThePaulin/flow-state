@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-03",
+  "version": "0.1.0",
+  "state_schema": 3,
+  "scope": "local macOS development; external release gates pending",
+  "artifacts": [
+    {
+      "path": "build-release/VoiceMidi_artefacts/Release/Standalone/Voice-to-MIDI.app",
+      "binary_sha256": "926d55e51834d3741e968dae579c98905b70ef76341544dc1d31458ce16f9a63",
+      "signature_verification_exit": 0
+    },
+    {
+      "path": "build-release/VoiceMidi_artefacts/Release/VST3/Voice-to-MIDI.vst3",
+      "binary_sha256": "11354abc42e0db69ff48ac99d0c96fa34cf6391b0c9a02cc29dfa60300edf4c6",
+      "signature_verification_exit": 0
+    },
+    {
+      "path": "build-release/VoiceMidi_artefacts/Release/AU/Voice-to-MIDI.component",
+      "binary_sha256": "d880ae385f493e82f1794af4f71e7b4a634958a40f7a0b9927fed0bd8b77c398",
+      "signature_verification_exit": 0
+    }
+  ]
+}

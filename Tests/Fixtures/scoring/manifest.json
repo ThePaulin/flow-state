@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "dataset_kind": "synthetic",
+  "prediction_stage": "raw",
+  "held_out_untouched": false,
+  "phrases": [
+    {
+      "id": "synth_001",
+      "singer_id": "synthetic_source",
+      "split": "development",
+      "condition": "clean",
+      "tags": [],
+      "reference": "reference.csv",
+      "prediction": "prediction.csv"
+    }
+  ]
+}

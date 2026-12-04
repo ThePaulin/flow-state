@@ -1,0 +1,8 @@
+{
+  "observed_utc": "2026-12-04T01:36:30.158414+00:00",
+  "observation": "after timed measurements, during native focus diagnosis",
+  "on_console": true,
+  "login_complete": true,
+  "screen_locked": true,
+  "limits": "Lock state was not sampled during the timed runs; unlocked foreground visibility and physical focus are unverified."
+}

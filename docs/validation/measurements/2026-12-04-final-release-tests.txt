@@ -1,0 +1,169 @@
+Start testing: Dec 04 09:13 EST
+----------------------------------------------------------
+1/10 Testing: Core.timing
+1/10 Test: Core.timing
+Command: "/Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release/VoiceMidiTests" "timing"
+Directory: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release
+"Core.timing" start time: Dec 04 09:13 EST
+Output:
+----------------------------------------------------------
+Passed 429 checks (timing)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"Core.timing" end time: Dec 04 09:13 EST
+"Core.timing" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/10 Testing: Core.scales
+2/10 Test: Core.scales
+Command: "/Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release/VoiceMidiTests" "scales"
+Directory: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release
+"Core.scales" start time: Dec 04 09:13 EST
+Output:
+----------------------------------------------------------
+Passed 3249 checks (scales)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"Core.scales" end time: Dec 04 09:13 EST
+"Core.scales" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/10 Testing: Core.clips
+3/10 Test: Core.clips
+Command: "/Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release/VoiceMidiTests" "clips"
+Directory: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release
+"Core.clips" start time: Dec 04 09:13 EST
+Output:
+----------------------------------------------------------
+Passed 28 checks (clips)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Core.clips" end time: Dec 04 09:13 EST
+"Core.clips" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/10 Testing: Core.capture
+4/10 Test: Core.capture
+Command: "/Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release/VoiceMidiCaptureTests"
+Directory: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release
+"Core.capture" start time: Dec 04 09:13 EST
+Output:
+----------------------------------------------------------
+Capture passed 487815 checks; zero new/delete in every probed callback
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"Core.capture" end time: Dec 04 09:13 EST
+"Core.capture" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/10 Testing: Core.dsp
+5/10 Test: Core.dsp
+Command: "/Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release/VoiceMidiDspTests"
+Directory: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release
+"Core.dsp" start time: Dec 04 09:13 EST
+Output:
+----------------------------------------------------------
+Synthetic harmonic interior frames: 672/672 within 25 cents; worst 2.23235 cents; octave errors 0
+Phrase: 57@0.199546-0.603628 69@0.698413-1.10249 70@1.29705-1.70113
+DSP tests passed
+<end of output>
+Test time =   1.19 sec
+----------------------------------------------------------
+Test Passed.
+"Core.dsp" end time: Dec 04 09:13 EST
+"Core.dsp" time elapsed: 00:00:01
+----------------------------------------------------------
+
+6/10 Testing: Core.workflow
+6/10 Test: Core.workflow
+Command: "/Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release/VoiceMidiWorkflowTests"
+Directory: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release
+"Core.workflow" start time: Dec 04 09:13 EST
+Output:
+----------------------------------------------------------
+Workflow, group editing, state, creative and preview tests passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"Core.workflow" end time: Dec 04 09:13 EST
+"Core.workflow" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/10 Testing: Core.midi
+7/10 Test: Core.midi
+Command: "/Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release/VoiceMidiMidiTests" "/Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release/midi-fixtures"
+Directory: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release
+"Core.midi" start time: Dec 04 09:13 EST
+Output:
+----------------------------------------------------------
+SMF fixtures written for independent parser verification
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"Core.midi" end time: Dec 04 09:13 EST
+"Core.midi" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/10 Testing: Integration.NoteScorer
+8/10 Test: Integration.NoteScorer
+Command: "/opt/homebrew/Frameworks/Python.framework/Versions/3.14/bin/python3.14" "/Users/paulinkubwira/Documents/codex_projects/vst/flow-state/Tests/Integration/ScorerTests.py"
+Directory: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release
+"Integration.NoteScorer" start time: Dec 04 09:13 EST
+Output:
+----------------------------------------------------------
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.110s
+
+OK
+<end of output>
+Test time =   0.31 sec
+----------------------------------------------------------
+Test Passed.
+"Integration.NoteScorer" end time: Dec 04 09:13 EST
+"Integration.NoteScorer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/10 Testing: Integration.MidiParser
+9/10 Test: Integration.MidiParser
+Command: "/opt/homebrew/Frameworks/Python.framework/Versions/3.14/bin/python3.14" "/Users/paulinkubwira/Documents/codex_projects/vst/flow-state/Tools/verify_midi.py" "/Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release/midi-fixtures"
+Directory: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release
+"Integration.MidiParser" start time: Dec 04 09:13 EST
+Output:
+----------------------------------------------------------
+Independent SMF parser: 13 files passed, exact notes/metadata/EOT and retrigger order
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"Integration.MidiParser" end time: Dec 04 09:13 EST
+"Integration.MidiParser" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/10 Testing: Plugin.Processor
+10/10 Test: Plugin.Processor
+Command: "/Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release/VoiceMidiProcessorTests"
+Directory: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release
+"Plugin.Processor" start time: Dec 04 09:13 EST
+Output:
+----------------------------------------------------------
+Processor layouts, irregular blocks, monitor-off silence and lifecycle passed
+<end of output>
+Test time =   2.29 sec
+----------------------------------------------------------
+Test Passed.
+"Plugin.Processor" end time: Dec 04 09:13 EST
+"Plugin.Processor" time elapsed: 00:00:02
+----------------------------------------------------------
+
+End testing: Dec 04 09:13 EST

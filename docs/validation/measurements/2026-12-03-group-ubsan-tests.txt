@@ -1,0 +1,22 @@
+Internal ctest changing into directory: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-ubsan
+Test project /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-ubsan
+    Start 1: Core.timing
+1/8 Test #1: Core.timing ......................   Passed    0.19 sec
+    Start 2: Core.scales
+2/8 Test #2: Core.scales ......................   Passed    0.01 sec
+    Start 3: Core.clips
+3/8 Test #3: Core.clips .......................   Passed    0.01 sec
+    Start 4: Core.capture
+4/8 Test #4: Core.capture .....................   Passed    0.49 sec
+    Start 5: Core.dsp
+5/8 Test #5: Core.dsp .........................   Passed   14.15 sec
+    Start 6: Core.workflow
+6/8 Test #6: Core.workflow ....................   Passed    0.39 sec
+    Start 7: Core.midi
+7/8 Test #7: Core.midi ........................   Passed    0.22 sec
+    Start 8: Integration.MidiParser
+8/8 Test #8: Integration.MidiParser ...........   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =  15.50 sec

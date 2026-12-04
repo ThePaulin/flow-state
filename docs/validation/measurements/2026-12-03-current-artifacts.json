@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-03",
+  "version": "0.1.0",
+  "state_schema": 3,
+  "scope": "local development; dynamic accessible actions and keyboard uncertainty, adaptive rendering and shared history; external acceptance gates pending",
+  "pluginval_vst3_exit": 0,
+  "strict_auval_exit": 0,
+  "artifacts": [
+    {
+      "path": "build-release/VoiceMidi_artefacts/Release/Standalone/Voice-to-MIDI.app",
+      "binary_sha256": "7487114ff2d556c43ac66c0ff92a8e934da50c454284494f2c9a49860f979361",
+      "signature_verification_exit": 0
+    },
+    {
+      "path": "build-release/VoiceMidi_artefacts/Release/VST3/Voice-to-MIDI.vst3",
+      "binary_sha256": "3ea6081376f1105f2b32e6af24e06a748d364b02a8a32db725a16c9c988bbd3f",
+      "signature_verification_exit": 0
+    },
+    {
+      "path": "build-release/VoiceMidi_artefacts/Release/AU/Voice-to-MIDI.component",
+      "binary_sha256": "30a19db63e4a45bd566ff029929570d0320351cdefbc7b14b95f3def754e730f",
+      "signature_verification_exit": 0
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+Process:         VoiceMidiEditorBenchmark [66336]
+Path:            /Users/USER/Documents/*/VoiceMidiEditorBenchmark
+Load Address:    0x104208000
+Identifier:      VoiceMidiEditorBenchmark
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  Python [66335]
+Target Type:     live task
+
+Date/Time:       2026-12-03 19:31:31.217 -0500
+Launch Time:     2026-12-03 19:31:29.206 -0500
+OS Version:      macOS 26.6.1 (25G76)
+Report Version:  7
+Analysis Tool:   /usr/bin/vmmap
+
+Physical footprint:         219.2M
+Physical footprint (peak):  249.3M
+Idle exit:                  untracked
+----
+
+ReadOnly portion of Libraries: Total=1.8G resident=740.4M(41%) swapped_out_or_unallocated=1.0G(59%)
+Writable regions: Total=416.1M written=171.3M(41%) resident=215.4M(52%) swapped_out=0K(0%) unallocated=200.7M(48%)
+
+                                VIRTUAL RESIDENT    DIRTY  SWAPPED VOLATILE   NONVOL    EMPTY   REGION 
+REGION TYPE                        SIZE     SIZE     SIZE     SIZE     SIZE     SIZE     SIZE    COUNT (non-coalesced) 
+===========                     ======= ========    =====  ======= ========   ======    =====  ======= 
+Activity Tracing                   256K      32K      32K       0K       0K      32K       0K        1 
+CG image                           144K     144K     144K       0K       0K       0K       0K        2 
+ColorSync                           48K      48K      48K       0K       0K       0K       0K        3 
+CoreAnimation                       16K      16K      16K       0K       0K       0K       0K        1 
+CoreGraphics                        64K      64K      64K       0K       0K       0K       0K        4 
+Dispatch continuations            64.0M     336K     336K       0K       0K       0K       0K        1 
+Foundation                          16K      16K      16K       0K       0K       0K       0K        1 
+IOAccelerator                      112K     112K     112K       0K       0K       0K       0K        3 
+IOAccelerator (graphics)          41.0M    12.1M    12.1M       0K       0K    12.1M       0K      273 
+IOKit                              112K      64K      64K       0K       0K      16K       0K        7 
+IOSurface                         31.9M    31.9M    31.9M       0K       0K    31.9M       0K        3 
+Kernel Alloc Once                   32K      16K      16K       0K       0K       0K       0K        1 
+MALLOC guard page                 3824K       0K       0K       0K       0K       0K       0K        4 
+MALLOC metadata                    880K     752K     752K       0K       0K       0K       0K        5 
+MALLOC_LARGE                     104.4M   102.2M   102.2M       0K       0K       0K       0K        5         see MALLOC ZONE table below
+MALLOC_SMALL                      75.9M    60.5M    60.5M       0K       0K       0K       0K       56         see MALLOC ZONE table below
+MALLOC_SMALL (empty)              8288K     336K     336K       0K       0K       0K       0K        5         see MALLOC ZONE table below
+MALLOC_TINY                       4096K     288K     288K       0K       0K       0K       0K        1         see MALLOC ZONE table below
+Memory Tag 22                     64.0M      16K      16K       0K       0K       0K       0K        1 
+STACK GUARD                       56.2M       0K       0K       0K       0K       0K       0K       15 
+Stack                             15.4M     672K     592K       0K       0K       0K       0K       15 
+VM_ALLOCATE                         32K      32K      32K       0K       0K       0K       0K        2 
+__AUTH                            6018K    2347K      78K       0K       0K       0K       0K      628 
+__AUTH_CONST                      89.0M    34.6M    3247K       0K       0K       0K       0K     1011 
+__CTF                               824      824       0K       0K       0K       0K       0K        1 
+__DATA                            34.1M    8731K     684K       0K       0K       0K       0K      960 
+__DATA_CONST                      34.6M    18.3M      65K       0K       0K       0K       0K     1018 
+__DATA_DIRTY                      8299K    3431K    1280K       0K       0K       0K       0K      866 
+__FONT_DATA                        2352     2352       0K       0K       0K       0K       0K        1 
+__LINKEDIT                       577.1M   263.1M       0K       0K       0K       0K       0K        4 
+__OBJC_RO                         79.2M    57.6M       0K       0K       0K       0K       0K        1 
+__OBJC_RW                         2599K    2215K      39K       0K       0K       0K       0K        1 
+__TEXT                             1.2G   477.3M       0K       0K       0K       0K       0K     1041 
+__TPRO_CONST                       128K     128K     112K       0K       0K       0K       0K        2 
+mapped file                      403.6M    14.8M       0K       0K       0K       0K       0K       23 
+owned unmapped                    4480K    4480K    4480K       0K       0K       0K       0K       35 
+owned unmapped (graphics)          880K     880K     880K       0K       0K       0K       0K       11 
+page table in kernel               707K     707K     707K       0K       0K       0K       0K        1 
+shared memory                      896K     272K     272K       0K       0K       0K       0K       15 
+unused but dirty shlib __DATA     27.7M    5162K    5071K       0K       0K       0K       0K      999 
+===========                     ======= ========    =====  ======= ========   ======    =====  ======= 
+TOTAL                              2.9G     1.1G   226.1M       0K       0K    44.0M       0K     7027 
+
+                                 VIRTUAL   RESIDENT      DIRTY    SWAPPED ALLOCATION      BYTES DIRTY+SWAP          REGION
+MALLOC ZONE                         SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+===========                      =======  =========  =========  =========  =========  =========  =========  ======  ======
+DefaultMallocZone_0x105064000     192.3M     163.5M     163.5M         0K     306686     156.6M      6976K      5%      49
+QuartzCore_0x10511c000              752K       528K       528K         0K        367        38K       490K     93%      20
+===========                      =======  =========  =========  =========  =========  =========  =========  ======  ======
+TOTAL                             193.1M     164.0M     164.0M         0K     307053     156.7M      7466K      5%      69
+

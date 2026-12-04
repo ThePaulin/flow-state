@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-sanitizers-clt21
+Test project /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-sanitizers-clt21
+    Start 6: Core.workflow
+1/1 Test #6: Core.workflow ....................   Passed    0.87 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.87 sec

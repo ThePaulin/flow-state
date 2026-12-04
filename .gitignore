@@ -1,0 +1,9 @@
+.DS_Store
+/build*/
+/.deps/
+/.tools/
+/CMakeUserPresets.json
+__pycache__/
+*.py[cod]
+# Private voice recordings must stay out of source control.
+/PrivateTakes/

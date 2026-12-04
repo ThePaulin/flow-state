@@ -1,0 +1,131 @@
+# Implementation task board
+
+Checked items require implementation and acceptance evidence. Link each completed milestone to its build/test report in `docs/validation/`.
+
+## M0 — Foundation
+
+- [x] Inspect current repository, instructions, compiler, CMake, SDKs and existing work.
+- [x] Select compatible JUCE/test dependencies and pin exact immutable revisions; record license origins.
+- [x] Create platform-aware CMake targets `VoiceMidiCore`, `VoiceMidiTests`, `VoiceMidi` (VST3 + Standalone initially).
+- [x] Choose and record stable local plugin/manufacturer/bundle IDs; disable global plugin auto-copy.
+- [x] Add explicit sample/seconds/quarter-note units, note/clip contracts and validation.
+- [x] Add bar-duration and sample↔beat conversions with 120 BPM/4-bar, 3/4 and boundary tests.
+- [x] Add major/minor scale utilities with all-root tests.
+- [x] Create a simple honest editor and processor bus-layout negotiation.
+- [x] Run available build/tests and document exact commands, versions, artifact paths and unavailable checks.
+
+Evidence: [M0 validation](docs/validation/M0.md), including the initial Debug build, 4/4 suites, 3/3 UBSan suites and Standalone window. Later AU and sanitizer evidence supersedes the historical limitations: see [M7](docs/validation/M7.md) and [working ASan/UBSan](docs/validation/SANITIZERS.md). Real DAW and Windows gates remain pending.
+
+## M1 — Capture
+
+- [x] Implement preallocated two-slot ownership and bounded commands/status.
+- [x] Add selected-input meter and independent smoothed monitor path.
+- [x] Copy callback-local optional host timing into a plain snapshot.
+- [x] Implement next-bar arm, exact sub-block copy, stop/end and manual/count-in fallback.
+- [x] Handle partial takes, seek/loop/tempo/meter/rate changes and suspended callbacks.
+- [x] Preserve previous accepted result on cancellation/failure; enforce capture limits.
+- [x] Exercise irregular callbacks, missing timing and zero allocation/deallocation in the callback.
+
+Evidence: [M1 validation](docs/validation/M1.md). Available-platform tests and Standalone meter smoke pass; DAW routing and listening remain untested.
+
+## M2 — Transcription
+
+- [x] Implement source-preserving preparation and anti-aliased analysis resampling with delay mapping.
+- [x] Add YIN lag/CMND/interpolation, energy gating and diagnostic confidence.
+- [x] Add stable segmentation, repeated-note detection, rest preservation and velocity estimates.
+- [x] Add worker cancellation, take/revision validation and old-result preservation.
+- [x] Generate deterministic signal fixtures and calculate synthetic pitch/note metrics.
+- [x] Add offline annotation/prediction scoring with fixed maximum one-to-one pitch/onset/offset matching, held-out/category/permission metadata checks and no synthetic vocal acceptance. Fifteen focused tests and the Release CTest integration pass; see `docs/VOCAL_EVALUATION.md`.
+- [ ] Acquire/annotate permissioned vocal fixtures; reserve held-out singers/phrases.
+
+Evidence: [M2 validation](docs/validation/M2.md). Synthetic and editor-independent integration pass; full M2 exit gate remains pending vocal evaluation (user confirmed no dataset yet).
+
+## M3 — Melody workflow
+
+- [x] Build immutable source/edit/rendered clip pipeline and bounded undo commands.
+- [x] Add manual key selection, tentative ranked suggestions and scale-fit locks.
+- [x] Implement strength-controlled quantization, collision rules and visible repair warnings.
+- [x] Build piano roll with move/resize/delete/split/velocity plus keyboard alternatives and atomic group move/resize/delete.
+- [x] Implement bounded synth preview, sample-accurate event bank, loop and panic/stop handling.
+- [x] Add versioned state load/save and editor-independent recall without source audio.
+- [x] Verify stale jobs, malformed state, undo and no-stuck-note lifecycle behavior.
+
+Evidence: [M3 validation](docs/validation/M3.md). Native synthetic editing and automated component workflow observed; host keyboard/screen-reader behavior remains unvalidated.
+
+## M4 — MIDI handoff
+
+- [x] Write SMF Type 1/0 at 960 PPQ with optional tempo/key/meter and intended end tick.
+- [x] Add independent parse/round-trip checks and same-tick ordering tests.
+- [x] Prepare current-revision files asynchronously; gate drag until ready.
+- [x] Add native external copy drag, safe temporary-file lifetime and Save MIDI fallback.
+- [x] Test file failures, cancelled dialogs, multiple instances and lazy host reads.
+- [ ] Record real DAW drag/import and trailing-rest/tempo behavior.
+
+Evidence: [M4 validation](docs/validation/M4.md). Thirteen independently parsed synthetic files; native Save/Cancel and copy-drag initiation pass. Full M4 gate requires an actual DAW import.
+
+## M5 — Core MVP completion
+
+- [x] Add half/double speed including scaled clip length/rests/effective grid.
+- [x] Implement reversible source-edit mapping from processed display coordinates.
+- [x] Add descriptive controls, keyboard actions, recovery text, level/velocity adjustments and honest reanalysis availability.
+- [ ] Complete native focus/screen-reader/high-contrast/DPI accessibility validation.
+- [x] Measure 20-run synthetic Release analysis, cancellation, ten-minute callbacks, eight-instance stress and peak headless memory.
+- [ ] Evaluate held-out vocal accuracy and full DAW memory/callback behavior; native editor measurements are tracked separately below.
+- [ ] Complete the core requirement IDs and an end-to-end producer walkthrough.
+
+Evidence: [M5 validation](docs/validation/M5.md), [acceptance matrix](docs/validation/ACCEPTANCE.md). Synthetic timing/performance targets pass in the measured scope. Vocal/producer/accessibility gates remain open; the core MVP is not declared complete.
+
+## M6 — Creative v1
+
+- [x] Add scale-degree third/sixth voices with explicit out-of-scale handling.
+- [x] Add triad-per-note mode, root/first/second inversion and drop-2 voicing.
+- [x] Add bounded register mapping, voice mute/solo and All/Melody/Generated export.
+- [x] Test deterministic examples, state recall, note limits, shared preview input and exact independently parsed creative exports.
+- [ ] Compare creative audition to actual imported DAW voices in a listening workflow.
+
+Evidence: [M6 validation](docs/validation/M6.md). Core/editor/export implementation checks pass; inherited real-host/listening validation remains.
+
+## M7 — Release hardening
+
+- [x] Build macOS Release AU and probe the actual AU/VST3 wrappers locally, including the zero-frame regression.
+- [ ] Record actual Logic Pro capture, MIDI import and project recall.
+- [x] Run available macOS Debug/Release VST3/Standalone builds and core/integration checks.
+- [x] Run pinned pluginval 1.0.2 level-5 VST3 validation including GUI tests; exit 0.
+- [x] Run Apple's strict AU validator 1.10.0 against the discovered Release component; exit 0. Remove the unchanged task-owned temporary validation copy afterward.
+- [ ] Run Windows builds/hosts. Separate Steinberg SDK validator remains optional additional coverage beyond the passing pluginval/AU checks.
+- [x] Publish an honest observed matrix without advertising untested hosts/platforms.
+- [ ] Complete the required real DAW/version matrix before a supported release.
+- [x] Stress repeated queued capture/Stop/restore, concurrent save, failed replacements, instance isolation and worker destruction.
+- [x] Record exact third-party origins, local stable identity and the guarded JUCE AU correction.
+- [ ] Resolve final distribution identity and compatible release licensing choices.
+- [x] Write local-build/routing/troubleshooting docs reflecting observed behavior and explicit host limitations.
+- [ ] Prepare signed distribution artifacts only when release scope/accounts are resolved.
+
+Evidence: [M7 validation](docs/validation/M7.md). M7 remains incomplete. Local bundles use ad-hoc development signatures; no permanent global plugin installation, Developer ID/notarized distribution or external release is claimed.
+
+## Discovered work
+
+Add new tasks here with a concrete failure, proposed fix and evidence needed. Do not quietly broaden the first milestone or check off unavailable validation.
+
+- [x] Diagnose the Clang 17 ASan startup stall with an empty reproducer and sampled recursion; obtain 8/8 current ASan/UBSan core suites using installed CLT 21/SDK 26.5. The older runtime remains unusable here; see `docs/validation/SANITIZERS.md`.
+- [x] In M1, separate JUCE Standalone's default feedback input mute from plugin Monitor Off so capture receives real input while output remains silent; verify meter/capture independently of monitor state.
+- [x] Complete current Debug rebuild/link using documented compact flags after initial disk exhaustion; ten current suites pass. Full-symbol clean build remains optional/unmeasured.
+- [x] Correct D-major scale-fit example to preserve the nearest/lower-tie rule (MIDI 60→59).
+- [x] Run separate CLT 21 ThreadSanitizer core checks, including SPSC ownership, worker cancellation and current history/state tests: 9/9 suites, no diagnostics; see `docs/validation/SANITIZERS.md`.
+- [x] Share unchanged edit chunks/group selections across bounded undo history without changing schema or behavior; verify byte-identical 64-step undo/redo, chunk boundaries, deletion and branch/clear behavior.
+- [x] Freeze raw clip meter independently of next-take settings; schema 2 migration and legacy long-clip recovery tested.
+- [x] Serialize application command producers and join processor-owned control service before slot/worker destruction.
+- [x] Add acknowledged Reset barrier so a queued Record cannot overwrite recalled notes.
+- [x] Fix Cmd/Ctrl+Z key-code handling; automated editor Undo/Redo checks pass.
+- [x] Keep processed split functional with muted root; regression test passes.
+- [x] Fix pinned JUCE AU zero-frame render cache with reproducible hash guard; all original wrapper probe cases pass.
+- [x] Add modifier/lasso/Cmd-Ctrl+A selection, atomic group editing and one-command undo; persist primary/group in compatible schema 3. Core and component gesture/recall tests pass.
+- [x] Repair stale local AU/Standalone bundle signatures after linking; strict AU validation succeeds with a temporary physical bundle copy.
+- [x] Preserve an uncertainty pattern on minimum-width notes and expose hover details through an editor-owned scaled tooltip window; raster/tooltip component checks pass.
+- [x] Show bar:beat labels and the selected straight/triplet grid, scaled in Processed view and based on frozen source meter; timeline component checks pass.
+- [x] Keep active retake progress visible after audio-free state recall instead of replacing it with the restored-audio banner; synthetic editor workflow passes.
+- [x] Show actual read-only host BPM/meter with stopped/missing/suspended timing states; retain Manual fallback values. Coherent concurrent publication, zero callback new/delete and native synthetic editor checks pass; see `docs/validation/HOST_TIMING_DISPLAY.md`.
+- [x] Measure reference-machine native-peer/editor-timer workload: adaptive renderer passes 225,000 callbacks over ten minutes (zero measured new/delete, p99.9 CPU 1.33% of deadline, kernel peak 171.893 MiB) and maximum 96-second/96 kHz analysis/history case (184.799 MiB). Initial failures and exact source/scope are recorded in `docs/validation/EDITOR_PERFORMANCE.md`.
+- [ ] Verify full unlocked foreground editor/meter performance and the remaining native accessibility pass. Native Cocoa keyboard focus/traversal passes on 2026-12-04, and 422 foreground samples pass a 15-second smoke. Full timed runs are invalidated by app/key focus loss; earlier timed-run foreground visibility remains unverified. Full screen-reader/high-contrast/DAW/DPI/window/history variants remain unvalidated. See `docs/validation/EDITOR_PERFORMANCE.md`.
+- [x] Rerun the native workflow after desktop unlock: actual keyboard/Cocoa focus, disabled-action traversal and Cocoa-to-component focus now pass. See `2026-12-04-native-accessibility-editor.json` and `docs/validation/NATIVE_ACCESSIBILITY.md` for scope.
+- [x] Verify Cocoa tree membership, button roles/names/enabled states/native frames and dynamic action names; reproduce/fix static Stop/Audition titles. Expose low-confidence scores through the keyboard selector and verify its actual Cocoa value. The December 3 locked-desktop focus check was unavailable; the December 4 native focus rerun passes. Full accessibility remains pending. See `docs/validation/NATIVE_ACCESSIBILITY.md`.

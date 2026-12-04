@@ -1,0 +1,1 @@
+foreground lost after 61 samples: app_active=0, key_window=0, visible=1, unoccluded=1; run invalidated

@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03",
+  "product_version": "0.1.0",
+  "scope": "Local macOS Apple Silicon development artifacts; not release approved",
+  "artifacts": [
+    {
+      "path": "build-release/VoiceMidi_artefacts/Release/Standalone/Voice-to-MIDI.app/Contents/MacOS/Voice-to-MIDI",
+      "bytes": 10752240,
+      "sha256": "abfd30054b4d86e72a482f894c3afb9d7ababea2bb52aa6e98a424555eb5c2a0"
+    },
+    {
+      "path": "build-release/VoiceMidi_artefacts/Release/VST3/Voice-to-MIDI.vst3/Contents/MacOS/Voice-to-MIDI",
+      "bytes": 9153888,
+      "sha256": "08b4ffafa934507ecd94d361d8d5ba604c3a55f30b6eda9405d874a0a4c23f19"
+    },
+    {
+      "path": "build-release/VoiceMidi_artefacts/Release/AU/Voice-to-MIDI.component/Contents/MacOS/Voice-to-MIDI",
+      "bytes": 8889792,
+      "sha256": "3bc8e92bf58a0a14bcc8f70837f88c0950369d74f73cd47fb6f0acbb78eabbff"
+    }
+  ]
+}

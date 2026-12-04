@@ -1,0 +1,1 @@
+{"mode":"analysis","runs":20,"median_seconds":0.450105,"p95_seconds":0.452771,"synthetic_note_precision":1,"synthetic_note_recall":1,"synthetic_note_f1":1,"cancel_progress":0.0207857,"cancel_seconds":0.000149417,"cancelled":true}

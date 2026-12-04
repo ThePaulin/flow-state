@@ -1,0 +1,71 @@
+Analysis of sampling empty (pid 60614) every 1 millisecond
+Process:         empty [60614]
+Path:            /private/tmp/*/empty
+Load Address:    0x1048f4000
+Identifier:      empty
+Version:         ???
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  Python [60610]
+Target Type:     live task
+
+Date/Time:       2026-12-03 18:24:37.446 -0500
+Launch Time:     2026-12-03 18:24:29.401 -0500
+OS Version:      macOS 26.6.1 (25G76)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         1137K
+Physical footprint (peak):  9617K
+Idle exit:                  untracked
+----
+
+Call graph:
+    856 Thread_6102909: Main Thread   DispatchQueue_<multiple>
+      856 start  (in dyld) + 6904  [0x18948848c]
+        856 dyld4::start(dyld4::KernelArgs*, void*, void*, unsigned long long)::$_1::operator()() const  (in dyld) + 320  [0x189488b30]
+          856 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld) + 4184  [0x189489ba4]
+            856 dyld4::APIs::runAllInitializersForMain()  (in dyld) + 100  [0x18947c870]
+              856 dyld4::PrebuiltLoader::runInitializers(dyld4::RuntimeState&) const  (in dyld) + 44  [0x1894dbd44]
+                856 dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const  (in dyld) + 528  [0x1894b1394]
+                  856 dyld3::MachOAnalyzer::forEachInitializer(Diagnostics&, dyld3::MachOAnalyzer::VMAddrConverter const&, void (unsigned int) block_pointer, void const*) const  (in dyld) + 516  [0x1894c1580]
+                    856 mach_o::UnsafeHeader::forEachSection(void (mach_o::UnsafeHeader::SectionInfo const&, bool&) block_pointer) const  (in dyld) + 124  [0x18950024c]
+                      856 mach_o::UnsafeHeader::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const  (in dyld) + 208  [0x1894fe9a4]
+                        856 invocation function for block in mach_o::UnsafeHeader::forEachSection(void (mach_o::UnsafeHeader::SectionInfo const&, bool&) block_pointer) const  (in dyld) + 312  [0x189501fac]
+                          856 invocation function for block in dyld3::MachOAnalyzer::forEachInitializer(Diagnostics&, dyld3::MachOAnalyzer::VMAddrConverter const&, void (unsigned int) block_pointer, void const*) const  (in dyld) + 320  [0x1894c1a8c]
+                            856 invocation function for block in dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const::$_0::operator()() const  (in dyld) + 180  [0x1894b6a28]
+                              856 libSystem_initializer  (in libSystem.B.dylib) + 204  [0x1996af328]
+                                856 __malloc_init  (in libsystem_malloc.dylib) + 1524  [0x1896534b8]
+                                  856 wrap_malloc_default_zone  (in libclang_rt.asan_osx_dynamic.dylib) + 16  [0x1052590c4]
+                                    856 __asan::AsanInitFromRtl()  (in libclang_rt.asan_osx_dynamic.dylib) + 40  [0x105262d04]
+                                      856 <deduplicated_symbol>  (in libclang_rt.asan_osx_dynamic.dylib) + 40  [0x1052a2664]
+                                        856 __asan::AsanInitInternal()  (in libclang_rt.asan_osx_dynamic.dylib) + 52  [0x105262d44]
+                                          856 __asan::AsanInitInternal() (.cold.1)  (in libclang_rt.asan_osx_dynamic.dylib) + 260  [0x1052a2788]
+                                            856 __asan::InitializeShadowMemory()  (in libclang_rt.asan_osx_dynamic.dylib) + 112  [0x105263730]
+                                              856 __sanitizer::MemoryRangeIsAvailable(unsigned long, unsigned long)  (in libclang_rt.asan_osx_dynamic.dylib) + 172  [0x105275700]
+                                                856 __sanitizer::MemoryMappingLayout::Next(__sanitizer::MemoryMappedSegment*)  (in libclang_rt.asan_osx_dynamic.dylib) + 148  [0x105276dd8]
+                                                  856 __sanitizer::get_dyld_hdr()  (in libclang_rt.asan_osx_dynamic.dylib) + 236  [0x105276a28]
+                                                    856 dyld_shared_cache_iterate_text_swift  (in Dyld) + 28  [0x24aa518c8]
+                                                      856 _Block_copy  (in libsystem_blocks.dylib) + 84  [0x18951cd94]
+                                                        856 _malloc_type_malloc_outlined  (in libsystem_malloc.dylib) + 96  [0x1896636c4]
+                                                          856 _malloc_zone_malloc_instrumented_or_legacy  (in libsystem_malloc.dylib) + 152  [0x18967f1fc]
+                                                            856 __sanitizer_mz_malloc  (in libclang_rt.asan_osx_dynamic.dylib) + 36  [0x105259964]
+                                                              856 __asan::AsanInitFromRtl()  (in libclang_rt.asan_osx_dynamic.dylib) + 40  [0x105262d04]
+                                                                856 <deduplicated_symbol>  (in libclang_rt.asan_osx_dynamic.dylib) + 68  [0x1052a2680]
+                                                                  855 __sanitizer::StaticSpinMutex::LockSlow()  (in libclang_rt.asan_osx_dynamic.dylib) + 64  [0x1052749ec]
+                                                                  + 852 __sanitizer::internal_sched_yield()  (in libclang_rt.asan_osx_dynamic.dylib) + 16  [0x105271ae4]
+                                                                  + ! 847 cthread_yield  (in libsystem_pthread.dylib) + 36  [0x189850c28]
+                                                                  + ! : 846 swtch_pri  (in libsystem_kernel.dylib) + 8  [0x18980fc88]
+                                                                  + ! : 1 DYLD-STUB$$swtch_pri  (in libsystem_pthread.dylib) + 8  [0x189858820]
+                                                                  + ! 3 cthread_yield  (in libsystem_pthread.dylib) + 16,36,...  [0x189850c14,0x189850c28,...]
+                                                                  + ! 2 DYLD-STUB$$sched_yield  (in libclang_rt.asan_osx_dynamic.dylib) + 8  [0x1052a6bc0]
+                                                                  + 3 __sanitizer::internal_sched_yield()  (in libclang_rt.asan_osx_dynamic.dylib) + 16  [0x105271ae4]
+                                                                  1 __sanitizer::StaticSpinMutex::LockSlow()  (in libclang_rt.asan_osx_dynamic.dylib) + 64  [0x1052749ec]
+
+Total number in stack (recursive counted multiple, when >=5):
+
+Sort by top of stack, same collapsed (when >= 5):
+        swtch_pri  (in libsystem_kernel.dylib)        846
+
+Binary images description not available
+

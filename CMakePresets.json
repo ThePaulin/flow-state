@@ -1,0 +1,19 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 22, "patch": 0 },
+  "configurePresets": [
+    { "name": "debug", "displayName": "Debug plugin and tests", "binaryDir": "${sourceDir}/build", "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "BUILD_TESTING": "ON" } },
+    { "name": "core", "inherits": "debug", "binaryDir": "${sourceDir}/build-core", "cacheVariables": { "VOICE_MIDI_BUILD_PLUGIN": "OFF" } },
+    { "name": "sanitizers", "inherits": "core", "binaryDir": "${sourceDir}/build-sanitizers", "cacheVariables": { "VOICE_MIDI_SANITIZERS": "ON" } }
+  ],
+  "buildPresets": [
+    { "name": "debug", "configurePreset": "debug", "configuration": "Debug" },
+    { "name": "core", "configurePreset": "core", "configuration": "Debug" },
+    { "name": "sanitizers", "configurePreset": "sanitizers", "configuration": "Debug" }
+  ],
+  "testPresets": [
+    { "name": "debug", "configurePreset": "debug", "configuration": "Debug", "output": { "outputOnFailure": true } },
+    { "name": "core", "configurePreset": "core", "configuration": "Debug", "output": { "outputOnFailure": true } },
+    { "name": "sanitizers", "configurePreset": "sanitizers", "configuration": "Debug", "output": { "outputOnFailure": true } }
+  ]
+}
