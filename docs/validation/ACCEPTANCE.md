@@ -1,6 +1,6 @@
 # Acceptance evidence — 2026-12-03
 
-Implementation is distinct from full product acceptance. No permissioned vocal dataset exists yet (confirmed by user). No DAW or Windows environment was available for the required real-host workflows. These gates stay open.
+Implementation is distinct from full product acceptance. No permissioned vocal dataset exists yet (confirmed by user). Hosted Windows x64 Debug/Release builds and 10/10 automated tests now pass in each configuration; [exact evidence](WINDOWS_CI.md). No real DAW workflow is validated on either platform. Vocal, host, remaining accessibility/foreground and release-decision gates stay open.
 
 | Requirement | Evidence | Remaining |
 |---|---|---|
@@ -26,6 +26,6 @@ Implementation is distinct from full product acceptance. No permissioned vocal d
 - M4: implementation/native initiation/Save/parser checks pass; **real DAW import gate pending**.
 - M5: speed/velocity/recovery, headless and reference native-peer/timer targets pass; **vocal/unlocked-foreground/accessibility/producer gate pending**. See [performance scope/failures](EDITOR_PERFORMANCE.md) and [Cocoa evidence](NATIVE_ACCESSIBILITY.md).
 - M6: implemented, deterministic/editor/export checks pass; real listening/import remains inherited validation.
-- M7: macOS builds/local wrapper regression/lifecycle stress and pluginval VST3 level 5 plus strict Apple AU validation pass; **platform/DAW/accessibility/release gates pending**.
+- M7: macOS builds/local wrapper regression/lifecycle stress and pluginval VST3 level 5 plus strict Apple AU validation have passing evidence; Windows x64 full Debug/Release builds and 10/10 tests each now pass. **Real DAW/platform-host matrix, accessibility and release gates remain pending**.
 
-The next smallest acceptance task is obtaining permissioned vocal fixtures following `TESTING.md`, without committing private recordings. Independent next tasks are real DAW import/routing on macOS, accessibility/scaling verification and Windows build/host validation. Do not check all milestones complete or advertise a release before those results exist.
+The next smallest acceptance task is obtaining permissioned vocal fixtures following `TESTING.md`, without committing private recordings. Independent next tasks are real DAW import/routing/recall on macOS and Windows, and accessibility/scaling/foreground verification. Do not check all milestones complete or advertise a release before those results exist.

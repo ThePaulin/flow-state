@@ -1,0 +1,10 @@
+{
+  "configuration": "Release",
+  "source_commit": "a2e5f0efcbdc31c6291a20083b677aba71214843",
+  "image_os": "win22",
+  "os_version": "Microsoft Windows NT 10.0.20348.0",
+  "runner_os": "Windows",
+  "python": "Python 3.12.10",
+  "cmake": "cmake version 3.31.6",
+  "image_version": "20261129.381.1"
+}

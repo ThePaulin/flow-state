@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-04",
+  "source_commit": "a2e5f0efcbdc31c6291a20083b677aba71214843",
+  "workflow_run_id": 47389301017,
+  "workflow_url": "https://github.com/ThePaulin/flow-state/actions/runs/47389301017",
+  "status": "completed",
+  "conclusion": "success",
+  "scope": "Hosted Windows x64 Debug/Release full VST3, Standalone and development-tool builds, then ten core/Python/processor integration tests in each configuration. No real DAW, device, listening, native editor or distribution validation.",
+  "environment": {
+    "runner_label": "windows-2022",
+    "image_version": "20261129.381.1",
+    "os": "Windows Server 2022 / 10.0.20348",
+    "generator": "Visual Studio 17 2022",
+    "architecture": "x64",
+    "compiler": "MSVC 19.44.35230.0",
+    "windows_sdk": "10.0.26100.0",
+    "cmake": "3.31.6",
+    "python": "3.12.10",
+    "juce_commit": "dabd5ad13cd869cba41046947fffc8e5ce5cd662"
+  },
+  "jobs": [
+    {
+      "configuration": "Debug",
+      "job_id": 145238032573,
+      "url": "https://github.com/ThePaulin/flow-state/actions/runs/47389301017/job/145238032573",
+      "conclusion": "success",
+      "tests": 10,
+      "failures": 0,
+      "skipped": 0,
+      "artifact_id": 15868748959,
+      "artifact_zip_sha256": "7dc7102ecec98f5be0ad42c94af471c9fdc224a1a833ffea642cb0fdba98ab13",
+      "download_digest_verified": true,
+      "evidence_prefix": "2026-12-04-windows-final-debug-"
+    },
+    {
+      "configuration": "Release",
+      "job_id": 145238033200,
+      "url": "https://github.com/ThePaulin/flow-state/actions/runs/47389301017/job/145238033200",
+      "conclusion": "success",
+      "tests": 10,
+      "failures": 0,
+      "skipped": 0,
+      "artifact_id": 15870451843,
+      "artifact_zip_sha256": "29e33bc1e6b50101cc32bca44f722e90216cf1e203178cc630071a1a8d64f28a",
+      "download_digest_verified": true,
+      "evidence_prefix": "2026-12-04-windows-final-release-"
+    }
+  ]
+}

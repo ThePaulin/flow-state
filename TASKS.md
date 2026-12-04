@@ -14,7 +14,7 @@ Checked items require implementation and acceptance evidence. Link each complete
 - [x] Create a simple honest editor and processor bus-layout negotiation.
 - [x] Run available build/tests and document exact commands, versions, artifact paths and unavailable checks.
 
-Evidence: [M0 validation](docs/validation/M0.md), including the initial Debug build, 4/4 suites, 3/3 UBSan suites and Standalone window. Later AU and sanitizer evidence supersedes the historical limitations: see [M7](docs/validation/M7.md) and [working ASan/UBSan](docs/validation/SANITIZERS.md). Real DAW and Windows gates remain pending.
+Evidence: [M0 validation](docs/validation/M0.md), including the initial Debug build, 4/4 suites, 3/3 UBSan suites and Standalone window. Later AU, sanitizer and hosted Windows build evidence supersedes those historical limitations: see [M7](docs/validation/M7.md), [working ASan/UBSan](docs/validation/SANITIZERS.md) and [Windows CI](docs/validation/WINDOWS_CI.md). Real DAW workflows on both platforms remain pending.
 
 ## M1 — Capture
 
@@ -92,7 +92,7 @@ Evidence: [M6 validation](docs/validation/M6.md). Core/editor/export implementat
 - [x] Run available macOS Debug/Release VST3/Standalone builds and core/integration checks.
 - [x] Run pinned pluginval 1.0.2 level-5 VST3 validation including GUI tests; exit 0.
 - [x] Run Apple's strict AU validator 1.10.0 against the discovered Release component; exit 0. Remove the unchanged task-owned temporary validation copy afterward.
-- [ ] Run Windows x64 Debug/Release builds and automated tests; the hosted workflow is added, with first-run evidence pending. See `docs/validation/WINDOWS_CI.md`.
+- [x] Run Windows x64 Debug/Release full VST3/Standalone/tool builds and automated tests: hosted run #4 passes 10/10 suites in each configuration. See `docs/validation/WINDOWS_CI.md` for exact commit, toolchain, logs and remaining host limits.
 - [ ] Run Windows DAW loading/routing/import/recall workflows. Separate Steinberg SDK validator remains optional additional coverage beyond the passing pluginval/AU checks.
 - [x] Publish an honest observed matrix without advertising untested hosts/platforms.
 - [ ] Complete the required real DAW/version matrix before a supported release.

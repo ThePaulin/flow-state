@@ -4,7 +4,7 @@ Documentation edition: 2026-12-03. Working product name: **Voice-to-MIDI**.
 
 Hum or sing a short musical idea, capture a fixed number of bars, turn it into editable notes, fit it to a chosen scale and rhythm, audition, then drag or save a Standard MIDI File. Optional diatonic thirds/sixths and triads provide explicit inversion and drop-2 voicing.
 
-The M0–M6 feature path is implemented, and macOS Standalone/VST3/AU development artifacts build. This is **not a release-ready or vocally validated product**. Synthetic tests, measured Release performance, state recall, editing, audition and independent MIDI parsing pass. Permissioned singing fixtures, a producer walkthrough, real DAW import/routing, Logic Pro, Windows, accessibility validation and distribution choices remain open. See the [acceptance matrix](docs/validation/ACCEPTANCE.md), [task board](TASKS.md) and [M7 evidence](docs/validation/M7.md).
+The M0–M6 feature path is implemented. macOS Standalone/VST3/AU development artifacts build; hosted Windows x64 Debug/Release VST3/Standalone builds and 10/10 automated tests each now pass. This is **not a release-ready or vocally validated product**. Synthetic tests, measured Release performance, state recall, editing, audition and independent MIDI parsing have passing evidence. Permissioned singing fixtures, a producer walkthrough, real DAW workflows on macOS/Windows, Logic Pro, remaining accessibility validation and distribution choices remain open. See the [acceptance matrix](docs/validation/ACCEPTANCE.md), [task board](TASKS.md) and [M7 evidence](docs/validation/M7.md).
 
 ## Development workflow
 
@@ -68,6 +68,8 @@ export PATH="$PWD/.tools/cmake-wheel/cmake/data/bin:$PATH"
 On a fresh machine without CMake, install it through your normal tool manager, or use `python3 -m venv .tools/venv` then `.tools/venv/bin/pip install cmake==3.31.6` and add `.tools/venv/bin` to PATH. Build output stays inside the project; plugins are not copied into global folders.
 
 Presets: `cmake --preset debug`, `cmake --build --preset debug -j 4`, `ctest --preset debug`. Use the `core` preset to build/test without JUCE, SDK GUI libraries or a dependency download. The `sanitizers` preset adds ASan/UBSan to the core. On this machine the older Xcode/Clang 17 ASan runtime stalls even on an empty program; installed CLT 21 passes combined ASan/UBSan and separate ThreadSanitizer checks. See [working sanitizer commands and diagnosis](docs/validation/SANITIZERS.md).
+
+Windows x64 Debug/Release builds and all ten CTest suites pass on the hosted Server 2022 runner: [successful run #4](https://github.com/ThePaulin/flow-state/actions/runs/47389301017), [preserved logs, test XML, binary hashes and local commands](docs/validation/WINDOWS_CI.md). Earlier runs failed and are retained with their fixes. The workflow runs on source changes and can be dispatched manually; it uploads validation evidence rather than release binaries. Windows real DAW/device/accessibility behavior remains unvalidated.
 
 For macOS Release with AU:
 

@@ -1,0 +1,10 @@
+[
+  {
+    "sha256": "514b6c311521fc3ba8cecc18e4e6d930384ed286fcc146c209791d04a037e962",
+    "path": "build-windows\\VoiceMidi_artefacts\\Debug\\Standalone\\Voice-to-MIDI.exe"
+  },
+  {
+    "sha256": "7487b2b2f488f1636b9a21cfda87686235ec2d61fc72c04e3873c3b9878fad95",
+    "path": "build-windows\\VoiceMidi_artefacts\\Debug\\VST3\\Voice-to-MIDI.vst3\\Contents\\x86_64-win\\Voice-to-MIDI.vst3"
+  }
+]
