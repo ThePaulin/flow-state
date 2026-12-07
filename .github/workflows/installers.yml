@@ -1,0 +1,193 @@
+name: Installers
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'codex/installers-*']
+    paths-ignore: ['docs/**', '**.md']
+  pull_request:
+    paths-ignore: ['docs/**', '**.md']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: installers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: ${{ matrix.platform }} Release installers
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            platform: windows
+          - os: macos-15
+            platform: macos
+          - os: ubuntu-22.04
+            platform: linux
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install Linux build and package tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libx11-dev libxext-dev libxinerama-dev libxrandr-dev libxcursor-dev libfreetype6-dev libfontconfig1-dev libgl1-mesa-dev dpkg-dev xvfb
+
+      - name: Use the validated CMake version on Linux
+        if: runner.os == 'Linux'
+        run: |
+          python3 -m pip install --user cmake==3.31.6
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Locate Windows NSIS
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $nsis = 'C:\Program Files (x86)\NSIS'
+          if (-not (Test-Path "$nsis\makensis.exe")) { throw 'NSIS 3.03+ is required on the runner' }
+          $nsis | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$nsis\makensis.exe" /VERSION
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Select the validated macOS toolchain
+        # Xcode 16's libc++ omits the C++20 jthread/stop_token used by the core.
+        # Select the installed toolchain already validated by local builds.
+        if: runner.os == 'macOS'
+        run: |
+          developer=/Applications/Xcode_26.3.app/Contents/Developer
+          test -d "$developer"
+          echo "DEVELOPER_DIR=$developer" >> "$GITHUB_ENV"
+          DEVELOPER_DIR="$developer" xcodebuild -version
+
+      - name: Record build provenance
+        run: |
+          mkdir -p build-installers/evidence
+          {
+            echo "source=$GITHUB_SHA"
+            echo "runner=$RUNNER_OS image=$ImageOS image_version=$ImageVersion"
+            cmake --version
+            python3 --version
+            uname -a
+          } > build-installers/evidence/environment.txt
+
+      - name: Configure Release
+        run: |
+          args=()
+          if [[ "$RUNNER_OS" == macOS ]]; then args+=(-DVOICE_MIDI_ENABLE_AU=ON); fi
+          if [[ "$RUNNER_OS" == Windows ]]; then args+=(-G 'Visual Studio 17 2022' -A x64); fi
+          cmake -S . -B build-installers -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON "${args[@]}"
+
+      - name: Build and test
+        run: |
+          cmake --build build-installers --config Release --parallel 2
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            xvfb-run -a ctest --test-dir build-installers -C Release --output-on-failure --output-junit evidence/tests.xml
+          else
+            ctest --test-dir build-installers -C Release --output-on-failure --output-junit evidence/tests.xml
+          fi
+
+      - name: Generate versioned installers
+        id: installers
+        run: |
+          cmake --build build-installers --config Release --target installers
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          metadata = json.loads(Path('build-installers/installer-version.json').read_text())
+          stem = 'Voice-to-MIDI-{version}-{platform}-{architecture}'.format(**metadata)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write(f'stem={stem}\n')
+          PY
+
+      - name: Inspect Unix installer payloads
+        if: runner.os != 'Windows'
+        run: python3 Tools/verify_installers.py --build-dir build-installers --release-dir release/${{ matrix.platform }}
+
+      - name: Test Debian installation and removal on the disposable runner
+        if: runner.os == 'Linux'
+        run: |
+          package="./release/linux/${{ steps.installers.outputs.stem }}.deb"
+          sudo apt-get install -y "$package"
+          cmp build-installers/VoiceMidi_artefacts/Release/Standalone/Voice-to-MIDI /usr/bin/Voice-to-MIDI
+          cmp build-installers/VoiceMidi_artefacts/Release/VST3/Voice-to-MIDI.vst3/Contents/x86_64-linux/Voice-to-MIDI.so /usr/lib/vst3/Voice-to-MIDI.vst3/Contents/x86_64-linux/Voice-to-MIDI.so
+          sudo apt-get remove -y voice-to-midi
+          test ! -e /usr/bin/Voice-to-MIDI
+          test ! -e /usr/lib/vst3/Voice-to-MIDI.vst3
+          test ! -e /usr/share/doc/voice-to-midi/installer-version.json
+
+      - name: Test Windows installation and removal on the disposable runner
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $expected = Get-Content build-installers/installer-version.json | ConvertFrom-Json
+          $setup = Get-Item 'release/windows/${{ steps.installers.outputs.stem }}.exe'
+          $checksum = (Get-Content "$($setup.FullName).sha256").Split(' ')[0]
+          if ((Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -ne $checksum) { throw 'Installer checksum mismatch' }
+          $install = Start-Process $setup.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Installer exited $($install.ExitCode)" }
+          $appDir = "$env:ProgramFiles\Voice-to-MIDI"
+          $vstDir = "$env:CommonProgramFiles\VST3\Voice-to-MIDI.vst3"
+          $metadata = Get-Content "$appDir\docs\installer-version.json" | ConvertFrom-Json
+          if ($metadata.version -ne $expected.version) { throw 'Installed version mismatch' }
+          $pairs = @(
+            @('build-installers/VoiceMidi_artefacts/Release/Standalone/Voice-to-MIDI.exe', "$appDir\bin\Voice-to-MIDI.exe"),
+            @('build-installers/VoiceMidi_artefacts/Release/VST3/Voice-to-MIDI.vst3/Contents/x86_64-win/Voice-to-MIDI.vst3', "$vstDir\Contents\x86_64-win\Voice-to-MIDI.vst3")
+          )
+          $vsRoot = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -property installationPath
+          if ($LASTEXITCODE -ne 0 -or -not $vsRoot) { throw 'Could not locate the Visual Studio toolchain' }
+          $dumpbin = Get-ChildItem "$vsRoot\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe" | Sort-Object FullName | Select-Object -Last 1
+          if (-not $dumpbin) { throw 'dumpbin is required to inspect runtime dependencies' }
+          foreach ($pair in $pairs) {
+            if ((Get-FileHash $pair[0]).Hash -ne (Get-FileHash $pair[1]).Hash) { throw "Installed binary mismatch: $($pair[1])" }
+            $imports = & $dumpbin.FullName /DEPENDENTS $pair[1]
+            if ($LASTEXITCODE -ne 0) { throw "Could not inspect $($pair[1])" }
+            $imports | Add-Content build-installers/evidence/windows-imports.txt
+            if ($imports -match '(?i)(vcruntime|msvcp|concrt)\d+.*\.dll') { throw 'Unexpected dynamic MSVC runtime dependency' }
+          }
+          # A second silent install follows CPack's existing-version uninstall path.
+          $upgrade = Start-Process $setup.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($upgrade.ExitCode -ne 0) { throw 'Reinstall failed' }
+          $remove = Start-Process "$appDir\Uninstall.exe" -ArgumentList '/S' -Wait -PassThru
+          if ($remove.ExitCode -ne 0) { throw 'Uninstall failed' }
+          # NSIS may finish deletion in its spawned temporary uninstaller.
+          for ($attempt = 0; $attempt -lt 20 -and ((Test-Path "$appDir\bin\Voice-to-MIDI.exe") -or (Test-Path $vstDir)); $attempt++) { Start-Sleep -Milliseconds 250 }
+          if ((Test-Path "$appDir\bin\Voice-to-MIDI.exe") -or (Test-Path $vstDir)) { throw 'Product binaries remain after uninstall' }
+
+      - name: Preserve installers in their platform directory
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: voice-to-midi-${{ matrix.platform }}-installers
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            release/${{ matrix.platform }}/${{ steps.installers.outputs.stem }}.pkg
+            release/${{ matrix.platform }}/${{ steps.installers.outputs.stem }}.exe
+            release/${{ matrix.platform }}/${{ steps.installers.outputs.stem }}.deb
+            release/${{ matrix.platform }}/${{ steps.installers.outputs.stem }}.sh
+            release/${{ matrix.platform }}/${{ steps.installers.outputs.stem }}.*.sha256
+
+      - name: Preserve validation evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: voice-to-midi-${{ matrix.platform }}-packaging-evidence
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            build-installers/evidence/
+            build-installers/Testing/Temporary/LastTest.log
+            build-installers/installer-version.json
+            build-installers/installers/_CPack_Packages/*/*/Distribution

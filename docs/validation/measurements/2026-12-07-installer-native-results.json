@@ -1,0 +1,42 @@
+{
+  "version": "0.1.0",
+  "source_commit": "200d30beee92d503fd357be22ab683580a90ac86",
+  "workflow_url": "https://github.com/ThePaulin/flow-state/actions/runs/47799452153",
+  "workflow_result": "success",
+  "packages": [
+    {
+      "path": "release/windows/Voice-to-MIDI-0.1.0-windows-x64.exe",
+      "size_bytes": 3620656,
+      "sha256": "92580a47b5811ad97e66836f0191c6cd8b92a1ed6a76ba4c0c255481d15c61c5"
+    },
+    {
+      "path": "release/linux/Voice-to-MIDI-0.1.0-linux-x64.deb",
+      "size_bytes": 9218780,
+      "sha256": "5c0e3b4b8ce7e0dd921322b373d0311ff4ce8a1ae660044dbad8abd612d9ebbf"
+    },
+    {
+      "path": "release/linux/Voice-to-MIDI-0.1.0-linux-x64.sh",
+      "size_bytes": 9224132,
+      "sha256": "bb847c9b541c032b96f028b290129466f32030fcd4f2ffb94a93569023990d46"
+    },
+    {
+      "path": "release/macos/Voice-to-MIDI-0.1.0-macos-arm64.pkg",
+      "size_bytes": 10720293,
+      "sha256": "adf3b582291274b63eba0daee3f04b4956636119c6863e6017e41ad3588af1b0"
+    }
+  ],
+  "tests": {
+    "windows": {
+      "passed": 11,
+      "architecture": "x64"
+    },
+    "linux": {
+      "passed": 11,
+      "architecture": "x64"
+    },
+    "macos": {
+      "passed": 11,
+      "architecture": "arm64"
+    }
+  }
+}

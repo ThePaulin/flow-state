@@ -1,6 +1,12 @@
 cmake_minimum_required(VERSION 3.22)
 project(VoiceMidi VERSION 0.1.0 LANGUAGES C CXX)
 
+# Ship the MSVC runtime in each binary, including the VST3 loaded by another
+# process. Installing DLLs beside the Standalone would not serve DAW hosts.
+if(MSVC)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -118,9 +124,11 @@ if(VOICE_MIDI_BUILD_PLUGIN)
     if(APPLE AND VOICE_MIDI_ADHOC_SIGN_LOCAL_BUNDLES)
         # Makefile/Ninja links can leave a stale ad-hoc Mach-O signature that
         # does not seal the generated bundle resources. Local AU discovery needs
-        # a valid complete bundle. This is development signing, not Developer ID
+        # a valid complete bundle. VST3's manifest is regenerated after JUCE's
+        # earlier signature check, so seal it again after all resources exist.
+        # This is development signing, not Developer ID
         # signing/notarization or permission to distribute a commercial product.
-        foreach(voice_midi_local_bundle VoiceMidi_Standalone VoiceMidi_AU)
+        foreach(voice_midi_local_bundle VoiceMidi_Standalone VoiceMidi_VST3 VoiceMidi_AU)
             if(TARGET ${voice_midi_local_bundle})
                 add_custom_command(TARGET ${voice_midi_local_bundle} POST_BUILD
                     COMMAND /usr/bin/codesign --force --sign - "$<TARGET_BUNDLE_DIR:${voice_midi_local_bundle}>"
@@ -185,4 +193,5 @@ if(VOICE_MIDI_BUILD_PLUGIN)
             target_link_libraries(VoiceMidiBenchmark PRIVATE psapi)
         endif()
     endif()
+    include(cmake/Packaging.cmake)
 endif()

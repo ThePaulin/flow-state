@@ -1,0 +1,76 @@
+Microsoft (R) COFF/PE Dumper Version 14.44.35230.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file C:\Program Files\Voice-to-MIDI\bin\Voice-to-MIDI.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Image has the following dependencies:
+
+    KERNEL32.dll
+    USER32.dll
+    GDI32.dll
+    SHELL32.dll
+    ole32.dll
+    OLEAUT32.dll
+    COMDLG32.dll
+    SHLWAPI.dll
+    WINMM.dll
+    api-ms-win-shcore-scaling-l1-1-1.dll
+    d2d1.dll
+    dxgi.dll
+    d3d11.dll
+    dcomp.dll
+    IMM32.dll
+    COMCTL32.dll
+    dwmapi.dll
+
+  Summary
+
+       27000 .data
+        1000 .fptable
+       28000 .pdata
+      177000 .rdata
+        A000 .reloc
+        1000 .rsrc
+      347000 .text
+        1000 _RDATA
+Microsoft (R) COFF/PE Dumper Version 14.44.35230.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file C:\Program Files\Common Files\VST3\Voice-to-MIDI.vst3\Contents\x86_64-win\Voice-to-MIDI.vst3
+
+File Type: DLL
+
+  Image has the following dependencies:
+
+    KERNEL32.dll
+    USER32.dll
+    GDI32.dll
+    SHELL32.dll
+    ole32.dll
+    OLEAUT32.dll
+    COMDLG32.dll
+    SHLWAPI.dll
+    WINMM.dll
+    api-ms-win-shcore-scaling-l1-1-1.dll
+    d2d1.dll
+    dxgi.dll
+    d3d11.dll
+    dcomp.dll
+    IMM32.dll
+    COMCTL32.dll
+    dwmapi.dll
+
+  Summary
+
+       25000 .data
+        1000 .fptable
+       25000 .pdata
+       D7000 .rdata
+        7000 .reloc
+        1000 .rsrc
+      30D000 .text
+        1000 _RDATA

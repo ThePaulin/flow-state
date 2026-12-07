@@ -1,0 +1,13 @@
+Voice-to-MIDI development installer
+
+Close audio hosts and the Standalone application before installation or removal.
+This installer replaces the selected Voice-to-MIDI application/plugin files.
+
+These are development builds. Real DAW workflows and vocal quality validation
+remain incomplete. macOS builds use local ad-hoc bundle signatures; installers
+are unsigned and are not notarized. Windows installers are not Authenticode signed.
+
+The product's distribution license and commercial intent remain undecided.
+This notice does not grant a product license or select JUCE licensing terms.
+Third-party notices and license texts are included with the installed files.
+Review release/README.md and THIRD_PARTY_NOTICES.md before redistribution.

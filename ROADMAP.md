@@ -48,6 +48,11 @@ Implement diatonic third/sixth voices and triad-per-note mode, chord inversion, 
 
 Finish AU, test Logic Pro, expand Windows/macOS DAW coverage, stress multiple instances, run validators, verify project recall and document user routing. Record dependency notices, stable release identity and compatible framework/SDK licenses. Prepare signing/notarization/installers only when distribution is in scope and required accounts exist.
 
+The 2026-12-06 user request brings Windows/macOS/Linux development installers into
+scope. Unsigned packages need no signing account; signing/notarization and supported
+release acceptance remain separate. See `release/README.md` and the installer
+validation report. Linux packaging does not complete the existing real-host gates.
+
 **Exit gate:** actual build/host matrix supports the advertised platforms and formats; no unresolved critical crash, timing, stuck-note or data-loss issue; docs match behavior. Do not mark a release ready when a required host is untested; narrow the advertised set or finish testing.
 
 ## Later candidates

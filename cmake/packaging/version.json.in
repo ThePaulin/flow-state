@@ -1,0 +1,6 @@
+{
+  "product": "Voice-to-MIDI",
+  "version": "@PROJECT_VERSION@",
+  "platform": "@voice_midi_package_platform@",
+  "architecture": "@voice_midi_package_arch@"
+}

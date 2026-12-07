@@ -44,8 +44,43 @@ AU builds compile the Apple AudioUnitSDK sources already bundled in the pinned J
 
 Product/reference builds use Xcode 26.3, Apple Clang 17.0.0 (`clang-1700.6.4.2`) and macOS SDK 26.2. Additional core sanitizer checks use the separately installed Command Line Tools Apple Clang 21.0.0 (`clang-2100.1.1.101`) with SDK 26.5. Apple `auval` 1.10.0 supplies strict AU conformance testing, and `/usr/bin/codesign` supplies optional local ad-hoc bundle sealing. These tools/SDKs were already installed; none was downloaded, modified or included in the plugin runtime by this work. Exact scope, commands and the older sanitizer-runtime diagnosis are recorded in `docs/validation/SANITIZERS.md` and `docs/validation/AU_VALIDATION.md`.
 
-## GitHub Actions (development validation only)
+## Installer build tools — 2026-12-06
+
+- CPack is bundled with the recorded CMake 3.31.6 tool distribution and shares its
+  preserved BSD 3-clause notice. Native packaging uses its NSIS, productbuild, DEB
+  and STGZ generators. CPack is a build tool, not a plugin runtime dependency.
+- macOS packages use the already installed Apple `pkgbuild` and `productbuild` tools.
+  Package generation does not supply Developer ID signatures or notarization.
+- Windows packaging uses the native runner's [NSIS](https://nsis.sourceforge.io/),
+  observed version **3.10** on 2026-12-07 (minimum supported packaging tool version
+  3.03). Its terms are documented in the [official NSIS license](https://nsis.sourceforge.io/License).
+  It is a build-environment tool; no NSIS compiler is installed locally or included
+  in the plugin runtime. Installer generation does not choose a product license.
+- The attempted Linux ARM64 build used the official Ubuntu 22.04 image resolved to
+  `ubuntu@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb`,
+  distro GCC 11.4.0, and PyPI CMake 3.31.6. The build failed from host disk exhaustion
+  during JUCE tool compilation, before a plugin/package was produced. The temporary
+  container/image were removed. These build tools are not bundled into installers.
+- Packages preserve the existing notices plus original FLAC, Vorbis, JPEG, PNG,
+  zlib, HarfBuzz and SheenBidi license texts from the immutable JUCE source archive.
+  No ML runtime, model weights or recordings are introduced.
+- Native Linux x64 packaging on 2026-12-07 uses the GitHub-managed Ubuntu 22.04
+  runner, GCC 11.4.0, Python 3.10.12 and CMake 3.31.6. Native Windows uses Server
+  2022, MSVC 19.44.35230.0, Python 3.12.10 and CMake 3.31.6. Exact image versions,
+  source revisions and observed installer checks are retained with the validation
+  evidence. The macOS workflow explicitly selects installed Xcode 26.3 because the
+  runner's default Xcode 16.4 lacks this project's C++20 `jthread`/`stop_token`.
+  The observed macOS 15 ARM64 runner uses CMake 4.5.1 and Python 3.15.2;
+  these managed build tools are not included in the plugin runtime.
+
+## GitHub Actions (development validation and packaging)
 
 - [actions/checkout](https://github.com/actions/checkout) at immutable commit `3d3c42e5aac5ba805825da76410c181273ba90b1` (resolved from `v7`); [MIT license at that revision](https://github.com/actions/checkout/blob/3d3c42e5aac5ba805825da76410c181273ba90b1/LICENSE).
 - [actions/upload-artifact](https://github.com/actions/upload-artifact) at immutable commit `b7c566a772e6b6bfb58ed0dc250532a479d7789f` (resolved from `v6`); [MIT license at that revision](https://github.com/actions/upload-artifact/blob/b7c566a772e6b6bfb58ed0dc250532a479d7789f/LICENSE).
-- These actions run on GitHub's hosted Windows runner; neither is linked into the product. The runner image is managed by GitHub, not immutable: each run records its actual image/tool versions. JUCE retains its existing immutable revision/archive digest. The workflow uploads logs and binary hashes, not product binaries, recordings or a release package.
+- These actions run on GitHub-hosted native runners; neither is linked into the product.
+  Runner images are managed by GitHub, not immutable: workflows record actual image/tool
+  versions. JUCE retains its immutable revision/archive digest. `windows.yml` uploads
+  validation evidence; the new `installers.yml` can upload versioned development
+  installers and their checksums as Actions artifacts. It does not publish a GitHub
+  Release or upload private recordings. Observed packaging results are recorded in
+  `docs/validation/INSTALLERS.md`.

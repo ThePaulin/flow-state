@@ -41,6 +41,8 @@ Tests/
   Fixtures/      # synthetic and legally redistributable small fixtures
 Tools/           # offline fixture generation/evaluation, not runtime dependencies
 cmake/
+  Packaging.cmake # native CPack installers, named components and version metadata
+release/         # windows/, macos/, linux/ generated installer destinations
 docs/validation/
 THIRD_PARTY_NOTICES.md
 ```
@@ -98,3 +100,12 @@ Stable version-1 parameter IDs are `monitorEnabled`, `monitorGainDb`, `previewGa
 At kickoff, inspect the actual compiler/CMake/SDK, select a compatible JUCE revision, and record exact pins. Use vendored/submodule or pinned FetchContent with an offline reuse path; never float on `master`. Keep plugin format list platform-aware. Set stable local development bundle/manufacturer/plugin IDs and disable automatic copying into global plugin folders. Resolve release identity before external builds.
 
 JUCE exposes CMake plugin flags; choose audio-effect classification and no required MIDI input/output for the initial internal-preview/file-export design. Confirm bus layouts and each wrapper in the pinned version. See [official CMake documentation](https://github.com/juce-framework/JUCE/blob/master/docs/CMake%20API.md).
+
+Packaging uses CPack NSIS (Windows x64), productbuild (macOS), and DEB/STGZ
+(Linux x64/arm64). The `installers` target depends on the actual Standalone/VST3
+and enabled AU targets, rejects non-Release configurations, and copies only final
+packages plus SHA-256 sidecars into the platform release directory. Runtime code
+does not depend on packaging tools. Named install components keep JUCE development
+SDK files outside the payload. MSVC runtime linkage is static so plugin loading
+does not rely on runtime DLLs installed beside the Standalone. Packaging tests stage
+files into temporary roots; native CI can install/remove on disposable runners.

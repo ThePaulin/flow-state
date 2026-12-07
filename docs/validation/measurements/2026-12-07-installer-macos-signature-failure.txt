@@ -1,0 +1,4 @@
+2026-12-07T10:20:23.7336880Z Traceback (most recent call last):
+2026-12-07T10:20:23.7781280Z     run("codesign", "--verify", "--deep", "--strict", installed)
+2026-12-07T10:20:23.7791880Z     raise CalledProcessError(retcode, process.args,
+2026-12-07T10:20:23.7795440Z subprocess.CalledProcessError: Command ['codesign', '--verify', '--deep', '--strict', '/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/voice-midi-installer-qjrjyb6z/payload/Library/Audio/Plug-Ins/VST3/Voice-to-MIDI.vst3'] returned non-zero exit status 1.

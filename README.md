@@ -51,6 +51,21 @@ See [the decision register](DECISIONS_AND_ASSUMPTIONS.md) for the full contract 
 
 ## Build and try
 
+Versioned development installers are generated into `release/windows/`,
+`release/macos/`, and `release/linux/`. Their version comes from the plugin's
+`project(... VERSION ...)` declaration. See [installer build/install instructions](release/README.md)
+and [observed packaging validation](docs/validation/INSTALLERS.md). After a Release
+build, use `cmake --build build-release --config Release --target installers`.
+The native `Installers` Actions workflow prepares Windows, macOS and Linux artifacts;
+it does not publish a GitHub Release or establish supported DAW compatibility.
+
+Current **0.1.0** installers are committed in those directories: Windows x64 `.exe`,
+macOS ARM64 `.pkg`, and Linux x64 `.deb`/`.sh`, each with a SHA-256 sidecar.
+[Native installer CI](https://github.com/ThePaulin/flow-state/actions/runs/47799452153)
+passes 11/11 tests on each platform, Windows installation/reinstallation/removal,
+Linux Debian installation/removal and macOS package signature inspection. These
+remain unsigned development installers with real DAW/device acceptance pending.
+
 Requires CMake ≥3.22 and a C++20 toolchain; plugin builds also require the platform SDK. JUCE is pinned to commit `dabd5ad13cd869cba41046947fffc8e5ce5cd662` (8.0.17-security) with an archive checksum and a hash-guarded local AU correction. Initial configure downloads it; an existing build or the verified `.deps/juce-dabd5ad.tar.gz` archive permits offline reuse. See [third-party origins](THIRD_PARTY_NOTICES.md).
 
 ```sh
@@ -81,7 +96,7 @@ ctest --test-dir build-release --output-on-failure
 
 Artifacts are inside `build-release/VoiceMidi_artefacts/Release/`: `Standalone/Voice-to-MIDI.app`, `VST3/Voice-to-MIDI.vst3`, and `AU/Voice-to-MIDI.component`. These are local development artifacts; nothing is installed globally. Monitor Off outputs silence while metering/capture remain active. Notes/settings persist; original voice audio remains only in this processor's memory and reanalysis is unavailable after recall.
 
-macOS Standalone/AU bundles are ad-hoc signed locally after linking so bundle resources validate; this is development loading support, not Developer ID signing or notarization. Set `VOICE_MIDI_ADHOC_SIGN_LOCAL_BUNDLES=OFF` when using your own managed distribution-signing workflow. Apple's strict AU validator passes the tested Release component; its temporary validation copy was removed. See [AU evidence](docs/validation/AU_VALIDATION.md).
+macOS Standalone/VST3/AU bundles are ad-hoc signed locally after linking and manifest generation so bundle resources validate; this is development loading support, not Developer ID signing or notarization. Set `VOICE_MIDI_ADHOC_SIGN_LOCAL_BUNDLES=OFF` when using your own managed distribution-signing workflow. Apple's strict AU validator passes the tested Release component; its temporary validation copy was removed. See [AU evidence](docs/validation/AU_VALIDATION.md).
 
 To review editing without using a microphone:
 
