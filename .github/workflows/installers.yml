@@ -61,6 +61,16 @@ jobs:
           & "$nsis\makensis.exe" /VERSION
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+      - name: Select the validated macOS toolchain
+        # Xcode 16's libc++ omits the C++20 jthread/stop_token used by the core.
+        # Select the installed toolchain already validated by local builds.
+        if: runner.os == 'macOS'
+        run: |
+          developer=/Applications/Xcode_26.3.app/Contents/Developer
+          test -d "$developer"
+          echo "DEVELOPER_DIR=$developer" >> "$GITHUB_ENV"
+          DEVELOPER_DIR="$developer" xcodebuild -version
+
       - name: Record build provenance
         run: |
           mkdir -p build-installers/evidence
@@ -89,37 +99,66 @@ jobs:
           fi
 
       - name: Generate versioned installers
-        run: cmake --build build-installers --config Release --target installers
+        id: installers
+        run: |
+          cmake --build build-installers --config Release --target installers
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          metadata = json.loads(Path('build-installers/installer-version.json').read_text())
+          stem = 'Voice-to-MIDI-{version}-{platform}-{architecture}'.format(**metadata)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write(f'stem={stem}\n')
+          PY
 
       - name: Inspect Unix installer payloads
         if: runner.os != 'Windows'
         run: python3 Tools/verify_installers.py --build-dir build-installers --release-dir release/${{ matrix.platform }}
+
+      - name: Test Debian installation and removal on the disposable runner
+        if: runner.os == 'Linux'
+        run: |
+          package="./release/linux/${{ steps.installers.outputs.stem }}.deb"
+          sudo apt-get install -y "$package"
+          cmp build-installers/VoiceMidi_artefacts/Release/Standalone/Voice-to-MIDI /usr/bin/Voice-to-MIDI
+          cmp build-installers/VoiceMidi_artefacts/Release/VST3/Voice-to-MIDI.vst3/Contents/x86_64-linux/Voice-to-MIDI.so /usr/lib/vst3/Voice-to-MIDI.vst3/Contents/x86_64-linux/Voice-to-MIDI.so
+          sudo apt-get remove -y voice-to-midi
+          test ! -e /usr/bin/Voice-to-MIDI
+          test ! -e /usr/lib/vst3/Voice-to-MIDI.vst3
+          test ! -e /usr/share/doc/voice-to-midi/installer-version.json
 
       - name: Test Windows installation and removal on the disposable runner
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $setup = @(Get-ChildItem release/windows/*.exe)
-          if ($setup.Count -ne 1) { throw 'Expected one Windows installer' }
-          $checksum = (Get-Content "$($setup[0].FullName).sha256").Split(' ')[0]
-          if ((Get-FileHash $setup[0].FullName -Algorithm SHA256).Hash.ToLowerInvariant() -ne $checksum) { throw 'Installer checksum mismatch' }
-          $install = Start-Process $setup[0].FullName -ArgumentList '/S' -Wait -PassThru
+          $expected = Get-Content build-installers/installer-version.json | ConvertFrom-Json
+          $setup = Get-Item 'release/windows/${{ steps.installers.outputs.stem }}.exe'
+          $checksum = (Get-Content "$($setup.FullName).sha256").Split(' ')[0]
+          if ((Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -ne $checksum) { throw 'Installer checksum mismatch' }
+          $install = Start-Process $setup.FullName -ArgumentList '/S' -Wait -PassThru
           if ($install.ExitCode -ne 0) { throw "Installer exited $($install.ExitCode)" }
           $appDir = "$env:ProgramFiles\Voice-to-MIDI"
           $vstDir = "$env:CommonProgramFiles\VST3\Voice-to-MIDI.vst3"
           $metadata = Get-Content "$appDir\docs\installer-version.json" | ConvertFrom-Json
-          $expected = Get-Content build-installers/installer-version.json | ConvertFrom-Json
           if ($metadata.version -ne $expected.version) { throw 'Installed version mismatch' }
           $pairs = @(
             @('build-installers/VoiceMidi_artefacts/Release/Standalone/Voice-to-MIDI.exe', "$appDir\bin\Voice-to-MIDI.exe"),
             @('build-installers/VoiceMidi_artefacts/Release/VST3/Voice-to-MIDI.vst3/Contents/x86_64-win/Voice-to-MIDI.vst3', "$vstDir\Contents\x86_64-win\Voice-to-MIDI.vst3")
           )
+          $vsRoot = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -property installationPath
+          if ($LASTEXITCODE -ne 0 -or -not $vsRoot) { throw 'Could not locate the Visual Studio toolchain' }
+          $dumpbin = Get-ChildItem "$vsRoot\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe" | Sort-Object FullName | Select-Object -Last 1
+          if (-not $dumpbin) { throw 'dumpbin is required to inspect runtime dependencies' }
           foreach ($pair in $pairs) {
             if ((Get-FileHash $pair[0]).Hash -ne (Get-FileHash $pair[1]).Hash) { throw "Installed binary mismatch: $($pair[1])" }
+            $imports = & $dumpbin.FullName /DEPENDENTS $pair[1]
+            if ($LASTEXITCODE -ne 0) { throw "Could not inspect $($pair[1])" }
+            $imports | Add-Content build-installers/evidence/windows-imports.txt
+            if ($imports -match '(?i)(vcruntime|msvcp|concrt)\d+.*\.dll') { throw 'Unexpected dynamic MSVC runtime dependency' }
           }
           # A second silent install follows CPack's existing-version uninstall path.
-          $upgrade = Start-Process $setup[0].FullName -ArgumentList '/S' -Wait -PassThru
+          $upgrade = Start-Process $setup.FullName -ArgumentList '/S' -Wait -PassThru
           if ($upgrade.ExitCode -ne 0) { throw 'Reinstall failed' }
           $remove = Start-Process "$appDir\Uninstall.exe" -ArgumentList '/S' -Wait -PassThru
           if ($remove.ExitCode -ne 0) { throw 'Uninstall failed' }
@@ -134,11 +173,11 @@ jobs:
           retention-days: 14
           if-no-files-found: error
           path: |
-            release/${{ matrix.platform }}/*.pkg
-            release/${{ matrix.platform }}/*.exe
-            release/${{ matrix.platform }}/*.deb
-            release/${{ matrix.platform }}/*.sh
-            release/${{ matrix.platform }}/*.sha256
+            release/${{ matrix.platform }}/${{ steps.installers.outputs.stem }}.pkg
+            release/${{ matrix.platform }}/${{ steps.installers.outputs.stem }}.exe
+            release/${{ matrix.platform }}/${{ steps.installers.outputs.stem }}.deb
+            release/${{ matrix.platform }}/${{ steps.installers.outputs.stem }}.sh
+            release/${{ matrix.platform }}/${{ steps.installers.outputs.stem }}.*.sha256
 
       - name: Preserve validation evidence
         if: always()

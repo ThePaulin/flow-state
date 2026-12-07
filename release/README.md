@@ -11,8 +11,8 @@ Each generated installer has a neighboring SHA-256 checksum file.
 | `macos/` | `Voice-to-MIDI-<version>-macos-<arch>.pkg` | VST3, Standalone, optional AU, guide/notices |
 | `linux/` | `Voice-to-MIDI-<version>-linux-<arch>.deb` and `.sh` | VST3, Standalone, desktop entry, guide/notices |
 
-Generated binaries/checksums are ignored by Git; these directories remain the local
-release destination. Windows and Linux binaries must be built on native runners.
+Verified binaries/checksums are committed in these directories with versioned names.
+Windows and Linux binaries must be built on native runners.
 The `Installers` Actions workflow builds/tests all three platforms and uploads the
 matching `release/<system>/` files as artifacts; it does not publish a GitHub Release.
 Download each artifact into its matching local directory. Actual validation status
