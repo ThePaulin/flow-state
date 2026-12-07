@@ -1,0 +1,7 @@
+source=200d30beee92d503fd357be22ab683580a90ac86
+runner=Linux image=ubuntu22 image_version=20261129.378.1
+cmake version 3.31.6
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+Python 3.10.12
+Linux runnervm986ps 6.8.0-1073-azure #82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux

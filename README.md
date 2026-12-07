@@ -59,6 +59,13 @@ build, use `cmake --build build-release --config Release --target installers`.
 The native `Installers` Actions workflow prepares Windows, macOS and Linux artifacts;
 it does not publish a GitHub Release or establish supported DAW compatibility.
 
+Current **0.1.0** installers are committed in those directories: Windows x64 `.exe`,
+macOS ARM64 `.pkg`, and Linux x64 `.deb`/`.sh`, each with a SHA-256 sidecar.
+[Native installer CI](https://github.com/ThePaulin/flow-state/actions/runs/47799452153)
+passes 11/11 tests on each platform, Windows installation/reinstallation/removal,
+Linux Debian installation/removal and macOS package signature inspection. These
+remain unsigned development installers with real DAW/device acceptance pending.
+
 Requires CMake ≥3.22 and a C++20 toolchain; plugin builds also require the platform SDK. JUCE is pinned to commit `dabd5ad13cd869cba41046947fffc8e5ce5cd662` (8.0.17-security) with an archive checksum and a hash-guarded local AU correction. Initial configure downloads it; an existing build or the verified `.deps/juce-dabd5ad.tar.gz` archive permits offline reuse. See [third-party origins](THIRD_PARTY_NOTICES.md).
 
 ```sh

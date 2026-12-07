@@ -69,7 +69,8 @@ and installed bundle contents, checks plugin/package version agreement, preserve
 executable permissions/signatures and rejects unexpected build/SDK payloads.
 `Tools/verify_installers.py` expands actual macOS/Linux packages without installing
 globally. The installer workflow additionally exercises Windows silent installation,
-reinstallation and uninstallation on a disposable native runner. Record actual
+reinstallation, uninstallation and runtime import checks, plus Debian installation
+and removal, on disposable native runners. Record actual
 results in `docs/validation/INSTALLERS.md`; build/payload success does not replace
 DAW/device testing. Package generation rejects non-Release configurations.
 

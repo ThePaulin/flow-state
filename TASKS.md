@@ -102,8 +102,10 @@ Evidence: [M6 validation](docs/validation/M6.md). Core/editor/export implementat
 - [x] Write local-build/routing/troubleshooting docs reflecting observed behavior and explicit host limitations.
 - [ ] Prepare signed distribution artifacts only when release scope/accounts are resolved.
 - [x] Add native versioned installer targets for Windows/macOS/Linux under `release/<system>/`, deriving names/metadata from the plugin version; generate and inspect the macOS ARM64 0.1.0 package and pass 11/11 Release suites, including component staging and Debug-package rejection. See `docs/validation/INSTALLERS.md`.
-- [ ] Produce/verify the Windows x64 installer and validate static MSVC runtime linkage on a native runner; exercise install, reinstall and uninstall. The prepared packaging workflow needs a pushed branch/CI run.
-- [ ] Produce/verify Linux x64/arm64 `.deb` and `.sh` installers. The local ARM64 build failed during JUCE tool compilation after host disk exhaustion; no Linux binary/package is claimed. Use the prepared native Linux CI job or a machine with adequate free disk.
+- [x] Produce/verify the Windows x64 installer and validate static MSVC runtime linkage on a native runner; silent install/reinstall/uninstall, byte-identical installed binaries, runtime import inspection and 11/11 suites pass in native run `47799452153`. Commit versioned binaries/checksums under `release/windows/`. See `docs/validation/INSTALLERS.md`.
+- [x] Produce/verify Linux x64 `.deb` and `.sh` installers; archive inspection, Debian installation/removal, byte-identical installed binaries and 11/11 suites pass in native run `47799452153`. Commit versioned binaries/checksums under `release/linux/`. See `docs/validation/INSTALLERS.md`.
+- [x] Verify clean-runner macOS ARM64 `.pkg` generation, extraction and strict Standalone/VST3/AU bundle signatures after final VST3 manifest signing; 11/11 suites pass in native run `47799452153`. Commit the verified package/checksum under `release/macos/`.
+- [ ] Optional Linux ARM64 package validation: the local attempt failed during JUCE tool compilation after host disk exhaustion. No ARM64 Linux binary/package is claimed; use a machine with adequate free disk before advertising it.
 
 Evidence: [M7 validation](docs/validation/M7.md). M7 remains incomplete. Local bundles use ad-hoc development signatures; no permanent global plugin installation, Developer ID/notarized distribution or external release is claimed.
 

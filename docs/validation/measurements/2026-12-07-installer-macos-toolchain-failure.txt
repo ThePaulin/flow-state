@@ -1,0 +1,2 @@
+2026-12-07T10:09:12.6263150Z /Users/runner/work/flow-state/flow-state/Source/State/CompositionWorker.h:23:10: error: no type named 'jthread' in namespace 'std'; did you mean 'thread'?
+2026-12-07T10:09:12.6331860Z /Users/runner/work/flow-state/flow-state/Source/State/CompositionWorker.cpp:3:62: error: no type named 'stop_token' in namespace 'std'

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Darwin-c++"
+	tests="11"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="iad20-fj918-b13b876a-2fb5-4d6b-ac99-48c66afc54ca-E61E19B6EC05.local"
+	time="6"
+	timestamp="2026-12-07T10:25:55"
+	>
+	<testcase name="Core.timing" classname="Core.timing" time="0.00433862" status="run">
+		<properties/>
+		<system-out>Passed 429 checks (timing)
+</system-out>
+	</testcase>
+	<testcase name="Core.scales" classname="Core.scales" time="0.00306808" status="run">
+		<properties/>
+		<system-out>Passed 3249 checks (scales)
+</system-out>
+	</testcase>
+	<testcase name="Core.clips" classname="Core.clips" time="0.00469496" status="run">
+		<properties/>
+		<system-out>Passed 28 checks (clips)
+</system-out>
+	</testcase>
+	<testcase name="Core.capture" classname="Core.capture" time="0.384978" status="run">
+		<properties/>
+		<system-out>Capture passed 487815 checks; zero new/delete in every probed callback
+</system-out>
+	</testcase>
+	<testcase name="Core.dsp" classname="Core.dsp" time="1.43907" status="run">
+		<properties/>
+		<system-out>Synthetic harmonic interior frames: 672/672 within 25 cents; worst 2.23235 cents; octave errors 0
+Phrase: 57@0.199546-0.603628 69@0.698413-1.10249 70@1.29705-1.70113
+DSP tests passed
+</system-out>
+	</testcase>
+	<testcase name="Core.workflow" classname="Core.workflow" time="0.0290672" status="run">
+		<properties/>
+		<system-out>Workflow, group editing, state, creative and preview tests passed
+</system-out>
+	</testcase>
+	<testcase name="Core.midi" classname="Core.midi" time="0.00899375" status="run">
+		<properties/>
+		<system-out>SMF fixtures written for independent parser verification
+</system-out>
+	</testcase>
+	<testcase name="Integration.NoteScorer" classname="Integration.NoteScorer" time="0.641196" status="run">
+		<properties/>
+		<system-out>...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.117s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="Integration.MidiParser" classname="Integration.MidiParser" time="0.0280198" status="run">
+		<properties/>
+		<system-out>Independent SMF parser: 13 files passed, exact notes/metadata/EOT and retrigger order
+</system-out>
+	</testcase>
+	<testcase name="Plugin.Processor" classname="Plugin.Processor" time="3.98646" status="run">
+		<properties/>
+		<system-out>Processor layouts, irregular blocks, monitor-off silence and lifecycle passed
+</system-out>
+	</testcase>
+	<testcase name="Integration.Packaging" classname="Integration.Packaging" time="0.424119" status="run">
+		<properties/>
+		<system-out>Staged 30 files; bundles byte-identical; version 0.1.0; no global installation
+</system-out>
+	</testcase>
+</testsuite>
