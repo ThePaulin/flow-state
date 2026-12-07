@@ -41,6 +41,24 @@ Maximum 4,096 raw melody notes, 16,384 rendered notes across four voices, 32,768
 
 Brand/manufacturer identity, commercial license, signing accounts, supported OS minimums, supported DAW version ranges, pricing, additional modes/scales and any future ML model. Choose local development IDs once and record them; decide release identity before external distribution. Do not block the first local build on branding or sales decisions.
 
+## Installer scope — 2026-12-06
+
+- User explicitly requested Windows, macOS and Linux installers under each system's
+  directory in `release/`, versioned from the latest plugin version. This overrides
+  the earlier installer/Linux deferral for packaging work. The plugin version is
+  still `0.1.0`; packaging does not change plugin IDs, parameter IDs or state schema.
+- CMake's project version supplies package filenames, package versions and installed
+  metadata. Native CPack generators produce Windows x64 NSIS `.exe`, macOS `.pkg`,
+  and Linux x64/arm64 `.deb` plus `.sh`. Architecture is recorded explicitly.
+- Keep packages as unsigned development artifacts, with existing local macOS ad-hoc
+  bundle signatures. No product license, signing account or supported DAW/OS matrix
+  is chosen by this implementation. Preserve notices; no automatic public release.
+- Native Linux packaging is additional build coverage. A Linux installer is not
+  evidence of microphone, desktop accessibility or Linux DAW compatibility.
+- Link the MSVC runtime statically into each Windows binary to avoid requiring a
+  separate VC runtime installation for a VST3 loaded from another host process.
+  Full native Windows validation must cover this change.
+
 ## How to revise a decision
 
 Record date, problem, alternatives, evidence, outcome and affected specs. Change behavior and its tests together. A short benchmark can justify replacing YIN; an unmeasured accuracy claim cannot. Do not broaden a milestone because a framework makes another feature easy.

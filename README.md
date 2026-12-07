@@ -51,6 +51,14 @@ See [the decision register](DECISIONS_AND_ASSUMPTIONS.md) for the full contract 
 
 ## Build and try
 
+Versioned development installers are generated into `release/windows/`,
+`release/macos/`, and `release/linux/`. Their version comes from the plugin's
+`project(... VERSION ...)` declaration. See [installer build/install instructions](release/README.md)
+and [observed packaging validation](docs/validation/INSTALLERS.md). After a Release
+build, use `cmake --build build-release --config Release --target installers`.
+The native `Installers` Actions workflow prepares Windows, macOS and Linux artifacts;
+it does not publish a GitHub Release or establish supported DAW compatibility.
+
 Requires CMake ≥3.22 and a C++20 toolchain; plugin builds also require the platform SDK. JUCE is pinned to commit `dabd5ad13cd869cba41046947fffc8e5ce5cd662` (8.0.17-security) with an archive checksum and a hash-guarded local AU correction. Initial configure downloads it; an existing build or the verified `.deps/juce-dabd5ad.tar.gz` archive permits offline reuse. See [third-party origins](THIRD_PARTY_NOTICES.md).
 
 ```sh

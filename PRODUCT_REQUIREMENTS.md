@@ -14,6 +14,11 @@ Primary journey: route mic audio → choose bars/tempo → record → transcribe
 
 **Release hardening (M7):** AU workflow for Logic Pro, validated host matrix, robustness, documentation and distribution preparation. VST3/AU availability is demonstrated by build and host evidence, not implied by JUCE use.
 
+The user's 2026-12-06 packaging request adds versioned development installers for
+Windows, macOS and Linux, under `release/<system>/`. Installer metadata and filenames
+derive from the current plugin version in CMake. This adds Linux packaging/build
+coverage; supported hosts, signing and release acceptance still require evidence.
+
 Deferred: polyphonic/mixed-song input, live MIDI tracking, MPE/pitch bends, ARA, automatic basslines/countermelodies, chord-progression inference, melodic mirror inversion, arbitrary meter/tempo maps, cloud services and plugin marketplaces.
 
 ## Acceptance requirements

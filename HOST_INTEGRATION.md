@@ -49,6 +49,12 @@ When a host callback itself spans an unreported mid-block tempo change, exact re
 
 ## Target host matrix (planned, unverified)
 
+The 2026-12-06 installer request adds native Windows/macOS/Linux packaging. See
+`release/README.md` for install/remove paths and `docs/validation/INSTALLERS.md` for
+observed checks. Build-time global copying remains disabled; only running an
+installer writes to those paths. Linux VST3/Standalone packaging is experimental,
+with no Linux DAW/device claim. Packaging does not establish a supported release.
+
 | Platform | Format | Host | Priority |
 |---|---|---|---|
 | macOS Apple Silicon | Standalone | Native device I/O | Development |

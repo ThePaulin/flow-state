@@ -1,0 +1,36 @@
+-- Configuring juceaide
+-- Building juceaide
+-- Exporting juceaide
+-- Testing juceaide
+-- Finished setting up juceaide
+-- Configuring done (1.8s)
+-- Generating done (0.2s)
+-- Build files have been written to: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release
+[  1%] Building VST3 manifest helper for VoiceMidi
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release/vst3_helpers/VoiceMidi
+[ 17%] Built target VoiceMidiCore
+[100%] Built target vst3_helper
+[ 17%] Built target VoiceMidi_vst3_helper
+[ 48%] Built target VoiceMidi
+[ 65%] Built target VoiceMidi_Standalone
+[ 82%] Built target VoiceMidi_VST3
+[ 98%] Built target VoiceMidi_AU
+[100%] Building 0.1.0 installers in release/macos
+CPack: Create package using productbuild
+CPack: Install projects
+CPack: - Run preinstall target for: VoiceMidi
+CPack: - Install project: VoiceMidi [Release]
+CPack: -   Install component: Standalone
+CPack: -   Install component: VST3
+CPack: -   Install component: PackagingDocs
+CPack: -   Install component: AU
+CPack: Create package
+CPack: -   Building component package: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release/installers/_CPack_Packages/Darwin/productbuild/Voice-to-MIDI-0.1.0-macos-arm64/Contents/Packages/Voice-to-MIDI-0.1.0-macos-arm64-AU.pkg
+CPack: -   Building component package: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release/installers/_CPack_Packages/Darwin/productbuild/Voice-to-MIDI-0.1.0-macos-arm64/Contents/Packages/Voice-to-MIDI-0.1.0-macos-arm64-PackagingDocs.pkg
+CPack: -   Building component package: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release/installers/_CPack_Packages/Darwin/productbuild/Voice-to-MIDI-0.1.0-macos-arm64/Contents/Packages/Voice-to-MIDI-0.1.0-macos-arm64-Standalone.pkg
+CPack: -   Building component package: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release/installers/_CPack_Packages/Darwin/productbuild/Voice-to-MIDI-0.1.0-macos-arm64/Contents/Packages/Voice-to-MIDI-0.1.0-macos-arm64-VST3.pkg
+CPack: - package: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/build-release/installers/Voice-to-MIDI-0.1.0-macos-arm64.pkg generated.
+-- Installer: /Users/paulinkubwira/Documents/codex_projects/vst/flow-state/release/macos/Voice-to-MIDI-0.1.0-macos-arm64.pkg
+Built target installers

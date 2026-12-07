@@ -1,0 +1,12 @@
+# Evaluated once for each generator by CPack, including direct `cpack` use.
+if(NOT CPACK_BUILD_CONFIG STREQUAL "Release")
+    message(FATAL_ERROR "Installers require Release binaries; use cpack -C Release or build --config Release --target installers")
+endif()
+if(NOT CPACK_VOICE_MIDI_MULTI_CONFIG AND NOT CPACK_VOICE_MIDI_BUILD_TYPE STREQUAL "Release")
+    message(FATAL_ERROR "Installers require Release binaries; reconfigure this single-configuration build with CMAKE_BUILD_TYPE=Release")
+endif()
+if(CPACK_GENERATOR STREQUAL "DEB")
+    set(CPACK_PACKAGING_INSTALL_PREFIX /usr)
+elseif(CPACK_GENERATOR STREQUAL "STGZ" OR CPACK_GENERATOR STREQUAL "productbuild")
+    set(CPACK_PACKAGING_INSTALL_PREFIX /)
+endif()

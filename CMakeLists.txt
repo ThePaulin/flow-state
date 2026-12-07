@@ -1,6 +1,12 @@
 cmake_minimum_required(VERSION 3.22)
 project(VoiceMidi VERSION 0.1.0 LANGUAGES C CXX)
 
+# Ship the MSVC runtime in each binary, including the VST3 loaded by another
+# process. Installing DLLs beside the Standalone would not serve DAW hosts.
+if(MSVC)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -185,4 +191,5 @@ if(VOICE_MIDI_BUILD_PLUGIN)
             target_link_libraries(VoiceMidiBenchmark PRIVATE psapi)
         endif()
     endif()
+    include(cmake/Packaging.cmake)
 endif()

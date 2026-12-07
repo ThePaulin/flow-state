@@ -1,0 +1,12 @@
+{
+  "version": "0.1.0",
+  "platform": "macos",
+  "architecture": "arm64",
+  "file": "release/macos/Voice-to-MIDI-0.1.0-macos-arm64.pkg",
+  "size_bytes": 10604445,
+  "sha256": "4f399a9d0bc8abba300fc4c8263d226f6501fb79ee68e34cdc1c6fbf19e7fefb",
+  "package_signature": "unsigned",
+  "bundles": "ad-hoc signatures; strict verification passed",
+  "payload_verification": "passed",
+  "ctest_suites_passed": 11
+}

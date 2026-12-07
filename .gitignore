@@ -7,3 +7,9 @@ __pycache__/
 *.py[cod]
 # Private voice recordings must stay out of source control.
 /PrivateTakes/
+# Generated native installers stay local; preserve source-controlled release docs.
+/release/*/*.exe
+/release/*/*.pkg
+/release/*/*.deb
+/release/*/*.sh
+/release/*/*.sha256

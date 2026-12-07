@@ -64,4 +64,13 @@ Record Pass/Fail/Not tested per behavior, exact versions and reproduction steps 
 
 ## Release gate
 
+Installer validation stages named components into temporary roots, compares built
+and installed bundle contents, checks plugin/package version agreement, preserves
+executable permissions/signatures and rejects unexpected build/SDK payloads.
+`Tools/verify_installers.py` expands actual macOS/Linux packages without installing
+globally. The installer workflow additionally exercises Windows silent installation,
+reinstallation and uninstallation on a disposable native runner. Record actual
+results in `docs/validation/INSTALLERS.md`; build/payload success does not replace
+DAW/device testing. Package generation rejects non-Release configurations.
+
 Required: portable/core and platform builds pass; fixture metrics meet agreed gates or limitations are explicitly accepted; no known crash/stuck-note/callback-blocking issues; state round trip works; exported files validate independently; primary host matrix is completed or the advertised supported list is narrowed honestly; dependency licenses and distribution identity are recorded. Signing/installers are separate packaging work after a verified local build.

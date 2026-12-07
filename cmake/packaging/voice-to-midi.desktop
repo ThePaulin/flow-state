@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Voice-to-MIDI
+Comment=Local monophonic voice-to-MIDI composition
+Exec=Voice-to-MIDI
+Terminal=false
+Categories=AudioVideo;Audio;
