@@ -144,6 +144,9 @@ set(CPACK_COMPONENT_PACKAGINGDOCS_DISPLAY_NAME "User guide and third-party notic
 set(CPACK_PROJECT_CONFIG_FILE "${CMAKE_CURRENT_SOURCE_DIR}/cmake/packaging/PackageConfig.cmake")
 set(CPACK_VOICE_MIDI_BUILD_TYPE "${CMAKE_BUILD_TYPE}")
 set(CPACK_VOICE_MIDI_MULTI_CONFIG "${CMAKE_CONFIGURATION_TYPES}")
+# CPack re-reads generated CMake code. Preserve NSIS backslashes through that
+# second parse instead of emitting invalid escape sequences such as \V.
+set(CPACK_VERBATIM_VARIABLES TRUE)
 include(CPack)
 
 add_custom_target(installers
