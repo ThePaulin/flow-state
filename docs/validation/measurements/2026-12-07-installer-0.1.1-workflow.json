@@ -1,0 +1,458 @@
+{
+  "run_id": 47896295865,
+  "source_commit": "3342e08f4da234579c8b767e7af8bf387c56d786",
+  "jobs": [
+    {
+      "id": 146899663337,
+      "name": "windows Release installers",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47896295865,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Install Linux build and package tools",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 3
+        },
+        {
+          "name": "Use the validated CMake version on Linux",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4
+        },
+        {
+          "name": "Locate Windows NSIS",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Select the validated macOS toolchain",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Record build provenance",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Configure Release",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Build and test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Generate versioned installers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Inspect Unix installer payloads",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11
+        },
+        {
+          "name": "Test Debian installation and removal on the disposable runner",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12
+        },
+        {
+          "name": "Test Windows installation and removal on the disposable runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Preserve installers in their platform directory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Preserve validation evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31
+        }
+      ]
+    },
+    {
+      "id": 146899663899,
+      "name": "linux Release installers",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47896295865,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Install Linux build and package tools",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Use the validated CMake version on Linux",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Locate Windows NSIS",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Select the validated macOS toolchain",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Record build provenance",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Configure Release",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Build and test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Generate versioned installers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Inspect Unix installer payloads",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Test Debian installation and removal on the disposable runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Test Windows installation and removal on the disposable runner",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13
+        },
+        {
+          "name": "Preserve installers in their platform directory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Preserve validation evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31
+        }
+      ]
+    },
+    {
+      "id": 146899663929,
+      "name": "macos Release installers",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47896295865,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Install Linux build and package tools",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 3
+        },
+        {
+          "name": "Use the validated CMake version on Linux",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4
+        },
+        {
+          "name": "Locate Windows NSIS",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Select the validated macOS toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Record build provenance",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Configure Release",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Build and test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Generate versioned installers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Inspect Unix installer payloads",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Test Debian installation and removal on the disposable runner",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12
+        },
+        {
+          "name": "Test Windows installation and removal on the disposable runner",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13
+        },
+        {
+          "name": "Preserve installers in their platform directory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Preserve validation evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16095680401,
+      "name": "voice-to-midi-macos-packaging-evidence",
+      "size_in_bytes": 3254,
+      "url": "https://api.github.com/repos/ThePaulin/flow-state/actions/artifacts/16095680401",
+      "archive_download_url": "https://api.github.com/repos/ThePaulin/flow-state/actions/artifacts/16095680401/zip",
+      "expired": false,
+      "created_at": "2026-12-07T19:03:54Z",
+      "expires_at": "2026-12-21T19:03:52Z",
+      "updated_at": "2026-12-07T19:03:54Z",
+      "digest": "sha256:93ade356d69686b789953ae3cd3463945359cc42fd5fdf0afe68aa7cd83d9b6e",
+      "workflow_run": {
+        "id": 47896295865,
+        "repository_id": 1483600611,
+        "head_repository_id": 1483600611,
+        "head_branch": "main",
+        "head_sha": "3342e08f4da234579c8b767e7af8bf387c56d786"
+      }
+    },
+    {
+      "id": 16095316612,
+      "name": "voice-to-midi-linux-installers",
+      "size_in_bytes": 18426090,
+      "url": "https://api.github.com/repos/ThePaulin/flow-state/actions/artifacts/16095316612",
+      "archive_download_url": "https://api.github.com/repos/ThePaulin/flow-state/actions/artifacts/16095316612/zip",
+      "expired": false,
+      "created_at": "2026-12-07T19:00:27Z",
+      "expires_at": "2026-12-21T19:00:25Z",
+      "updated_at": "2026-12-07T19:00:27Z",
+      "digest": "sha256:3cda92f1661096c7846ffdd412b68acf674a99adde422a89ab249b3ce08600d2",
+      "workflow_run": {
+        "id": 47896295865,
+        "repository_id": 1483600611,
+        "head_repository_id": 1483600611,
+        "head_branch": "main",
+        "head_sha": "3342e08f4da234579c8b767e7af8bf387c56d786"
+      }
+    },
+    {
+      "id": 16093818218,
+      "name": "voice-to-midi-linux-packaging-evidence",
+      "size_in_bytes": 3141,
+      "url": "https://api.github.com/repos/ThePaulin/flow-state/actions/artifacts/16093818218",
+      "archive_download_url": "https://api.github.com/repos/ThePaulin/flow-state/actions/artifacts/16093818218/zip",
+      "expired": false,
+      "created_at": "2026-12-07T19:00:28Z",
+      "expires_at": "2026-12-21T19:00:27Z",
+      "updated_at": "2026-12-07T19:00:28Z",
+      "digest": "sha256:32c91963c602a412da75f743fb54356da8ba3c1f5a6bbe0097c93712bef74b7e",
+      "workflow_run": {
+        "id": 47896295865,
+        "repository_id": 1483600611,
+        "head_repository_id": 1483600611,
+        "head_branch": "main",
+        "head_sha": "3342e08f4da234579c8b767e7af8bf387c56d786"
+      }
+    },
+    {
+      "id": 16093238700,
+      "name": "voice-to-midi-windows-packaging-evidence",
+      "size_in_bytes": 3804,
+      "url": "https://api.github.com/repos/ThePaulin/flow-state/actions/artifacts/16093238700",
+      "archive_download_url": "https://api.github.com/repos/ThePaulin/flow-state/actions/artifacts/16093238700/zip",
+      "expired": false,
+      "created_at": "2026-12-07T19:01:49Z",
+      "expires_at": "2026-12-21T19:01:47Z",
+      "updated_at": "2026-12-07T19:01:49Z",
+      "digest": "sha256:a57904377afc50cac29d22df40c0398ab3d56f5a19e5975ea8f971914c86fd2d",
+      "workflow_run": {
+        "id": 47896295865,
+        "repository_id": 1483600611,
+        "head_repository_id": 1483600611,
+        "head_branch": "main",
+        "head_sha": "3342e08f4da234579c8b767e7af8bf387c56d786"
+      }
+    },
+    {
+      "id": 16093179726,
+      "name": "voice-to-midi-macos-installers",
+      "size_in_bytes": 10726881,
+      "url": "https://api.github.com/repos/ThePaulin/flow-state/actions/artifacts/16093179726",
+      "archive_download_url": "https://api.github.com/repos/ThePaulin/flow-state/actions/artifacts/16093179726/zip",
+      "expired": false,
+      "created_at": "2026-12-07T19:03:52Z",
+      "expires_at": "2026-12-21T19:03:50Z",
+      "updated_at": "2026-12-07T19:03:52Z",
+      "digest": "sha256:9d07323c6cda8f954777bb28bb3a84d2565044d19cd80928c9f13835c6506a5b",
+      "workflow_run": {
+        "id": 47896295865,
+        "repository_id": 1483600611,
+        "head_repository_id": 1483600611,
+        "head_branch": "main",
+        "head_sha": "3342e08f4da234579c8b767e7af8bf387c56d786"
+      }
+    },
+    {
+      "id": 16092634528,
+      "name": "voice-to-midi-windows-installers",
+      "size_in_bytes": 3602717,
+      "url": "https://api.github.com/repos/ThePaulin/flow-state/actions/artifacts/16092634528",
+      "archive_download_url": "https://api.github.com/repos/ThePaulin/flow-state/actions/artifacts/16092634528/zip",
+      "expired": false,
+      "created_at": "2026-12-07T19:01:47Z",
+      "expires_at": "2026-12-21T19:01:45Z",
+      "updated_at": "2026-12-07T19:01:47Z",
+      "digest": "sha256:ffe4e78e7a447cd1910afb31f4ce8207c6a9cd2de14201b771a5effaba5a153e",
+      "workflow_run": {
+        "id": 47896295865,
+        "repository_id": 1483600611,
+        "head_repository_id": 1483600611,
+        "head_branch": "main",
+        "head_sha": "3342e08f4da234579c8b767e7af8bf387c56d786"
+      }
+    }
+  ]
+}

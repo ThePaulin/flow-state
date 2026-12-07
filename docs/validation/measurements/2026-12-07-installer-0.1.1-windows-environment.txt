@@ -1,0 +1,7 @@
+source=3342e08f4da234579c8b767e7af8bf387c56d786
+runner=Windows image=win22 image_version=20261129.381.1
+cmake version 3.31.6
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+Python 3.12.10
+MINGW64_NT-10.0-20348 runnervmoglh7 3.6.10-5a1665c8.x86_64 2026-09-28 10:40 UTC x86_64 Msys

@@ -1,0 +1,7 @@
+source=3342e08f4da234579c8b767e7af8bf387c56d786
+runner=macOS image=macos15 image_version=20261130.0572.1
+cmake version 4.5.1
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+Python 3.15.2
+Darwin sat12-dp155-eabbdc22-cfae-4c7c-a7c1-d195f2c26d39-FA8CB2931A86.local 24.6.0 Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE arm64

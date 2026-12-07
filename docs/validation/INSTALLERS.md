@@ -1,5 +1,10 @@
 # Development installer validation — 2026-12-07
 
+**Current release: 0.1.1.** Updated Windows x64, macOS ARM64 and Linux x64
+installers, including Live MIDI, pass 12/12 suites on each native runner. See the
+[0.1.1 release validation](INSTALLERS_0_1_1.md). The remainder of this report
+preserves the original 0.1.0 packaging implementation and historical evidence.
+
 The user requested Windows, macOS and Linux installers under `release/<system>/`,
 versioned from the current plugin. `project(VoiceMidi VERSION 0.1.0)` is the single
 version source. Plugin IDs and state schema are unchanged. Packaging is implemented

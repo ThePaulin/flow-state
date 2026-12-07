@@ -18,7 +18,8 @@ Windows and Linux binaries must be built on native runners.
 The `Installers` Actions workflow builds/tests all three platforms and uploads the
 matching `release/<system>/` files as artifacts; it does not publish a GitHub Release.
 Download each artifact into its matching local directory. Actual validation status
-is recorded in `docs/validation/INSTALLERS.md`.
+is recorded in `docs/validation/INSTALLERS.md`; the current 0.1.1 results are in
+[`docs/validation/INSTALLERS_0_1_1.md`](../docs/validation/INSTALLERS_0_1_1.md).
 
 These packages remain unsigned development artifacts. macOS app/plugin bundles use
 local ad-hoc signatures, not Developer ID/notarization. No supported host matrix,
