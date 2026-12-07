@@ -61,3 +61,7 @@ Retake acceptance and explicit Reset are destructive boundaries for the source t
 ## Limits and validation
 
 Enforce the caps in `DECISIONS_AND_ASSUMPTIONS.md` before rendering/export. A single malicious state must not request unbounded memory, billions of events or impractical durations. Clip length must be consistent with allowed capture length and speed; notes cannot extend beyond it. For a partial take, persist the actual captured duration, with no implied full bars. Maximum note IDs and revision overflow must have defined handling; rejecting invalid state is acceptable.
+
+## Live mode runtime state
+
+`liveMidiEnabled` is an appended parameter; its opt-in switch is not added to the schema-3 payload. Live decisions, generation IDs, active outgoing pitch, queues and reusable MIDI buffers are runtime-only. Valid state restore and Reset disable live mode and request a closing note-off on the next positive callback. Editor closure/reopen preserves the processor-owned switch. Host automation can explicitly enable it again. Notes sung in live mode belong to the receiving DAW track; they do not overwrite retained audio, raw notes or edits.

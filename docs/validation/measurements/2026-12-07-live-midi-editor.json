@@ -1,0 +1,17 @@
+{
+  "cocoa_tree_and_dynamic_actions": true,
+  "native_keyboard_focus": true,
+  "keyboard_uncertainty_value": true,
+  "native_focus_status": "passed",
+  "restored_retake_progress": true,
+  "musical_timeline_grid": true,
+  "narrow_uncertainty_pattern_and_tooltip": true,
+  "piano_group_selection_and_undo": true,
+  "primary_focus_and_scale_geometry": true,
+  "synthetic_capture_editor_closed": true,
+  "creative_ui": true,
+  "half_speed": true,
+  "undo_redo_shortcuts": true,
+  "audition_pcm": true,
+  "recall_without_audio": true
+}

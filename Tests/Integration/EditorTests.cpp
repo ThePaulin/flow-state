@@ -220,6 +220,14 @@ public:
             rasterTileTests();
             uncertaintyAccessibilityTests();
             openEditor();
+            auto* live = button(*editor_,"Live MIDI");
+            check(live && live->getAccessibilityHandler(),"Live MIDI exposes an accessible control");
+            live->setToggleState(true,juce::dontSendNotification); live->onClick();
+            check(processor_->liveMidiEnabled(),"Live MIDI control enables streaming");
+            closeEditor(); openEditor();
+            check(button(*editor_,"Live MIDI")->getToggleState(),"editor reopen preserves processor-owned live mode");
+            editor_->keyPressed(juce::KeyPress(juce::KeyPress::escapeKey));
+            check(!processor_->liveMidiEnabled(),"Escape stops live MIDI");
             for (float scale : {1.f,1.25f,1.5f,2.f}) {
                 editor_->setScaleFactor(scale); editor_->setSize(800,620);
                 for (const auto* text : {"Record","Stop","Audition","Undo","Reset","Save MIDI..."}) {

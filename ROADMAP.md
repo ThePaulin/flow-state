@@ -57,4 +57,8 @@ validation report. Linux packaging does not complete the existing real-host gate
 
 ## Later candidates
 
-More scales/modes, robust tempo-map capture, additional meters, explicit source-audio sidecar persistence, better same-pitch reattack detection, alternative pitch models benchmarked against YIN, live host MIDI output, melodic mirror inversion, voice leading, accompaniment and polyphonic input. Each needs its own evidence and scope decision; they are not hidden requirements of M0.
+More scales/modes, robust tempo-map capture, additional meters, explicit source-audio sidecar persistence, better same-pitch reattack detection, alternative pitch models benchmarked against YIN, melodic mirror inversion, voice leading, accompaniment and polyphonic input. Each needs its own evidence and scope decision; they are not hidden requirements of M0.
+
+## Requested extension — Live MIDI (2026-12-07)
+
+Add a bounded causal worker stream, MIDI output capability, an opt-in editor control and destination-track recording instructions. Portable synthetic and processor lifecycle checks plus actual VST3/AU event-output probes validate implementation. Real DAW assignment/recording and vocal usability remain independent acceptance gates; this extension does not close M2/M4/M7 external gates.

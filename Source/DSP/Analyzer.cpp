@@ -13,21 +13,16 @@ double median(std::vector<double>& values) {
     std::nth_element(values.begin(), middle, values.end()); return *middle;
 }
 double midi(double hz) { return 69 + 12 * std::log2(hz / 440); }
-struct PitchScratch {
-    std::array<double, analysisWindow> frame{};
-    std::array<double, 350> cmnd{};
-};
-PitchFrame detect(const std::vector<float>& audio, int center, double minHz, double maxHz, PitchScratch& scratch) {
+}
+PitchFrame detectPitchWindow(std::span<const float, analysisWindow> audio, PitchScratch& scratch, double minHz, double maxHz) {
     PitchFrame result;
-    result.time = {center / analysisRate};
+    if (!std::isfinite(minHz) || !std::isfinite(maxHz) || minHz < 65 || maxHz > 1200 || minHz >= maxHz) return result;
     double power = 0;
     for (int j = 0; j < analysisWindow; ++j) {
-        const int index = center + j - analysisWindow / 2;
-        const double sample = index >= 0 && static_cast<std::size_t>(index) < audio.size() ? audio[static_cast<std::size_t>(index)] : 0;
+        const double sample = std::isfinite(audio[static_cast<std::size_t>(j)]) ? audio[static_cast<std::size_t>(j)] : 0;
         scratch.frame[static_cast<std::size_t>(j)] = sample; power += sample * sample;
     }
     result.rms = std::sqrt(power / analysisWindow);
-    result.padded = center < analysisWindow / 2 || center + analysisWindow / 2 > static_cast<int>(audio.size());
     if (result.rms < 1e-5) return result;
     const int minLag = static_cast<int>(std::floor(analysisRate / maxHz));
     const int maxLag = static_cast<int>(std::ceil(analysisRate / minHz));
@@ -62,6 +57,18 @@ PitchFrame detect(const std::vector<float>& audio, int center, double minHz, dou
     if (std::isfinite(hz) && hz >= minHz * .995 && hz <= maxHz * 1.005) {
         result.frequency = hz; result.midiPitch = midi(hz);
     }
+    return result;
+}
+namespace {
+PitchFrame detect(const std::vector<float>& audio, int center, double minHz, double maxHz, PitchScratch& scratch) {
+    std::array<float, analysisWindow> window{};
+    for (int j = 0; j < analysisWindow; ++j) {
+        const int index = center + j - analysisWindow / 2;
+        if (index >= 0 && static_cast<std::size_t>(index) < audio.size()) window[static_cast<std::size_t>(j)] = audio[static_cast<std::size_t>(index)];
+    }
+    auto result = detectPitchWindow(window, scratch, minHz, maxHz);
+    result.time = {center / analysisRate};
+    result.padded = center < analysisWindow / 2 || center + analysisWindow / 2 > static_cast<int>(audio.size());
     return result;
 }
 }

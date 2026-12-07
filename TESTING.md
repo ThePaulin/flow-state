@@ -75,3 +75,7 @@ results in `docs/validation/INSTALLERS.md`; build/payload success does not repla
 DAW/device testing. Package generation rejects non-Release configurations.
 
 Required: portable/core and platform builds pass; fixture metrics meet agreed gates or limitations are explicitly accepted; no known crash/stuck-note/callback-blocking issues; state round trip works; exported files validate independently; primary host matrix is completed or the advertised supported list is narrowed honestly; dependency licenses and distribution identity are recorded. Signing/installers are separate packaging work after a verified local build.
+
+## Live MIDI extension
+
+Run `Core.liveMidi` for causal four-rate synthetic pitch/rest/vibrato/invalid-input behavior and bounded callback work. `Plugin.Processor` additionally exercises paced worker output, event offsets/channel, silence/disable/bypass/seek/input/device/restore/reset note-off behavior, overload release/recovery and callback allocation probes. Run the actual `Tools/PluginHost` VST3/AU probes to validate event-bus delivery, and native editor integration for the Live MIDI switch, reopen and Escape. Portable ASan/UBSan and ThreadSanitizer include the new streaming/queue code. See `docs/validation/LIVE_MIDI.md` for observed results and the separate real-DAW direct-recording gate. Generated tones are not vocal accuracy/latency acceptance.

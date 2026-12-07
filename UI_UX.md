@@ -22,7 +22,7 @@ No choice of cloud provider, model, algorithm name or internal worker setting be
 
 ## First-use workflow
 
-1. In a DAW, insert on an audio track receiving the microphone. Explain “Audio comes from this track's input.” In Standalone, offer device/input selection and native microphone permission guidance.
+1. In a DAW, insert on an audio track receiving the microphone and enable the track's input monitoring. Routing help and the Monitor tooltip distinguish the host's live-input routing from the plugin's listening switch; Cubase uses the track's speaker-shaped Monitor button. In Standalone, offer device/input selection and native microphone permission guidance. Input help explains that mono uses L even with stereo output.
 2. Meter responds before recording. Missing input: “No input signal. Check this track's input and monitoring settings.” Record remains possible if callbacks exist, but warn after a silent take.
 3. Use host BPM/meter when complete and supported. Otherwise display “Host timing unavailable — use manual tempo” with the fallback values visibly editable. Never conceal fallback behind a host icon.
    The timing row displays actual read-only host BPM/meter in Host next bar mode; disabled Manual controls retain their fallback values. Choose Manual to edit/use those values. Stopped/missing timing never claims readiness. Suspended callbacks label retained numbers Last observed host.
@@ -79,3 +79,7 @@ Input Monitor defaults Off. Label it separately from Audition. Monitoring gain i
 All controls need accessible names, state/value descriptions, visible keyboard focus and usable contrast. Do not use color alone for uncertainty or mute/solo. Allow keyboard numerical entry for tempo, note pitch, onset, duration and velocity. Group a drag into one undo step.
 
 Retake preserves the previous accepted take until a new take is accepted. Reset explicitly clears the composition and retained audio after confirmation; saved MIDI files remain. Confirm only when an action would irreversibly discard unsaved source audio/edits; ordinary setting changes are undoable. Closing the editor keeps processor state; closing the DAW project drops raw audio under the persistence policy. Explain that policy in the recording help and restored-session banner.
+
+## Live MIDI extension
+
+A persistent header toggle **Live MIDI** enables raw monophonic host output without pressing Record. It has a descriptive accessible title/tooltip, remains visible at minimum width and is polled from processor state. The status explains destination routing, channel 1 and detection delay, or reports processing overload. The audio input meter and Monitor retain their roles. Stop/Escape disable live output as well as stopping audition. Captured-clip controls do not transform the live stream; no live notes are drawn as captured material. See the direct-recording path in `docs/USER_GUIDE.md`. Project restore leaves the toggle Off.

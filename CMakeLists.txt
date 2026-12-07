@@ -28,6 +28,7 @@ add_library(VoiceMidiCore STATIC
     Source/Midi/MidiExporter.cpp
     Source/Capture/CaptureController.cpp
     Source/DSP/Analyzer.cpp
+    Source/DSP/LiveMidiEngine.cpp
     Source/DSP/AnalysisWorker.cpp
     Source/Theory/Scale.cpp)
 target_sources(VoiceMidiCore PRIVATE Source/Theory/Voicing.cpp)
@@ -60,6 +61,10 @@ if(BUILD_TESTING)
     target_link_libraries(VoiceMidiCaptureTests PRIVATE VoiceMidiCore)
     add_test(NAME Core.capture COMMAND VoiceMidiCaptureTests)
     set_tests_properties(Core.capture PROPERTIES TIMEOUT 30)
+    add_executable(VoiceMidiLiveTests Tests/Unit/LiveMidiTests.cpp)
+    target_link_libraries(VoiceMidiLiveTests PRIVATE VoiceMidiCore)
+    add_test(NAME Core.liveMidi COMMAND VoiceMidiLiveTests)
+    set_tests_properties(Core.liveMidi PROPERTIES TIMEOUT 30)
     add_executable(VoiceMidiDspTests Tests/Unit/DspTests.cpp)
     target_link_libraries(VoiceMidiDspTests PRIVATE VoiceMidiCore)
     add_test(NAME Core.dsp COMMAND VoiceMidiDspTests)
@@ -108,7 +113,7 @@ if(VOICE_MIDI_BUILD_PLUGIN)
         IS_SYNTH FALSE
         IS_MIDI_EFFECT FALSE
         NEEDS_MIDI_INPUT FALSE
-        NEEDS_MIDI_OUTPUT FALSE
+        NEEDS_MIDI_OUTPUT TRUE
         EDITOR_WANTS_KEYBOARD_FOCUS TRUE
         VST3_CATEGORIES Fx Tools
         COPY_PLUGIN_AFTER_BUILD FALSE

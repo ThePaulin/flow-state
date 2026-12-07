@@ -19,7 +19,9 @@ Windows, macOS and Linux, under `release/<system>/`. Installer metadata and file
 derive from the current plugin version in CMake. This adds Linux packaging/build
 coverage; supported hosts, signing and release acceptance still require evidence.
 
-Deferred: polyphonic/mixed-song input, live MIDI tracking, MPE/pitch bends, ARA, automatic basslines/countermelodies, chord-progression inference, melodic mirror inversion, arbitrary meter/tempo maps, cloud services and plugin marketplaces.
+The 2026-12-07 user request adds opt-in live monophonic audio-to-MIDI output, selectable as another instrument/MIDI track's source in hosts that expose effect MIDI outputs. Record directly on the destination track; input audio still comes from the effect's host bus.
+
+Deferred: polyphonic/mixed-song input, MPE/pitch bends, ARA, automatic basslines/countermelodies, chord-progression inference, melodic mirror inversion, arbitrary meter/tempo maps, cloud services and plugin marketplaces.
 
 ## Acceptance requirements
 
@@ -42,6 +44,8 @@ Deferred: polyphonic/mixed-song input, live MIDI tracking, MPE/pitch bends, ARA,
 | STATE-01 | Preserve the composition | Save/reload restores raw notes, edits, key, rhythm, speed, voices and view settings. Audio absence is clearly communicated. |
 | CR-01 | Create scale-aware harmonies | Third/sixth voices follow scale degrees rather than fixed semitone offsets; test both major and minor. |
 | CR-02 | Create chord inversions and voicings | Root/first/second inversion and close/open behavior match the deterministic examples in `MUSIC_THEORY_ENGINE.md`. |
+| LIVE-01 | Stream monophonic audio as host MIDI output | Advertise an output event bus; synthetic pitch/rest tests at four supported rates and actual-wrapper on/off delivery. Verify assignment/recording in a real DAW separately. |
+| LIVE-02 | Stop live notes safely | Disable/Stop, bypass, seek, input/device changes, restore and overload close notes, reject stale generations and perform no callback allocation/transcription. |
 | SAFE-01 | Protect audio performance and privacy | Callback remains bounded with no blocking work; no runtime network traffic; no private recording is written without explicit save action. |
 
 ## Defaults and constraints

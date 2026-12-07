@@ -2,6 +2,7 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "Capture/CaptureController.h"
 #include "DSP/AnalysisWorker.h"
+#include "DSP/LiveMidiEngine.h"
 #include "State/CompositionWorker.h"
 #include "Midi/PreviewEngine.h"
 #include "ExportWorker.h"
@@ -29,7 +30,7 @@ public:
     using AudioProcessor::processBlockBypassed;
     void processBlockBypassed(juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
     bool acceptsMidi() const override { return false; }
-    bool producesMidi() const override { return false; }
+    bool producesMidi() const override { return true; }
     bool isMidiEffect() const override { return false; }
     double getTailLengthSeconds() const override { return 0.02; }
     juce::AudioProcessorEditor* createEditor() override;
@@ -45,6 +46,10 @@ public:
     void setInputChannel(int channel) noexcept { inputChannel_.store(channel == 1 ? 1 : 0); capture_.setInputChannel(channel); }
     void setMonitor(bool enabled) { monitorEnabled_->setValueNotifyingHost(enabled ? 1.0f : 0.0f); }
     bool monitorEnabled() const noexcept { return monitorEnabled_->get(); }
+    // Live monitoring is intentionally opt-in after every project load.
+    void setLiveMidi(bool enabled) { liveEnabled_->setValueNotifyingHost(enabled ? 1.f : 0.f); if (!enabled) live_.requestReset(); }
+    bool liveMidiEnabled() const noexcept { return liveEnabled_->get(); }
+    bool liveMidiOverloaded() const noexcept { return live_.overloaded(); }
     bool armCapture(CaptureConfig);
     bool readyForCapture() const;
     bool recordQueued() const noexcept { return recordRequested_.load(); }
@@ -92,6 +97,20 @@ public:
     }
 private:
     void cancelPendingAnalysis(bool force);
+    void processLiveMidi(const float*, int, bool, int inputChannel, juce::MidiBuffer&);
+    LiveMidiEngine live_;
+    juce::AudioParameterBool* liveEnabled_{};
+    // Each buffer is owned by exactly one queue or the callback. Replenish
+    // host-swapped storage on the control service, never on the audio thread.
+    std::array<juce::MidiBuffer,64> midiBuffers_;
+    SpscQueue<int,65> midiReady_, midiReturned_;
+    bool midiPanic_{};
+    int emittedPitch_{-1};
+    std::optional<std::int64_t> liveHostSample_;
+    std::optional<double> liveHostPpq_, liveHostBpm_;
+    std::optional<bool> liveHostPlaying_;
+    int livePreviousFrames_{};
+    double liveRate_{};
     // Serializes all application-side command producers, including UI endpoints.
     // The audio callback never acquires this or any other mutex.
     mutable std::recursive_mutex applicationMutex_;

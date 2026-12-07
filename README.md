@@ -20,11 +20,11 @@ No API key, cloud service, model download, or paid inference endpoint is require
 - JUCE with C++20 and CMake; plain native desktop UI.
 - macOS Apple Silicon and Windows x64 first. VST3 plus Standalone for development; AU for Logic Pro after the core workflow works.
 - Plugin is an **audio effect** accepting voice from the host's audio input bus. It does not open the microphone independently inside the DAW.
-- Monophonic humming/singing, post-recording transcription, constant tempo during a take.
+- Monophonic humming/singing, post-recording transcription, constant tempo during a take; optional Live MIDI streams raw notes to host MIDI output.
 - Local YIN-based pitch tracking as the first baseline; evaluate recordings before changing algorithms.
 - Host synchronization when timing is available, manual tempo fallback when it is not.
 - Manual key selection plus ranked major/minor suggestions; short melodies do not uniquely determine a key.
-- MIDI file export is the primary interchange. Built-in audition is sufficient for the first release; host MIDI output is optional later work.
+- MIDI file export and built-in audition serve captured clips. Enable **Live MIDI** to route the effect's MIDI output to another instrument/MIDI track and record there. See [live routing](docs/USER_GUIDE.md#live-midi-directly-to-an-instrument-track); actual DAW routing remains unvalidated.
 - The source recording is retained in memory for this instance but is not embedded in the DAW project in v1. Notes and musical settings do survive project reload.
 
 See [the decision register](DECISIONS_AND_ASSUMPTIONS.md) for the full contract and tradeoffs.

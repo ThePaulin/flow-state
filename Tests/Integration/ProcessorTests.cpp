@@ -84,20 +84,132 @@ void process(voice_midi::PluginProcessor& processor, juce::AudioBuffer<float>& a
     }
     check(alloc == 0 && free == 0, "processor callback allocated/freed heap memory");
 }
+juce::AudioProcessor::BusesLayout layout(int inputs, int outputs) {
+    juce::AudioProcessor::BusesLayout result;
+    result.inputBuses.add(juce::AudioChannelSet::canonicalChannelSet(inputs));
+    result.outputBuses.add(juce::AudioChannelSet::canonicalChannelSet(outputs));
+    return result;
+}
+void checkLiveMidi() {
+    voice_midi::PluginProcessor processor;
+    check(processor.producesMidi() && !processor.acceptsMidi(), "audio effect advertises MIDI output");
+    processor.prepareToPlay(48000, 480);
+    processor.setLiveMidi(true);
+    juce::AudioBuffer<float> audio(2,480); juce::MidiBuffer midi;
+    int active = -1, on = 0, off = 0;
+    std::int64_t sample = 0;
+    TestPlayHead playhead; playhead.set(120,4,4); processor.setPlayHead(&playhead);
+    auto next = std::chrono::steady_clock::now();
+    const auto run = [&](int blocks, bool silence = false, bool bypass = false) {
+        for (int block = 0; block < blocks; ++block) {
+            for (int i = 0; i < 480; ++i) {
+                audio.setSample(0,i,silence ? 0.f : static_cast<float>(.25 * std::sin(2 * 3.141592653589793 * 220 * static_cast<double>(sample+i)/48000)));
+                audio.setSample(1,i,0.f);
+            }
+            playhead.position->setTimeInSamples(sample);
+            playhead.position->setPpqPosition(static_cast<double>(sample) / 24000);
+            process(processor,audio,midi,bypass);
+            check(audio.getMagnitude(0,480) < 1e-12f, "live MIDI works with monitor off");
+            for (const auto metadata : midi) {
+                const auto message = metadata.getMessage();
+                check(metadata.samplePosition >= 0 && metadata.samplePosition < 480 && message.getChannel() == 1,"bounded live MIDI offset/channel");
+                if (message.isNoteOn()) { check(active == -1 && message.getNoteNumber() == 57,"synthetic live note-on"); active = 57; ++on; }
+                if (message.isNoteOff()) { check(active == message.getNoteNumber(),"no duplicate or orphan live note-off"); active = -1; ++off; }
+            }
+            sample += 480; next += std::chrono::milliseconds(10); std::this_thread::sleep_until(next);
+        }
+    };
+    run(40); check(active == 57 && on == 1,"worker produces held note without editor");
+    processor.setLiveMidi(false); run(1); check(active == -1 && off == 1,"disable closes active host note");
+    processor.setLiveMidi(true); run(35); check(active == 57,"reenable ignores stale generations");
+    run(25,true); check(active == -1,"silence closes host note");
+    run(35); check(active == 57,"new phrase streams after silence");
+    run(1,false,true); check(active == -1,"bypass sends host note-off");
+    run(35); check(active == 57,"resume from bypass");
+    sample += 48000; run(1); check(active == -1,"host seek releases active note");
+    run(35); check(active == 57,"live mode resumes after host seek");
+    processor.setInputChannel(1); run(1); check(active == -1,"input switch releases host note");
+    processor.setInputChannel(0); run(35); check(active == 57,"selected input resumes live stream");
+    juce::AudioBuffer<float> empty(2,0); process(processor,empty,midi);
+    check(midi.isEmpty(),"zero block defers MIDI safely");
+    processor.releaseResources(); processor.prepareToPlay(48000,480); run(1); check(active == -1,"device preparation releases previous host note");
+    run(35); check(active == 57,"device restart resumes live stream");
+    juce::AudioBuffer<float> flood(2,48000); flood.clear();
+    playhead.position->setTimeInSamples(sample);
+    playhead.position->setPpqPosition(static_cast<double>(sample) / 24000);
+    process(processor,flood,midi);
+    check(processor.liveMidiOverloaded(),"oversized callback reports bounded live backpressure");
+    check(midi.getNumEvents() == 1 && (*midi.begin()).getMessage().isNoteOff()
+        && (*midi.begin()).getMessage().getNoteNumber() == active,"overflow releases the actual host note");
+    active = -1; sample += 48000;
+    processor.setLiveMidi(false); run(1); processor.setLiveMidi(true); run(40);
+    check(active == 57,"stream recovers after overload without stale notes");
+    juce::MemoryBlock saved; processor.getStateInformation(saved);
+    processor.setStateInformation(saved.getData(),static_cast<int>(saved.getSize())); processor.updateApplication();
+    run(1); check(!processor.liveMidiEnabled() && active == -1,"state restore disables and silences live mode");
+    processor.setLiveMidi(true); run(35); check(active == 57,"manual live activation after restore");
+    processor.resetSession(); run(1); check(!processor.liveMidiEnabled() && active == -1,"reset disables and silences live mode");
+    processor.setPlayHead(nullptr);
+    processor.releaseResources();
+}
+void checkHostInputCapture() {
+    for (auto [inputs, outputs] : {std::pair{1, 1}, {1, 2}, {2, 2}}) {
+        for (double rate : {44100., 48000., 88200., 96000.}) {
+            // Also try unavailable R on a mono bus. The output-only channel
+            // must never be mistaken for a second host input.
+            for (int selected : {0, 1}) {
+                voice_midi::PluginProcessor processor;
+                check(processor.setBusesLayout(layout(inputs, outputs)), "apply host capture layout");
+                processor.prepareToPlay(rate, 512);
+                voice_midi::CaptureConfig config; config.inputChannel = selected;
+                check(processor.armCapture(config), "arm routed host input with monitor off");
+                juce::MidiBuffer midi;
+                std::vector<float> expected;
+                for (int frames : {1, 127, 0, 32, 511}) {
+                    juce::AudioBuffer<float> audio(outputs, frames);
+                    for (int frame = 0; frame < frames; ++frame) {
+                        const auto left = .2f + .0001f * static_cast<float>((expected.size() + static_cast<std::size_t>(frame)) % 31);
+                        audio.setSample(0, frame, left);
+                        if (outputs == 2) audio.setSample(1, frame, inputs == 2 ? -2 * left : .9f);
+                    }
+                    for (int frame = 0; frame < frames; ++frame)
+                        expected.push_back(selected == 0 ? audio.getSample(0, frame)
+                            : inputs == 2 ? audio.getSample(1, frame) : 0.f);
+                    process(processor, audio, midi);
+                    check(audio.getMagnitude(0, frames) == 0.f, "capture leaves monitor-off output silent");
+                    if (frames > 0 && selected < inputs)
+                        check(processor.capture().status().peak > .19f, "selected host input reaches meter");
+                }
+                processor.capture().stop();
+                juce::AudioBuffer<float> empty(outputs, 0); process(processor, empty, midi);
+                auto take = processor.capture().readPending();
+                if (selected < inputs) {
+                    check(take && take.metadata().frames.value == static_cast<std::int64_t>(expected.size())
+                        && take.metadata().interruption == voice_midi::CaptureIssue::Stopped,
+                        "routed host input produces an exact partial take");
+                    check(std::equal(take.audio().begin(), take.audio().end(), expected.begin(), expected.end()),
+                        "capture preserves selected input before output is overwritten");
+                } else {
+                    check(!take && processor.capture().status().issue == voice_midi::CaptureIssue::NoInput
+                        && processor.capture().status().capturedFrames == 0,
+                        "mono output-only channel is never captured as R input");
+                }
+                take.reset(); processor.releaseResources();
+            }
+        }
+    }
+}
 }
 int main() {
     try {
         checkExportCache();
+        checkLiveMidi();
         voice_midi::PluginProcessor processor;
-        const auto layout = [](int inputs, int outputs) {
-            juce::AudioProcessor::BusesLayout result;
-            result.inputBuses.add(juce::AudioChannelSet::canonicalChannelSet(inputs));
-            result.outputBuses.add(juce::AudioChannelSet::canonicalChannelSet(outputs));
-            return result;
-        };
         check(processor.isBusesLayoutSupported(layout(1, 1)), "mono negotiation");
         check(processor.isBusesLayoutSupported(layout(2, 2)), "stereo negotiation");
-        for (auto pair : {std::pair{1, 2}, {2, 1}, {0, 2}, {2, 0}, {6, 6}})
+        check(processor.isBusesLayoutSupported(layout(1, 2)), "mono input with stereo output negotiation");
+        checkHostInputCapture();
+        for (auto pair : {std::pair{2, 1}, {0, 2}, {2, 0}, {6, 6}})
             check(!processor.isBusesLayoutSupported(layout(pair.first, pair.second)), "unsupported layout rejected");
         auto extra = layout(2, 2); extra.inputBuses.add(juce::AudioChannelSet::mono());
         check(!processor.isBusesLayoutSupported(extra), "sidechain rejected");
@@ -329,7 +441,7 @@ int main() {
             saves.join(); check(!failed.load(),"concurrent host saves always return a coherent validated snapshot");
             cycling.releaseResources(); // Destruction joins pending control/render/export work.
         }
-        check(!processor.acceptsMidi() && !processor.producesMidi() && !processor.isMidiEffect(), "audio effect classification");
+        check(!processor.acceptsMidi() && processor.producesMidi() && !processor.isMidiEffect(), "audio effect classification");
         std::cout << "Processor layouts, irregular blocks, monitor-off silence and lifecycle passed\n";
         return 0;
     } catch (const std::exception& e) { std::cerr << e.what() << '\n'; return 1; }

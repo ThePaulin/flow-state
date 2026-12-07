@@ -36,10 +36,12 @@ PluginProcessor::PluginProcessor()
     : AudioProcessor(BusesProperties().withInput("Voice input", juce::AudioChannelSet::stereo(), true)
                                      .withOutput("Output", juce::AudioChannelSet::stereo(), true)) {
     preview_ = std::make_unique<PreviewEngine>();
+    for (int i = 0; i < 64; ++i) { midiBuffers_[static_cast<std::size_t>(i)].ensureSize(2048); midiReady_.push(i); }
     addParameter(monitorEnabled_ = new juce::AudioParameterBool({"monitorEnabled", 1}, "Monitor", false));
     addParameter(monitorGainDb_ = new juce::AudioParameterFloat({"monitorGainDb", 1}, "Monitor gain", -60.0f, 0.0f, -6.0f));
     addParameter(previewGainDb_ = new juce::AudioParameterFloat({"previewGainDb", 1}, "Preview gain", -60.0f, 0.0f, -12.0f));
     addParameter(quantizeStrength_ = new juce::AudioParameterFloat({"quantizeStrength", 1}, "Rhythm strength", 0.0f, 1.0f, .5f));
+    addParameter(liveEnabled_ = new juce::AudioParameterBool({"liveMidiEnabled", 1}, "Live MIDI", false));
     auto initial = std::make_shared<PreparedComposition>();
     initial->session = desired_; initial->rendered = render(desired_); initial->state = encodeSession(desired_); composition_ = std::move(initial);
     watchdog_ = std::jthread([this](std::stop_token stop) {
@@ -56,7 +58,7 @@ PluginProcessor::PluginProcessor()
             if (current != epoch) { epoch = current; lastChange = now; callbacksSuspended_.store(false); }
             else if (now - lastChange > std::chrono::milliseconds(500)) {
                 callbacksSuspended_.store(true);
-                preview_->stop();
+                preview_->stop(); live_.requestReset();
                 const auto state = capture_.status().state;
                 if (state == CaptureState::Recording || state == CaptureState::Armed)
                     capture_.stop(CaptureIssue::CallbacksSuspended);
@@ -125,9 +127,14 @@ void PluginProcessor::reanalyze() {
 }
 void PluginProcessor::updateApplication() {
     std::lock_guard applicationLock(applicationMutex_);
+    for (int n = 0, slot = 0; n < 64 && midiReturned_.pop(slot); ++n) {
+        auto& buffer = midiBuffers_[static_cast<std::size_t>(slot)];
+        buffer.clear(); buffer.ensureSize(2048); midiReady_.push(slot);
+    }
     std::optional<Session> restore;
     { std::lock_guard lock(resultMutex_); restore = std::move(pendingRestore_); pendingRestore_.reset(); }
     if (restore) {
+        setLiveMidi(false);
         cancelPendingAnalysis(true); compositionWorker_.cancel(); preview_->stop(); history_.clear(); gestureBaseline_.reset();
         { std::lock_guard resultLock(resultMutex_); acceptedAnalysis_.reset(); }
         resetRequested_ = true; ++resetToken_; resetEpoch_ = callbackEpoch_.load() - 1; audioAvailable_.store(false);
@@ -248,6 +255,7 @@ bool PluginProcessor::redo() {
     return changeSession([&](Session& s) { s = std::move(next); return true; }, false);
 }
 void PluginProcessor::resetSession() {
+    setLiveMidi(false);
     std::lock_guard lock(applicationMutex_);
     cancelPendingAnalysis(true); compositionWorker_.cancel(); preview_->stop(); history_.clear(); gestureBaseline_.reset();
     audioAvailable_.store(false); resetRequested_ = true; ++resetToken_; resetEpoch_ = callbackEpoch_.load() - 1;
@@ -283,6 +291,8 @@ void PluginProcessor::retryExport() {
 }
 void PluginProcessor::prepareToPlay(double rate, int) {
     hostTimingDisplay_.store(0, std::memory_order_relaxed); hostPreviewBpm_.store(0, std::memory_order_relaxed);
+    live_.prepare(rate); liveRate_ = rate;
+    liveHostSample_.reset(); liveHostPpq_.reset(); liveHostBpm_.reset(); liveHostPlaying_.reset(); livePreviousFrames_ = 0;
     capture_.prepare({rate});
     preview_->prepare({rate}); previewDirty_.store(true);
     monitorGain_ = 0;
@@ -290,6 +300,7 @@ void PluginProcessor::prepareToPlay(double rate, int) {
     smoothing_ = std::isfinite(rate) && rate > 0 ? 1.0 - std::exp(-1.0 / (0.010 * rate)) : 1;
 }
 void PluginProcessor::releaseResources() {
+    live_.release();
     capture_.release(); monitorGain_ = 0; preview_->stop();
     hostTimingDisplay_.store(0, std::memory_order_relaxed); hostPreviewBpm_.store(0, std::memory_order_relaxed);
 }
@@ -297,7 +308,12 @@ bool PluginProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const {
     if (layouts.inputBuses.size() != 1 || layouts.outputBuses.size() != 1) return false;
     const auto in = layouts.getMainInputChannelSet();
     const auto out = layouts.getMainOutputChannelSet();
-    return in == out && (in == juce::AudioChannelSet::mono() || in == juce::AudioChannelSet::stereo());
+    // A host may keep a microphone input mono while negotiating stereo effect
+    // output. Capture still reads only the real input channels; monitor/preview
+    // already render the selected mono voice to each output.
+    return (in == juce::AudioChannelSet::mono()
+            && (out == juce::AudioChannelSet::mono() || out == juce::AudioChannelSet::stereo()))
+        || (in == juce::AudioChannelSet::stereo() && out == juce::AudioChannelSet::stereo());
 }
 void PluginProcessor::processBlock(juce::AudioBuffer<float>& audio, juce::MidiBuffer& midi) {
     if (audio.getNumSamples() > 0) callbackEpoch_.fetch_add(1, std::memory_order_relaxed);
@@ -313,6 +329,18 @@ void PluginProcessor::processBlock(juce::AudioBuffer<float>& audio, juce::MidiBu
             host.playing = position->getIsPlaying();
         }
     }
+    if (audio.getNumSamples() > 0) {
+        bool discontinuity = liveHostPlaying_ && host.playing != liveHostPlaying_;
+        if (host.playing.value_or(false)) {
+            if (host.samplePosition && liveHostSample_)
+                discontinuity |= std::abs((static_cast<double>(*host.samplePosition) - static_cast<double>(*liveHostSample_) - livePreviousFrames_)) > 2;
+            if (host.ppq && liveHostPpq_ && liveHostBpm_ && liveRate_ > 0)
+                discontinuity |= std::abs(*host.ppq - *liveHostPpq_ - livePreviousFrames_ / liveRate_ * *liveHostBpm_ / 60) > .001;
+        }
+        if (discontinuity) live_.requestReset();
+        liveHostSample_ = host.samplePosition; liveHostPpq_ = host.ppq; liveHostBpm_ = host.bpm;
+        liveHostPlaying_ = host.playing; livePreviousFrames_ = audio.getNumSamples();
+    }
     const int channels = std::min(getTotalNumInputChannels(), audio.getNumChannels());
     hostPreviewBpm_.store(host.canSync() ? *host.bpm : 0, std::memory_order_relaxed);
     hostTimingDisplay_.store(displayWord(host), std::memory_order_relaxed);
@@ -321,6 +349,7 @@ void PluginProcessor::processBlock(juce::AudioBuffer<float>& audio, juce::MidiBu
     capture_.process(left, right, channels, audio.getNumSamples(), host);
     const int selected = inputChannel_.load(std::memory_order_relaxed);
     const auto* input = selected == 1 ? right : left;
+    processLiveMidi(input, audio.getNumSamples(), liveEnabled_->get(), selected, midi);
     const float monitorDb = monitorGainDb_->get();
     const double target = monitorEnabled_->get() && std::isfinite(monitorDb) ? 0.5 * std::pow(10.0, std::clamp(monitorDb,-60.f,0.f) / 20.0) : 0;
     // Capture reads input before output is overwritten. Selected input is duplicated
@@ -334,14 +363,37 @@ void PluginProcessor::processBlock(juce::AudioBuffer<float>& audio, juce::MidiBu
     }
     preview_->process(audio.getNumChannels() > 0 ? audio.getWritePointer(0) : nullptr,
         audio.getNumChannels() > 1 ? audio.getWritePointer(1) : nullptr, audio.getNumSamples(), host, previewGainDb_->get());
+}
+void PluginProcessor::processLiveMidi(const float* input, int frames, bool enabled, int inputChannel, juce::MidiBuffer& midi) {
     midi.clear();
+    std::array<LiveMidiEvent,128> events{};
+    const auto count = live_.process(input, frames, enabled, inputChannel, events);
+    if (frames <= 0 || (count == 0 && !midiPanic_)) return;
+    int slot = 0;
+    if (!midiReady_.pop(slot)) { midiPanic_ = true; live_.requestReset(); return; }
+    auto& buffer = midiBuffers_[static_cast<std::size_t>(slot)];
+    buffer.clear(); // Capacity >=2048, <=128 three-byte events (1152 bytes).
+    if (midiPanic_) {
+        if (emittedPitch_ >= 0) buffer.addEvent(juce::MidiMessage::noteOff(1, emittedPitch_), 0);
+        emittedPitch_ = -1; midiPanic_ = false; live_.requestReset();
+    } else {
+        for (std::size_t i = 0; i < count; ++i) {
+            const auto& event = events[i];
+            buffer.addEvent(event.on ? juce::MidiMessage::noteOn(1, event.pitch, static_cast<juce::uint8>(event.velocity))
+                                    : juce::MidiMessage::noteOff(1, event.pitch), event.offset);
+            emittedPitch_ = event.on ? event.pitch : -1;
+        }
+    }
+    midi.swapWith(buffer); // Retire host storage to the service for resizing.
+    midiReturned_.push(slot);
 }
 void PluginProcessor::processBlockBypassed(juce::AudioBuffer<float>& audio, juce::MidiBuffer& midi) {
     hostTimingDisplay_.store(0, std::memory_order_relaxed); hostPreviewBpm_.store(0, std::memory_order_relaxed);
     // Bypass is an interruption, never an alternate capture mode.
     capture_.stop();
     capture_.process(nullptr, nullptr, 0, 0, {});
-    monitorGain_ = 0; audio.clear(); midi.clear();
+    live_.requestReset(); processLiveMidi(nullptr, audio.getNumSamples(), false, inputChannel_.load(std::memory_order_relaxed), midi);
+    monitorGain_ = 0; audio.clear();
     preview_->stop(); preview_->process(nullptr, nullptr, 0, {}, previewGainDb_->get());
 }
 juce::AudioProcessorEditor* PluginProcessor::createEditor() { return new PluginEditor(*this); }

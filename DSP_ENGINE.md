@@ -2,7 +2,7 @@
 
 ## Scope and contract
 
-Input: one finished mono take at a supported host sample rate, actual included sample count, timing origin and frozen capture config. Output: pitch frames and monophonic note candidates with original sample/second positions, confidence and diagnostic flags. The first implementation analyzes only after capture; it does not need live pitch-tracking latency.
+Input: one finished mono take at a supported host sample rate, actual included sample count, timing origin and frozen capture config. Output: pitch frames and monophonic note candidates with original sample/second positions, confidence and diagnostic flags. Captured clips analyze after recording. The separately requested live path below uses the same fixed-window YIN detector on a streaming worker.
 
 The baseline is an independently implemented YIN detector following the [original de Cheveigné/Kawahara paper](https://www.ee.columbia.edu/~dpwe/e6820/papers/deChevK02-yin.pdf). This choice is a design hypothesis; vocal accuracy depends on preprocessing and segmentation and must be measured. Do not copy an unknown-license implementation or claim paper benchmark results as plugin results.
 
@@ -60,3 +60,11 @@ Silence/noise-only input returns a valid empty analysis with guidance. Capacity 
 ## Required diagnostic fixtures
 
 Sine/harmonic tones, known semitone runs, octave jumps, vibrato, slides, repeated syllables at one pitch, breath gaps, low/high voices, changing gain, background noise, clipping and silence. Store frame/note outputs for offline plots and comparisons; no private recording logs by default. Gates and matching rules are in [testing](TESTING.md).
+
+## Live stream
+
+`LivePitchStream` is worker-only. A causal 30 Hz high-pass feeds the project-owned 129-tap Blackman sinc (256 fractional phases, cutoff 90% of analysis Nyquist). Filtering delays by 64 source samples; analysis resamples continuously to 22,050 Hz. The causal 2,048-sample (~93 ms) window advances 220 samples (~10 ms), sharing `detectPitchWindow` with offline analysis. No full-window zero padding is used for initial note entry.
+
+Live entry uses periodicity ≥0.80 and RMS ≥0.00316 (~−50 dBFS), with three agreeing hops. Active continuation uses ≥0.65 and RMS ≥0.00224 (~−53 dBFS). A ≥0.70 semitone displacement requires four agreeing hops; four bad hops release. Rounded pitches are 0–127; velocity uses the existing −48/−12 dBFS mapping, clamped 1–127. These conservative starting constants are synthetic-tested, not calibrated vocal accuracy claims. Unlike offline segmentation, live mode does not backdate boundaries, look ahead, refine onset envelopes or infer same-pitch reattacks without a voiced gap.
+
+The callback copies ≤256-sample chunks to a 64-slot SPSC queue (63 usable); a joined worker polls at 1 ms and publishes decisions to a 128-slot SPSC queue (127 usable). Each carries an audio-owned generation and local source-sample index. New generations clear filter/detector state. Source samples/recorded clips are never changed. An overflow or stale decision releases the sent note and restarts; no unbounded catch-up or worker notification is performed by the callback. Queue memory is fixed; worker/filter storage is prepared off the audio thread.

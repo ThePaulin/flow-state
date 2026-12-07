@@ -24,10 +24,14 @@ juce::String keyName(Key key) {
 }
 PluginEditor::PluginEditor(PluginProcessor& owner) : AudioProcessorEditor(owner), owner_(owner) {
     title_.setText("Voice-to-MIDI",juce::dontSendNotification); title_.setFont(juce::FontOptions{26.f});
-    routing_.setText("DAW: route this track's input. Standalone: Options > Audio/MIDI Settings. Voice audio stays in memory only.",juce::dontSendNotification);
+    routing_.setText("DAW: enable this audio track's input monitoring. Standalone: Options > Audio/MIDI Settings.",juce::dontSendNotification);
+    routing_.setTooltip("Insert on the audio track receiving your microphone. In Cubase, enable the track's speaker-shaped Monitor button so live input reaches insert effects. Plugin Monitor only controls listening; Monitor Off still records. Voice audio stays in memory only.");
     for (auto* label : {&title_,&status_,&routing_,&timing_,&next_}) { addAndMakeVisible(label); label->setColour(juce::Label::textColourId,juce::Colours::whitesmoke); }
     for (auto* button : {&record_,&stop_,&keep_,&discard_,&audition_,&undo_,&redo_,&reset_}) { addAndMakeVisible(button); button->setTitle(button->getButtonText()); }
     addAndMakeVisible(loop_);
+    addAndMakeVisible(liveMidi_); liveMidi_.setTitle("Live audio to MIDI output");
+    liveMidi_.setTooltip("Stream monophonic voice as MIDI channel 1. Route this plugin's MIDI output to a record-armed instrument track in your DAW. Notes arrive with detection delay. Raw pitches; clip transformations apply only to captured clips. Off after project load.");
+    liveMidi_.onClick = [this] { owner_.setLiveMidi(liveMidi_.getToggleState()); };
     addAndMakeVisible(save_); save_.setTitle("Save MIDI file"); save_.onClick = [this] { saveMidi(); };
     int focusOrder = 1;
     for (auto* button : {&record_,&stop_,&audition_,&undo_,&redo_,&reset_,&save_}) {
@@ -36,6 +40,8 @@ PluginEditor::PluginEditor(PluginProcessor& owner) : AudioProcessorEditor(owner)
     addAndMakeVisible(drag_); drag_.artifact = [this] { return owner_.midiArtifact(); };
     drag_.started = [this](bool started) { handoffMessage_ = started ? "Native copy drag started; verify the DAW import." : "Drag unavailable. Use Save MIDI, then import the file."; };
     for (auto* toggle : {&monitor_,&sync_,&countIn_}) addAndMakeVisible(toggle);
+    monitor_.setTooltip("Listen to the input through the plugin. Off still meters and records. In Cubase, the audio track's separate Monitor button must feed live input to this insert.");
+    input_.setTooltip("Choose the channel carrying your voice on the track's input bus. A mono input uses L / mono; a stereo input can use L or R.");
     for (auto* combo : {&bars_,&meter_,&input_}) addAndMakeVisible(combo);
     for (int bars : {1,2,4,8,16}) bars_.addItem(juce::String(bars)+" bars",bars);
     meter_.addItem("4/4",4); meter_.addItem("3/4",3); input_.addItem("L / mono",1); input_.addItem("R",2);
@@ -47,7 +53,7 @@ PluginEditor::PluginEditor(PluginProcessor& owner) : AudioProcessorEditor(owner)
     sync_.onClick = countIn_.onClick = [this] { persistCapture(); };
     monitor_.onClick = [this] { owner_.setMonitor(monitor_.getToggleState()); };
     record_.onClick = [this] { record(); };
-    stop_.onClick = [this] { owner_.stopAudition(); if (owner_.analyzing()) owner_.cancelAnalysis(); else owner_.capture().stop(); };
+    stop_.onClick = [this] { owner_.setLiveMidi(false); owner_.stopAudition(); if (owner_.analyzing()) owner_.cancelAnalysis(); else owner_.capture().stop(); };
     keep_.onClick = [this] { owner_.analyzePending(); }; discard_.onClick = [this] { owner_.discardPending(); };
     audition_.onClick = [this] { if (owner_.previewPlaying()) owner_.stopAudition(); else owner_.audition(); };
     loop_.onClick = [this] { owner_.changeSession([this](Session& s) { s.loop = loop_.getToggleState(); return true; }); };
@@ -258,7 +264,7 @@ void PluginEditor::timerCallback() {
     if (current->session.revision != displayedRevision_) refreshControls();
     const bool active = owner_.recordQueued() || snapshot.state == CaptureState::Armed || snapshot.state == CaptureState::Recording;
     const bool pending = snapshot.state == CaptureState::Pending, analyzing = owner_.analyzing();
-    record_.setEnabled(owner_.readyForCapture()); stop_.setEnabled(active || analyzing || owner_.previewPlaying()); stop_.setButtonText(analyzing ? "Cancel analysis" : "Stop");
+    record_.setEnabled(owner_.readyForCapture()); stop_.setEnabled(active || analyzing || owner_.previewPlaying() || owner_.liveMidiEnabled()); stop_.setButtonText(analyzing ? "Cancel analysis" : "Stop");
     stop_.setTitle(stop_.getButtonText());
     keep_.setEnabled(pending && !analyzing && !owner_.finalizingCapture()); discard_.setEnabled(pending && !analyzing && !owner_.finalizingCapture()); reanalyze_.setEnabled(owner_.audioAvailable() && !active && !pending && !analyzing);
     undo_.setEnabled(owner_.canUndo()); redo_.setEnabled(owner_.canRedo()); audition_.setEnabled(current->session.raw && !current->rendered.clip.notes.empty()); audition_.setButtonText(owner_.previewPlaying() ? "Stop audition" : "Audition");
@@ -267,7 +273,7 @@ void PluginEditor::timerCallback() {
     juce::String status = active ? (snapshot.state == CaptureState::Armed ? "Waiting for bar / count-in" : "Recording "+juce::String(snapshot.capturedFrames)+" samples") : "Capture > shape melody > audition";
     if (pending) status = "Take pending: Keep and analyze, or Discard.";
     if (analyzing) status = "Analyzing locally: "+juce::String(owner_.analysisProgress()*100,0)+"%";
-    else if (owner_.analysisError() == AnalysisError::NoReliableNotes) status = "No reliable notes: sing one note at a time or move closer. Previous notes preserved.";
+    else if (owner_.analysisError() == AnalysisError::NoReliableNotes) status = "No reliable notes: check input meter/routing; sing one note at a time. Previous notes preserved.";
     else if (owner_.analysisError() == AnalysisError::CapacityExceeded) status = "Analysis limit reached: try fewer bars. Previous notes preserved.";
     if (current->session.raw && !owner_.audioAvailable() && !active && !pending && !analyzing)
         status = "Notes restored. Original voice audio is not saved in the project; reanalysis is unavailable.";
@@ -275,6 +281,10 @@ void PluginEditor::timerCallback() {
     if (owner_.finalizingCapture()) status = "Notes ready; finalizing the retained voice source. Audio callbacks must be running.";
     if (owner_.applicationFailed()) status = "Could not prepare this change. Previous composition preserved; retry or discard the pending take.";
     if (owner_.callbacksSuspended()) status = "No host audio callbacks. Start playback or enable track processing.";
+    liveMidi_.setToggleState(owner_.liveMidiEnabled(),juce::dontSendNotification);
+    if (owner_.liveMidiEnabled() && !owner_.callbacksSuspended())
+        status = owner_.liveMidiOverloaded() ? "Live MIDI interrupted: processing fell behind. Notes released; retry with fewer busy plugins."
+            : "Live MIDI: route this plugin to an instrument track, arm that track and record. Raw notes, channel 1; detection delay.";
     status_.setText(status+"\n"+issueText(snapshot.issue),juce::dontSendNotification);
     const double db = snapshot.peak > 0 ? 20*std::log10(snapshot.peak) : -100;
     const auto host = owner_.hostTimingDisplay();
@@ -310,7 +320,7 @@ void PluginEditor::timerCallback() {
 }
 void PluginEditor::paint(juce::Graphics& g) { g.fillAll(juce::Colour{0xff24282d}); }
 void PluginEditor::resized() {
-    auto area = getLocalBounds().reduced(16); title_.setBounds(area.removeFromTop(32)); status_.setBounds(area.removeFromTop(42)); routing_.setBounds(area.removeFromTop(28));
+    auto area = getLocalBounds().reduced(16); auto heading = area.removeFromTop(32); liveMidi_.setBounds(heading.removeFromRight(130)); title_.setBounds(heading); status_.setBounds(area.removeFromTop(42)); routing_.setBounds(area.removeFromTop(28));
     auto config = area.removeFromTop(32); bars_.setBounds(config.removeFromLeft(110).reduced(2)); meter_.setBounds(config.removeFromLeft(75).reduced(2)); input_.setBounds(config.removeFromLeft(140).reduced(2)); bpm_.setBounds(config);
     auto modes = area.removeFromTop(28); sync_.setBounds(modes.removeFromLeft(160)); countIn_.setBounds(modes.removeFromLeft(240)); monitor_.setBounds(modes);
     timing_.setBounds(area.removeFromTop(26)); next_.setBounds(area.removeFromTop(30));
@@ -342,7 +352,7 @@ void PluginEditor::resized() {
 }
 bool PluginEditor::keyPressed(const juce::KeyPress& key) {
     if (key.getModifiers().isCommandDown() && (key.getKeyCode() == 'Z' || key.getKeyCode() == 'z' || key.getTextCharacter() == 'z')) { if (key.getModifiers().isShiftDown()) owner_.redo(); else owner_.undo(); return true; }
-    if (key == juce::KeyPress::escapeKey) { owner_.stopAudition(); return true; }
+    if (key == juce::KeyPress::escapeKey) { owner_.setLiveMidi(false); owner_.stopAudition(); return true; }
     if (key == juce::KeyPress::spaceKey) { if (owner_.previewPlaying()) owner_.stopAudition(); else owner_.audition(); return true; }
     return false;
 }

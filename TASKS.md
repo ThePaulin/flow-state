@@ -113,6 +113,9 @@ Evidence: [M7 validation](docs/validation/M7.md). M7 remains incomplete. Local b
 
 Add new tasks here with a concrete failure, proposed fix and evidence needed. Do not quietly broaden the first milestone or check off unavailable validation.
 
+- [x] Investigate Cubase 15 live-input report (user confirmed track Monitor off); clarify host/plugin Monitor controls and add mono→stereo negotiation. Exact source-capture regressions pass across three layouts/four rates, 11/11 Release suites pass, and actual local VST3/AU probes pass 12 layout/rate combinations each. See [routing evidence](docs/validation/DAW_INPUT_ROUTING.md).
+- [ ] Confirm live capture in the user's Cubase 15/Windows setup with track Monitor on, then verify a rebuilt Windows plugin's mono→stereo routing and host-synchronized capture. Local synthetic tests do not establish the user's issue resolved; existing installers are unchanged.
+
 - [x] Reproduce/fix stale export-cache owner-marker CRLF mismatch; isolated filesystem regression preserves active/recent/unowned files and enforces 128-directory/file bounds. Actual writer emits LF. See `docs/validation/EXPORT_CACHE.md`; Windows follow-up remains in CI.
 
 - [x] Diagnose the Clang 17 ASan startup stall with an empty reproducer and sampled recursion; obtain 8/8 current ASan/UBSan core suites using installed CLT 21/SDK 26.5. The older runtime remains unusable here; see `docs/validation/SANITIZERS.md`.
@@ -137,3 +140,10 @@ Add new tasks here with a concrete failure, proposed fix and evidence needed. Do
 - [ ] Verify full unlocked foreground editor/meter performance and the remaining native accessibility pass. Native Cocoa keyboard focus/traversal passes on 2026-12-04, and 422 foreground samples pass a 15-second smoke. Full timed runs are invalidated by app/key focus loss; earlier timed-run foreground visibility remains unverified. Full screen-reader/high-contrast/DAW/DPI/window/history variants remain unvalidated. See `docs/validation/EDITOR_PERFORMANCE.md`.
 - [x] Rerun the native workflow after desktop unlock: actual keyboard/Cocoa focus, disabled-action traversal and Cocoa-to-component focus now pass. See `2026-12-04-native-accessibility-editor.json` and `docs/validation/NATIVE_ACCESSIBILITY.md` for scope.
 - [x] Verify Cocoa tree membership, button roles/names/enabled states/native frames and dynamic action names; reproduce/fix static Stop/Audition titles. Expose low-confidence scores through the keyboard selector and verify its actual Cocoa value. The December 3 locked-desktop focus check was unavailable; the December 4 native focus rerun passes. Full accessibility remains pending. See `docs/validation/NATIVE_ACCESSIBILITY.md`.
+
+## Requested extension — Live MIDI (2026-12-07)
+
+- [x] Add a causal streaming detector on a joined processor-owned worker, bounded generation-tagged audio/decision queues, live note scheduling and overload release; test synthetic tones/rests/vibrato/invalid input at four rates, callback allocation and lifecycle interruptions.
+- [x] Advertise MIDI output while preserving effect/plugin identity and existing parameter order; verify generated note-on/off delivery through actual VST3 and AU wrappers. Add prepared MIDI-buffer ownership so callback output cannot resize host storage.
+- [x] Add accessible Live MIDI control, Stop/Escape, editor-independent streaming and explicit off-on-restore behavior; native editor integration, Release 12/12, ASan/UBSan 10/10, ThreadSanitizer 10/10 and pluginval level 5 pass. Document direct destination-track routing and causal delay. See [live validation](docs/validation/LIVE_MIDI.md).
+- [ ] Build native Windows live artifacts and verify Cubase 15 input-menu discovery, instrument-track assignment and direct MIDI recording/replay. Check host-specific delay, stuck-note recovery and permissioned vocal usability; actual DAW acceptance remains open. Existing installers predate this extension.

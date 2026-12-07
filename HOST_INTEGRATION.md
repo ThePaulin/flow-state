@@ -2,9 +2,15 @@
 
 ## Plugin contract and routing
 
-Build an audio effect, not a MIDI-only effect or instrument. Accept mono or stereo audio input and produce mono/stereo audio output as validated by the wrapper. Analyze selected input L or R (L by default); do not average stereo channels blindly because opposite polarity can cancel. Support at least mono→mono and stereo→stereo; enable mono→stereo only if the actual host/wrapper negotiation works and is tested. Extra/unsupported layouts are rejected clearly.
+Build an audio effect, not a MIDI-only effect or instrument. Accept mono or stereo audio input and produce mono/stereo audio output as validated by the wrapper. Analyze selected input L or R (L by default); do not average stereo channels blindly because opposite polarity can cancel. Support mono→mono, mono→stereo and stereo→stereo. A mono input has only L, even with stereo output; an output-only buffer channel is never input R. Extra/unsupported layouts are rejected clearly. Local wrapper evidence and remaining Windows/Cubase validation are recorded in `docs/validation/DAW_INPUT_ROUTING.md`.
 
-Inside a DAW the host owns device selection and microphone permission. The plugin receives the track's routed audio; it must not open another audio device. Standalone owns an audio device manager and offers input/output selection, permission/error recovery and manual timing. Pass incoming MIDI through unchanged only if a later MIDI-input/output configuration explicitly supports it; initial builds advertise no MIDI dependency.
+Inside a DAW the host owns device selection and microphone permission. The plugin receives the track's routed audio; it must not open another audio device. Standalone owns an audio device manager and offers input/output selection, permission/error recovery and manual timing. The live extension advertises MIDI output, no MIDI input. Incoming MIDI is cleared. Select the effect instance as the destination track's MIDI input only in hosts that expose effect MIDI outputs. This does not create a system MIDI device.
+
+For live input through a Cubase 15 audio-track insert, enable the track's Monitor
+button. This host routing control is independent of the plugin's Monitor switch,
+which only controls listening. Hardware/direct monitoring alone does not establish
+that live audio reached the insert. Follow `docs/USER_GUIDE.md` to distinguish
+track routing, selected L/R and host timing before diagnosing transcription.
 
 With Monitor Off, input is captured/analyzed but not passed to the output. Internal preview still renders to output. With Monitor On, selected input is gain-smoothed and routed to outputs with headroom, then mixed with preview. Clearly document this voice-tool behavior for users inserting it on existing audio. No permanent processing latency is reported solely because post-capture analysis takes time; report actual audio-path latency if one is introduced.
 
@@ -40,9 +46,9 @@ When a host callback itself spans an unreported mid-block tempo change, exact re
 
 ## Platform and wrapper notes
 
-- VST3 on macOS/Windows is the first plugin target. Internal audition and MIDI files avoid reliance on host MIDI routing from an effect.
+- VST3 on macOS/Windows is the first plugin target. The live extension publishes an event output bus. Actual cross-track assignment/recording still requires per-host validation; MIDI file handoff remains available.
 - AU is the planned Logic Pro format; validate audio-effect bus negotiation, preview, state and file drag explicitly. Do not claim Logic support from a VST3 build.
-- Standalone uses manual BPM/meter and its own mic/input selection. It has no host playhead.
+- Standalone uses manual BPM/meter and its own mic/input selection. It has no host playhead. This change does not add a virtual OS MIDI input or a Standalone-to-DAW MIDI bridge.
 - Microphone permissions, app identity and native dialogs must be tested in the actual Standalone build. DAW/plugin permission behavior may differ.
 - Use asynchronous native save dialogs with lifetime-safe callbacks. File drag/import is empirical per OS/DAW; Save MIDI is always the fallback.
 - Disable build-time copying to global plugin folders initially. Load a development artifact through the host's configured scan path or document the manual installation step. Signing/notarization/installers come after local validation.
@@ -72,3 +78,9 @@ For each available host, record exact DAW/OS/format/version, input routing, stop
 macOS Apple Silicon Debug Standalone/VST3 and Release Standalone/VST3/AU build. The local project-owned JUCE probe loads actual VST3/AU binaries and verifies finite Monitor Off output, eight mono/stereo/rate configurations, irregular/zero blocks and nonempty wrapper-state smoke. A guarded correction to the pinned JUCE AU zero-frame render cache is required and recorded in M7/notices. Independent pluginval 1.0.2 level-5 VST3 validation including editor/state/automation passes. These checks do not establish microphone routing, project recall of an edited composition in a DAW, native MIDI import or Logic compatibility. The planned host table above remains unverified; no supported distribution matrix is advertised. See `docs/validation/M7.md` for commands and exact evidence and `docs/USER_GUIDE.md` for routing/recovery.
 
 On 2026-12-04, hosted Windows Server 2022 x64 Debug/Release full VST3/Standalone/tool builds and ten automated tests per configuration passed. Actual SDK macro/GUI entry-point failures and a timestamp-fixture issue were corrected without changing plugin identity or state schema. See `docs/validation/WINDOWS_CI.md` for the exact source commit, toolchain and preserved evidence. The native editor test is built, not run in CI. This does not validate the Windows DAW rows above or Windows hardware/performance behavior.
+
+## Live MIDI host contract — 2026-12-07
+
+Enable Live MIDI on the audio effect, route its event output to a separate instrument/MIDI track, then enable monitoring/record-arm and record on that destination. The host must keep processing the source insert (including during live input). Plugin Monitor may stay Off. Live mode uses the sample clock even with absent/stopped transport; start/stop/seek/loop boundaries release the current note and resume tracking. No beat quantization or waiting for bars is applied. Reset and valid project restore disable live mode; editor closure leaves the processor-owned stream running.
+
+The CMake MIDI output flag and `producesMidi()` must agree. Stable VST3 IDs, AU `aufx` type/subtype/manufacturer and the existing parameter IDs/order remain unchanged; the new Live MIDI parameter is appended. AU's MIDI-output callback capability does not prove Logic exposes this audio effect as another track's MIDI input. Host-specific routing instructions and unresolved DAW acceptance are in `docs/USER_GUIDE.md` and `docs/validation/LIVE_MIDI.md`. Existing installers predate this change.

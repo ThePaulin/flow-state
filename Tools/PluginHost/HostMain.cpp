@@ -7,6 +7,7 @@
 #include <numbers>
 #include <stdexcept>
 #include <thread>
+#include <utility>
 #if JUCE_MAC
 #include <AudioToolbox/AudioToolbox.h>
 #include <dlfcn.h>
@@ -150,23 +151,63 @@ private:
     }
     void headless() {
         int tested = 0;
-        for (int channels : {1,2}) for (double rate : {44100.,48000.,88200.,96000.}) {
+        auto* monitor = [&]() -> AudioProcessorParameter* {
+            for (auto* parameter : instance_->getParameters())
+                if (parameter->getName(128) == "Monitor") return parameter;
+            return nullptr;
+        }();
+        require(monitor != nullptr,"Monitor parameter missing");
+        for (auto [inputs, outputs] : {std::pair{1,1}, {1,2}, {2,2}}) for (double rate : {44100.,48000.,88200.,96000.}) {
             auto layout = instance_->getBusesLayout();
             require(layout.inputBuses.size() == 1 && layout.outputBuses.size() == 1,"Unexpected bus count");
-            layout.inputBuses.set(0,AudioChannelSet::canonicalChannelSet(channels)); layout.outputBuses.set(0,AudioChannelSet::canonicalChannelSet(channels));
+            layout.inputBuses.set(0,AudioChannelSet::canonicalChannelSet(inputs)); layout.outputBuses.set(0,AudioChannelSet::canonicalChannelSet(outputs));
             require(instance_->setBusesLayout(layout),"Wrapper bus layout rejected");
             instance_->setRateAndBufferSizeDetails(rate,1024); instance_->prepareToPlay(rate,1024);
             for (int frames : {0,1,32,127,128,512,1024}) {
-                juce::AudioBuffer<float> buffer(channels,frames); MidiBuffer midi; process(buffer,midi,rate,0); ++tested;
-                if (peak_.load() >= 1e-12f) std::cerr << "Unexpected output: channels=" << channels << " rate=" << rate << " frames=" << frames << " peak=" << peak_.load() << '\n';
+                juce::AudioBuffer<float> buffer(outputs,frames); MidiBuffer midi; process(buffer,midi,rate,0); ++tested;
+                if (peak_.load() >= 1e-12f) std::cerr << "Unexpected output: inputs=" << inputs << " outputs=" << outputs << " rate=" << rate << " frames=" << frames << " peak=" << peak_.load() << '\n';
                 require(peak_.load() < 1e-12f,"Monitor Off did not silence wrapper output");
             }
+            // Silence alone cannot prove a wrapper delivered its input. Enable
+            // monitoring and verify the synthetic voice reaches every output.
+            monitor->setValueNotifyingHost(1.f);
+            juce::AudioBuffer<float> buffer(outputs,512); MidiBuffer midi;
+            for (int block = 0; block < 20; ++block) process(buffer,midi,rate,block*512);
+            require(peak_.load() > .01f,"Wrapper did not deliver host input to monitoring");
+            if (outputs == 2) for (int frame = 0; frame < buffer.getNumSamples(); ++frame)
+                require(std::abs(buffer.getSample(0,frame)-buffer.getSample(1,frame)) < 1e-7f,"Selected input did not reach both outputs");
+            monitor->setValueNotifyingHost(0.f);
             instance_->releaseResources();
         }
+        // Exercise generated events through the actual wrapper, without relying
+        // on processor casts or an editor. This proves event-bus delivery only.
+        auto* live = [&]() -> AudioProcessorParameter* {
+            for (auto* parameter : instance_->getParameters()) if (parameter->getName(128) == "Live MIDI") return parameter;
+            return nullptr;
+        }();
+        require(live != nullptr && instance_->producesMidi(),"Wrapper MIDI output missing");
+        instance_->setRateAndBufferSizeDetails(48000,480); instance_->prepareToPlay(48000,480);
+        live->setValueNotifyingHost(1.f);
+        int noteOns = 0, noteOffs = 0; bool active = false;
+        auto next = std::chrono::steady_clock::now();
+        juce::AudioBuffer<float> liveAudio(2,480); MidiBuffer liveMidi;
+        for (int block = 0; block < 60; ++block) {
+            if (block == 50) live->setValueNotifyingHost(0.f);
+            process(liveAudio,liveMidi,48000,block*480);
+            for (const auto metadata : liveMidi) {
+                const auto message = metadata.getMessage();
+                require(metadata.samplePosition >= 0 && metadata.samplePosition < 480,"Invalid wrapper MIDI offset");
+                if (message.isNoteOn()) { require(!active && message.getNoteNumber() == 57,"Unexpected wrapper live note"); active = true; ++noteOns; }
+                if (message.isNoteOff()) { require(active && message.getNoteNumber() == 57,"Orphan wrapper note-off"); active = false; ++noteOffs; }
+            }
+            next += std::chrono::milliseconds(10); std::this_thread::sleep_until(next);
+        }
+        require(noteOns == 1 && noteOffs == 1 && !active,"Wrapper did not deliver live MIDI on/off");
+        instance_->releaseResources();
         instance_->getStateInformation(snapshot_); require(snapshot_.getSize() > 0 && snapshot_.getSize() < 16*1024*1024,"Invalid wrapper state size");
         instance_->setStateInformation(snapshot_.getData(),static_cast<int>(snapshot_.getSize()));
         MemoryBlock recalled; instance_->getStateInformation(recalled); require(recalled.getSize() > 0,"Wrapper state recall failed");
-        std::cout << "{\"format\":\"" << format_ << "\",\"callback_cases\":" << tested << ",\"layout_cases\":8,\"monitor_off_silence\":true,\"state_bytes\":" << snapshot_.getSize() << "}\n";
+        std::cout << "{\"format\":\"" << format_ << "\",\"callback_cases\":" << tested << ",\"layout_cases\":12,\"monitor_off_silence\":true,\"host_input_monitoring\":true,\"live_midi_on_off\":true,\"state_bytes\":" << snapshot_.getSize() << "}\n";
     }
     void startPump() {
         pump_ = std::jthread([this](std::stop_token stop) {

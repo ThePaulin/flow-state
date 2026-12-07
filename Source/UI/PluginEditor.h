@@ -34,6 +34,7 @@ private:
     std::unique_ptr<juce::FileChooser> chooser_;
     bool saveWhenReady_{};
     juce::String handoffMessage_;
+    juce::ToggleButton liveMidi_{"Live MIDI"};
     juce::ToggleButton monitor_{"Monitor (headphones)"}, sync_{"Host next bar"}, countIn_{"Manual bar count-in"}, fit_{"Scale fit"}, keepPitch_{"Keep pitch (chromatic lock)"}, loop_{"Loop"};
     juce::ComboBox bars_, meter_, input_, key_, grid_, view_, selected_, speed_, zoom_, creative_, inversion_, exportVoices_;
     juce::Slider bpm_, strength_, pitch_, start_, duration_, velocity_, previewDb_, monitorDb_, registerLow_, registerHigh_;

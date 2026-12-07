@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Darwin-c++"
+	tests="12"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="Paulins-MacBook-Air.local"
+	time="9"
+	timestamp="2026-12-07T12:39:55"
+	>
+	<testcase name="Core.timing" classname="Core.timing" time="0.185008" status="run">
+		<properties/>
+		<system-out>Passed 429 checks (timing)
+</system-out>
+	</testcase>
+	<testcase name="Core.scales" classname="Core.scales" time="0.0025295" status="run">
+		<properties/>
+		<system-out>Passed 3249 checks (scales)
+</system-out>
+	</testcase>
+	<testcase name="Core.clips" classname="Core.clips" time="0.00196708" status="run">
+		<properties/>
+		<system-out>Passed 28 checks (clips)
+</system-out>
+	</testcase>
+	<testcase name="Core.capture" classname="Core.capture" time="0.194273" status="run">
+		<properties/>
+		<system-out>Capture passed 487815 checks; zero new/delete in every probed callback
+</system-out>
+	</testcase>
+	<testcase name="Core.liveMidi" classname="Core.liveMidi" time="0.644344" status="run">
+		<properties/>
+		<system-out>Live MIDI synthetic rates, rests, vibrato, invalid input and bounded callback passed
+</system-out>
+	</testcase>
+	<testcase name="Core.dsp" classname="Core.dsp" time="1.35993" status="run">
+		<properties/>
+		<system-out>Synthetic harmonic interior frames: 672/672 within 25 cents; worst 2.23235 cents; octave errors 0
+Phrase: 57@0.199546-0.603628 69@0.698413-1.10249 70@1.29705-1.70113
+DSP tests passed
+</system-out>
+	</testcase>
+	<testcase name="Core.workflow" classname="Core.workflow" time="0.203642" status="run">
+		<properties/>
+		<system-out>Workflow, group editing, state, creative and preview tests passed
+</system-out>
+	</testcase>
+	<testcase name="Core.midi" classname="Core.midi" time="0.165928" status="run">
+		<properties/>
+		<system-out>SMF fixtures written for independent parser verification
+</system-out>
+	</testcase>
+	<testcase name="Integration.NoteScorer" classname="Integration.NoteScorer" time="0.195391" status="run">
+		<properties/>
+		<system-out>...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.110s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="Integration.MidiParser" classname="Integration.MidiParser" time="0.0278165" status="run">
+		<properties/>
+		<system-out>Independent SMF parser: 13 files passed, exact notes/metadata/EOT and retrigger order
+</system-out>
+	</testcase>
+	<testcase name="Plugin.Processor" classname="Plugin.Processor" time="6.19888" status="run">
+		<properties/>
+		<system-out>Processor layouts, irregular blocks, monitor-off silence and lifecycle passed
+</system-out>
+	</testcase>
+	<testcase name="Integration.Packaging" classname="Integration.Packaging" time="0.240585" status="run">
+		<properties/>
+		<system-out>Staged 30 files; bundles byte-identical; version 0.1.0; no global installation
+</system-out>
+	</testcase>
+</testsuite>

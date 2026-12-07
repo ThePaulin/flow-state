@@ -2,7 +2,7 @@
 
 ## System shape
 
-Use a native JUCE audio-effect wrapper around a mostly framework-independent C++ core. Run transcription after capture on one processor-owned worker. Build both Standalone and plugin targets from the same application layer. Do not use a web UI, Python runtime, network service or model runtime in the plugin process.
+Use a native JUCE audio-effect wrapper around a mostly framework-independent C++ core. Run captured-clip transcription after capture on one processor-owned worker; an additional joined worker handles the opt-in live stream. Build both Standalone and plugin targets from the same application layer. Do not use a web UI, Python runtime, network service or model runtime in the plugin process.
 
 ```text
 Host audio + transport
@@ -17,7 +17,7 @@ Host audio + transport
        └─ MIDI writer → prepared temporary file → external drag / Save
 ```
 
-The diagram describes dependencies, not work performed in the audio callback. Only capture, meters, transport snapshotting and audition rendering belong there.
+The diagram describes dependencies, not work performed in the audio callback. Only capture, meters, transport snapshotting, audition rendering, bounded live-stream copying and MIDI event dispatch belong there.
 
 ## Repository layout
 
@@ -93,13 +93,13 @@ Recoverable failure → Error status + previous accepted result preserved
 
 ## Parameters and automation
 
-Stable version-1 parameter IDs are `monitorEnabled`, `monitorGainDb`, `previewGainDb` and `quantizeStrength`. Capture length, key/mode, speed, harmony, editing and commands are application state, not host automation parameters. Parameter changes during capture affect only monitoring/preview and the independently rebuilt accepted composition; capture config is frozen at arm time. Transform automation is sampled/coalesced by the application and rebuilds results asynchronously; never run transforms on the callback.
+Stable version-1 parameter IDs are `monitorEnabled`, `monitorGainDb`, `previewGainDb` and `quantizeStrength`. The live extension appends `liveMidiEnabled`; it is opt-in/runtime-only in schema 3. Capture length, key/mode, speed, harmony, editing and commands are application state, not host automation parameters. Parameter changes during capture affect only monitoring/preview and the independently rebuilt accepted composition; capture config is frozen at arm time. Transform automation is sampled/coalesced by the application and rebuilds results asynchronously; never run transforms on the callback.
 
 ## Dependencies and identity
 
 At kickoff, inspect the actual compiler/CMake/SDK, select a compatible JUCE revision, and record exact pins. Use vendored/submodule or pinned FetchContent with an offline reuse path; never float on `master`. Keep plugin format list platform-aware. Set stable local development bundle/manufacturer/plugin IDs and disable automatic copying into global plugin folders. Resolve release identity before external builds.
 
-JUCE exposes CMake plugin flags; choose audio-effect classification and no required MIDI input/output for the initial internal-preview/file-export design. Confirm bus layouts and each wrapper in the pinned version. See [official CMake documentation](https://github.com/juce-framework/JUCE/blob/master/docs/CMake%20API.md).
+JUCE exposes CMake plugin flags; keep audio-effect classification and no MIDI input; advertise MIDI output for the requested live extension. Confirm bus layouts and each wrapper in the pinned version. See [official CMake documentation](https://github.com/juce-framework/JUCE/blob/master/docs/CMake%20API.md).
 
 Packaging uses CPack NSIS (Windows x64), productbuild (macOS), and DEB/STGZ
 (Linux x64/arm64). The `installers` target depends on the actual Standalone/VST3
@@ -109,3 +109,5 @@ does not depend on packaging tools. Named install components keep JUCE developme
 SDK files outside the payload. MSVC runtime linkage is static so plugin loading
 does not rely on runtime DLLs installed beside the Standalone. Packaging tests stage
 files into temporary roots; native CI can install/remove on disposable runners.
+
+The live path uses `LiveMidiEngine`: audio → fixed SPSC audio chunks → causal resampling/YIN worker → generation-tagged decisions → bounded audio-side scheduler → host MIDI output. The worker does not touch composition/capture storage or editor state. Audio-side MIDI buffers have explicit ready/returned ownership; the existing control service replenishes their storage. See `DSP_ENGINE.md` and `MIDI_ENGINE.md` for queue capacities, delay, overload and retirement policy. No pitch detection occurs in `processBlock`.

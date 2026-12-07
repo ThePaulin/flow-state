@@ -41,7 +41,7 @@ Compile the rendered clip to a bounded sorted event bank off the audio thread. I
 
 At constant BPM, map beats to sample offsets with double precision and a monotonic 64-bit sample clock. Schedule only events within `[blockStart, blockEnd)` using sample offsets; never use GUI timers for musical note timing. Same-time event ordering is note-offs before note-ons, then channel/pitch/ID. At loop wrap dispatch closing note-offs and then start events. Stop, seek, reset, bank replacement, device reset and destruction silence all voices. Bound polyphony (initial 16 voices with deterministic oldest-voice stealing) and report if preview exceeds it.
 
-Host MIDI output is deferred. Preview scheduling and file serialization share rendered notes but need separate sample/tick conversion paths.
+Captured-clip audition remains internal. The live MIDI extension below uses a separate causal sample scheduler; file serialization still operates on rendered clip notes.
 
 ## Standard MIDI File profile
 
@@ -62,3 +62,11 @@ Use JUCE's [native external file drag](https://docs.juce.com/master/classjuce_1_
 Cache owner markers use `VoiceMidiExportCacheV1`, an explicit LF newline and the owning process ID. Cleanup also accepts legacy CRLF markers from JUCE's default text writer. It checks directory/file age, owner liveness and symbolic-link boundaries, and visits at most 128 matching directories and 128 matching MIDI files per directory per pass. Clock, storage root and process-liveness boundaries are injectable for isolated cleanup tests; production maintenance runs on the export worker.
 
 Save MIDI writes the same revision through a nonblocking chooser, validates the destination and writes to a sibling temporary file before rename where supported. On permission/full-disk/cancel failure, preserve the current clip and show a recoverable error. Never do filesystem work from the audio callback or wait for a file while a drag has already begun.
+
+## Live host MIDI scheduling
+
+Live decisions carry integer local source-sample indices, not host PPQ or SMF ticks. Add a fixed 50 ms allowance for worker jitter, then dispatch only within `[blockStart,blockEnd)`, with exact nonnegative block offsets and note-off before same-offset note-on on channel 1. A decision up to 25 ms late is emitted at offset zero; older decisions restart the stream and release the existing note. After 250 ms without a fresh decision, restart/release. The allowance is additional to causal detector/filter/persistence delay and host buffer/device delay. MIDI is never backdated; no audio latency compensation is reported because the monitor audio path is unchanged.
+
+An audio callback inspects at most 128 decisions and emits at most 128 three-byte messages. Output uses 64 reusable JUCE MIDI buffers, pre-sized to 2,048 bytes off the callback. A buffer is borrowed from a ready SPSC queue, swapped with host MIDI storage, then returned through a second queue. The serialized control service clears/resizes returned storage. Thus arbitrary host buffer capacity does not cause `MidiBuffer::addEvent` allocation in the callback. If no buffer is available, defer a closing note-off, invalidate decisions, then recover when storage returns.
+
+Disable/Stop/Escape, Reset/valid restore, bypass, selected input changes, transport start/stop/seek/loop and preparation invalidate the generation. Keep the last emitted pitch through release/preparation until a positive callback can deliver its note-off. If the host bypasses/suspends processing altogether it may suppress MIDI; a plugin cannot deliver events without callbacks. Resume sends the deferred release. Incoming MIDI is not passed through; the effect advertises no MIDI input. Live notes are raw, independent of the rendered composition, and are recorded by the destination track rather than added to the piano roll.

@@ -1,0 +1,29 @@
+{
+  "VST3": {
+    "path": "build-release/VoiceMidi_artefacts/Release/VST3/Voice-to-MIDI.vst3",
+    "binary_sha256": "ffcd27a34330e9b9fefbf6cf4c180efab86059c43203c1ebe715347a438c716c"
+  },
+  "AU": {
+    "path": "build-release/VoiceMidi_artefacts/Release/AU/Voice-to-MIDI.component",
+    "binary_sha256": "f5401dead21cb767fb02fe3373e9d2660b3bd818bc95b9247182cfdbe5c262ad",
+    "AudioComponents": [
+      {
+        "name": "Flow State Development: Voice-to-MIDI",
+        "description": "Local monophonic voice-to-MIDI composition",
+        "factoryFunction": "Voice_to_MIDIAUFactory",
+        "manufacturer": "Flst",
+        "type": "aufx",
+        "subtype": "Vtmi",
+        "version": 256,
+        "resourceUsage": {
+          "network.client": true,
+          "temporary-exception.files.all.read-write": true
+        }
+      }
+    ]
+  },
+  "Standalone": {
+    "path": "build-release/VoiceMidi_artefacts/Release/Standalone/Voice-to-MIDI.app",
+    "binary_sha256": "774ada8f28e2c333a1cb968dd4e4995abe92f73cc413d43125d29b6d0ff48954"
+  }
+}

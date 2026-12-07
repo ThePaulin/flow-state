@@ -2,6 +2,7 @@
 #include "Capture/CaptureController.h"
 #include "Core/Clip.h"
 #include <atomic>
+#include <array>
 #include <functional>
 #include <span>
 #include <stop_token>
@@ -15,6 +16,13 @@ struct PitchFrame {
     double frequency{}, midiPitch{}, periodicity{}, rms{};
     bool voiced{}, padded{};
 };
+struct PitchScratch {
+    std::array<double, analysisWindow> frame{};
+    std::array<double, 350> cmnd{};
+};
+// Worker-only, fixed-size YIN window; shared by offline and streaming analysis.
+PitchFrame detectPitchWindow(std::span<const float, analysisWindow>, PitchScratch&,
+                             double minHz = 65, double maxHz = 1200);
 struct RawNote {
     std::uint64_t id{};
     SampleCount startSample, endSample;

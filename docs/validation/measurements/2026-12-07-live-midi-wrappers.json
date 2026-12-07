@@ -1,0 +1,20 @@
+[
+  {
+    "format": "VST3",
+    "callback_cases": 84,
+    "layout_cases": 12,
+    "monitor_off_silence": true,
+    "host_input_monitoring": true,
+    "live_midi_on_off": true,
+    "state_bytes": 356
+  },
+  {
+    "format": "AudioUnit",
+    "callback_cases": 84,
+    "layout_cases": 12,
+    "monitor_off_silence": true,
+    "host_input_monitoring": true,
+    "live_midi_on_off": true,
+    "state_bytes": 423
+  }
+]
