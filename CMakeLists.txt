@@ -124,9 +124,11 @@ if(VOICE_MIDI_BUILD_PLUGIN)
     if(APPLE AND VOICE_MIDI_ADHOC_SIGN_LOCAL_BUNDLES)
         # Makefile/Ninja links can leave a stale ad-hoc Mach-O signature that
         # does not seal the generated bundle resources. Local AU discovery needs
-        # a valid complete bundle. This is development signing, not Developer ID
+        # a valid complete bundle. VST3's manifest is regenerated after JUCE's
+        # earlier signature check, so seal it again after all resources exist.
+        # This is development signing, not Developer ID
         # signing/notarization or permission to distribute a commercial product.
-        foreach(voice_midi_local_bundle VoiceMidi_Standalone VoiceMidi_AU)
+        foreach(voice_midi_local_bundle VoiceMidi_Standalone VoiceMidi_VST3 VoiceMidi_AU)
             if(TARGET ${voice_midi_local_bundle})
                 add_custom_command(TARGET ${voice_midi_local_bundle} POST_BUILD
                     COMMAND /usr/bin/codesign --force --sign - "$<TARGET_BUNDLE_DIR:${voice_midi_local_bundle}>"

@@ -89,7 +89,7 @@ ctest --test-dir build-release --output-on-failure
 
 Artifacts are inside `build-release/VoiceMidi_artefacts/Release/`: `Standalone/Voice-to-MIDI.app`, `VST3/Voice-to-MIDI.vst3`, and `AU/Voice-to-MIDI.component`. These are local development artifacts; nothing is installed globally. Monitor Off outputs silence while metering/capture remain active. Notes/settings persist; original voice audio remains only in this processor's memory and reanalysis is unavailable after recall.
 
-macOS Standalone/AU bundles are ad-hoc signed locally after linking so bundle resources validate; this is development loading support, not Developer ID signing or notarization. Set `VOICE_MIDI_ADHOC_SIGN_LOCAL_BUNDLES=OFF` when using your own managed distribution-signing workflow. Apple's strict AU validator passes the tested Release component; its temporary validation copy was removed. See [AU evidence](docs/validation/AU_VALIDATION.md).
+macOS Standalone/VST3/AU bundles are ad-hoc signed locally after linking and manifest generation so bundle resources validate; this is development loading support, not Developer ID signing or notarization. Set `VOICE_MIDI_ADHOC_SIGN_LOCAL_BUNDLES=OFF` when using your own managed distribution-signing workflow. Apple's strict AU validator passes the tested Release component; its temporary validation copy was removed. See [AU evidence](docs/validation/AU_VALIDATION.md).
 
 To review editing without using a microphone:
 

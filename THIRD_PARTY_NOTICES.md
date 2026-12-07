@@ -51,11 +51,11 @@ Product/reference builds use Xcode 26.3, Apple Clang 17.0.0 (`clang-1700.6.4.2`)
   and STGZ generators. CPack is a build tool, not a plugin runtime dependency.
 - macOS packages use the already installed Apple `pkgbuild` and `productbuild` tools.
   Package generation does not supply Developer ID signatures or notarization.
-- Windows packaging requires [NSIS](https://nsis.sourceforge.io/), version 3.03 or
-  later, from the native build environment. Its license terms are documented in the
-  [official NSIS license](https://nsis.sourceforge.io/License). No NSIS release has
-  been downloaded or validated locally by this change; CI must record the actual
-  version. Installer generation does not choose a product license.
+- Windows packaging uses the native runner's [NSIS](https://nsis.sourceforge.io/),
+  observed version **3.10** on 2026-12-07 (minimum supported packaging tool version
+  3.03). Its terms are documented in the [official NSIS license](https://nsis.sourceforge.io/License).
+  It is a build-environment tool; no NSIS compiler is installed locally or included
+  in the plugin runtime. Installer generation does not choose a product license.
 - The attempted Linux ARM64 build used the official Ubuntu 22.04 image resolved to
   `ubuntu@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb`,
   distro GCC 11.4.0, and PyPI CMake 3.31.6. The build failed from host disk exhaustion
@@ -64,6 +64,14 @@ Product/reference builds use Xcode 26.3, Apple Clang 17.0.0 (`clang-1700.6.4.2`)
 - Packages preserve the existing notices plus original FLAC, Vorbis, JPEG, PNG,
   zlib, HarfBuzz and SheenBidi license texts from the immutable JUCE source archive.
   No ML runtime, model weights or recordings are introduced.
+- Native Linux x64 packaging on 2026-12-07 uses the GitHub-managed Ubuntu 22.04
+  runner, GCC 11.4.0, Python 3.10.12 and CMake 3.31.6. Native Windows uses Server
+  2022, MSVC 19.44.35230.0, Python 3.12.10 and CMake 3.31.6. Exact image versions,
+  source revisions and observed installer checks are retained with the validation
+  evidence. The macOS workflow explicitly selects installed Xcode 26.3 because the
+  runner's default Xcode 16.4 lacks this project's C++20 `jthread`/`stop_token`.
+  The observed macOS 15 ARM64 runner uses CMake 4.5.1 and Python 3.15.2;
+  these managed build tools are not included in the plugin runtime.
 
 ## GitHub Actions (development validation and packaging)
 
@@ -74,4 +82,5 @@ Product/reference builds use Xcode 26.3, Apple Clang 17.0.0 (`clang-1700.6.4.2`)
   versions. JUCE retains its immutable revision/archive digest. `windows.yml` uploads
   validation evidence; the new `installers.yml` can upload versioned development
   installers and their checksums as Actions artifacts. It does not publish a GitHub
-  Release or upload private recordings. The new packaging workflow has not yet run.
+  Release or upload private recordings. Observed packaging results are recorded in
+  `docs/validation/INSTALLERS.md`.

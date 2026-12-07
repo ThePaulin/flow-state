@@ -10,7 +10,10 @@ import xml.etree.ElementTree as ET
 
 
 def run(*args):
-    return subprocess.run([str(arg) for arg in args], check=True, capture_output=True, text=True).stdout
+    result = subprocess.run([str(arg) for arg in args], capture_output=True, text=True)
+    if result.returncode:
+        raise RuntimeError(f"Command failed ({result.returncode}): {args}\n{result.stdout}\n{result.stderr}")
+    return result.stdout
 
 
 def verify_payload(root, build, metadata, mac):
