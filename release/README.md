@@ -1,7 +1,7 @@
 # Development installers
 
 Installer versions come from `project(VoiceMidi VERSION ...)` in `CMakeLists.txt`,
-the same version used by the plugin. Current version: **0.1.0**. No separate
+the same version used by the plugin. Current version: **0.1.1**. No separate
 installer version is maintained. Filenames also identify the OS and architecture.
 Each generated installer has a neighboring SHA-256 checksum file.
 
@@ -11,6 +11,8 @@ Each generated installer has a neighboring SHA-256 checksum file.
 | `macos/` | `Voice-to-MIDI-<version>-macos-<arch>.pkg` | VST3, Standalone, optional AU, guide/notices |
 | `linux/` | `Voice-to-MIDI-<version>-linux-<arch>.deb` and `.sh` | VST3, Standalone, desktop entry, guide/notices |
 
+Version 0.1.1 includes Live MIDI output and the mono-input/stereo-output routing fix.
+Older 0.1.0 packages remain available by their versioned filenames.
 Verified binaries/checksums are committed in these directories with versioned names.
 Windows and Linux binaries must be built on native runners.
 The `Installers` Actions workflow builds/tests all three platforms and uploads the

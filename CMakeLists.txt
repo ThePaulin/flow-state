@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(VoiceMidi VERSION 0.1.0 LANGUAGES C CXX)
+project(VoiceMidi VERSION 0.1.1 LANGUAGES C CXX)
 
 # Ship the MSVC runtime in each binary, including the VST3 loaded by another
 # process. Installing DLLs beside the Standalone would not serve DAW hosts.
